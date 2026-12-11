@@ -704,3 +704,35 @@ summary {
     text-decoration: none;
   }
 }
+
+/* Keep section one immediately visible, with compact supporting media. */
+.intro-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+}
+.intro-copy, .intro-media { min-width: 0; }
+.intro-media .speech-link { margin: 12px 0 0; }
+.intro-media .speech-button { padding: 11px 12px; gap: 10px; }
+.intro-media .speech-button strong { font-size: 15px; }
+.intro-media .speech-button small { font-size: 12px; }
+.intro-media .youtube-icon { width: 28px; height: 28px; }
+@media (max-width: 1000px) {
+  .intro-section { display: block; }
+  .intro-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .intro-media .speech-link { margin: 0; }
+}
+@media (max-width: 540px) {
+  .intro-media { gap: 12px; }
+  .intro-media .speech-button { display: block; padding: 10px; }
+  .intro-media .youtube-icon { display: block; margin-bottom: 6px; }
+  .intro-media .speech-button strong { font-size: 14px; }
+  .intro-media .speech-button small { line-height: 1.7; }
+}
