@@ -10,3 +10,14 @@ function updateCount() {
 list.addEventListener('change', updateCount);
 window.addEventListener('pageshow', updateCount);
 updateCount();
+
+// Show one share action at a time, including when entering via a section link.
+const topShare = document.querySelector('.share');
+const floatingShare = document.querySelector('.float-share');
+function syncShare() {
+  floatingShare.hidden = topShare.getBoundingClientRect().bottom > 0;
+}
+window.addEventListener('scroll', syncShare, { passive: true });
+window.addEventListener('resize', syncShare);
+window.addEventListener('pageshow', syncShare);
+syncShare();
