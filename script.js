@@ -11,13 +11,23 @@ list.addEventListener('change', updateCount);
 window.addEventListener('pageshow', updateCount);
 updateCount();
 
-// Show one share action at a time, including when entering via a section link.
-const topShare = document.querySelector('.share');
+// The compact sharing link only appears once the navigation has scrolled away.
+const shortcuts = document.querySelector('header nav');
 const floatingShare = document.querySelector('.float-share');
 function syncShare() {
-  floatingShare.hidden = topShare.getBoundingClientRect().bottom > 0;
+  floatingShare.hidden = shortcuts.getBoundingClientRect().bottom > 0;
 }
 window.addEventListener('scroll', syncShare, { passive: true });
 window.addEventListener('resize', syncShare);
 window.addEventListener('pageshow', syncShare);
 syncShare();
+// Only the search phrase is sent to Google Maps, upon explicit submission.
+const finder = document.querySelector('#csc form');
+const district = document.querySelector('#district');
+const locality = document.querySelector('#locality');
+finder.addEventListener('submit', () => {
+  const area = locality.value.trim().replace(/\s+/g, ' ');
+  finder.elements.namedItem('query').value =
+    ['जन सेवा केंद्र', area, district.value, 'उत्तर प्रदेश'].filter(Boolean).join(' ');
+});
+finder.hidden = false;
