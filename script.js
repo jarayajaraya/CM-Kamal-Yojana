@@ -64,26 +64,16 @@ reading.addEventListener('submit', e => {
       .filter(Boolean).join(' ');
 });
 
-let shortcuts, floatingShare;
-function syncShare() {
-  floatingShare.hidden = shortcuts.getBoundingClientRect().bottom > 0;
-}
 function activateView() {
-  shortcuts = reading.querySelector('header nav');
-  floatingShare = reading.querySelector('.float-share');
   reading.querySelector('#csc form').hidden = false;
   updateCount();
-  syncShare();
 }
 preferences.hidden = false;
 activateView();
-window.addEventListener('scroll', syncShare, { passive: true });
-window.addEventListener('resize', syncShare);
 window.addEventListener('pageshow', e => {
   if (e.persisted) {
     if (inEnglish()) switchLanguage();
     updateTheme(false);
   }
   updateCount();
-  syncShare();
 });
