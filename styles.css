@@ -83,7 +83,7 @@ aside h2{color:#92400e;font-size:1.125rem;margin-bottom:4px}
 .speech small{display:block;color:#fff;font-size:.8125rem}
 .speech:hover strong,.speech:focus-visible strong{text-decoration:underline}
 .speech:hover svg{transform:translate(-50%,-50%) scale(1.09)}
-#about+#overview{margin-top:22px}
+#about+#faq,#faq+#overview{margin-top:22px}
 /* Compact information sections */
 #overview,#family,#documents,#application,#dates{font-size:1rem;line-height:1.48}
 :is(#overview,#family,#documents,#application,#dates) h2{font-size:1.25rem;margin-bottom:7px}
@@ -410,7 +410,7 @@ html[lang=en] .finder label,html[lang=en] .finder p{line-height:1.4}
 .primary{background:#102f61;color:white}
 .bar,#menu,#menu a,.bulletin,.ribbon,.run,.tape,.run a,.mini,.mini>a,.dateline,.story-meta,.footlinks,.menu-toggle,.pause,.more-links{display:flex;align-items:center}
 .bar{gap:15px;justify-content:space-between}
-#menu{gap:clamp(10px,1.6vw,24px)}
+#menu{gap:clamp(10px,1.2vw,19px)}
 #menu a,.menu-toggle,.ribbon{color:white;font-size:.9375rem;font-weight:700;line-height:1.45;text-decoration:none;gap:6px}
 #menu a{min-height:55px;border-block:3px solid transparent}
 #menu a[aria-current],#menu a:hover{border-bottom-color:#ffb348;color:#ffdfaa}
@@ -568,6 +568,25 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
  .news-heading h2{font-size:1.05rem}
  .news-heading{column-gap:6px}
 }
+.faq-heading,.faq-link,.faq-search:not([hidden]){display:flex;align-items:center;flex-wrap:wrap}
+.faq-heading{justify-content:space-between;gap:0 12px;margin-bottom:9px}
+.faq-heading h2{margin:0}
+.faq-link{font-weight:bold;font-size:.9375rem;gap:7px;min-height:42px;text-decoration:none}
+.faq-link span{font:1.3rem Arial}
+#faq .faq-link{background:var(--blue);color:var(--card);padding:6px 14px;border-radius:8px}
+#faq .faq-link:hover{text-decoration:underline}
+.toc a[hidden],.mobile-contents[hidden],.mobile-contents a[hidden]{display:none}
+.faq-search:not([hidden]){margin-top:17px;gap:6px 14px;background:var(--panel);padding:12px 16px;border:1px solid var(--line);border-radius:10px}
+.faq-search label{font-size:1rem;font-weight:bold;color:var(--navy)}
+.faq-search input{min-width:0;flex:1 1 250px;font:inherit;font-size:1rem;background:var(--card);color:var(--ink);border:1px solid var(--muted);border-radius:7px;padding:8px 12px}
+.faq-search input::placeholder,.faq-search output{color:var(--muted);font-size:.9375rem}
+.faq-search output:empty{display:none}
+@media(max-width:620px){
+  #faq{display:flex;flex-direction:column;gap:7px}
+  #faq .faq-heading{display:contents}
+  #faq .faq-link{order:1;justify-content:center;margin-top:3px}
+  #faq details+details{margin:0}
+}
 .questions details{border:1px solid var(--line);background:var(--card);border-radius:9px;padding-inline:15px}
 .questions details+details{margin-top:7px}
 .questions summary{display:flex;justify-content:space-between;gap:12px;align-items:center;line-height:1.5;font-size:1rem;padding-block:11px;list-style:none;font-weight:700;color:var(--navy)}
@@ -576,9 +595,13 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
 .questions [open] summary::after{content:"−"}
 .questions [open]{background:var(--panel)}
 .questions p{font-size:1rem;max-width:76ch}
+.questions details[open]{border-color:var(--blue)}
+.questions summary::after{flex:none}
+.questions summary:focus-visible{outline-offset:0}
+@media print{.questions details{display:block}.faq-search:not([hidden]),.faq-link{display:none}}
 @media(max-width:1060px){
   .bar{gap:6px}
-  #menu{gap:13px}
+  #menu{gap:10px}
   #menu a{font-size:.875rem}
   .primary .preferences button{padding-inline:7px}
 }
@@ -634,3 +657,44 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
   .primary,.ticker,.footlinks,.share,.rail,.recent{display:none}
   .columns{display:block}
 }
+/* FAQ topics share one layout. Each accent has a light and a dark reading color. */
+.faq-heading h2{display:flex;align-items:center;gap:9px}
+.faq-tag{background:var(--navy);color:var(--card);border-radius:6px;padding:6px 9px;font:bold .94rem/1.2 Arial,sans-serif}
+.questions summary strong{color:var(--blue)}
+.story-meta,.dateline{flex-wrap:wrap}
+.story-meta{column-gap:5px;font-size:.8125rem}
+.topic-1{--tone:#154ca6;--bright:#9dc4ff}
+.topic-2{--tone:#006960;--bright:#72e1d0}
+.topic-3{--tone:#7040af;--bright:#d0b0ff}
+.topic-4{--tone:#a32961;--bright:#ffa8cf}
+.topic-5{--tone:#994006;--bright:#ffbc80}
+.topic-6{--tone:#006487;--bright:#8bdfff}
+.topic-7{--tone:#4a6320;--bright:#c5e681}
+.topic{--tint:color-mix(in srgb,var(--tone) 8%,var(--card));--edge:color-mix(in srgb,var(--tone) 27%,var(--card))}
+.dark .topic{--tone:var(--bright);--tint:color-mix(in srgb,var(--tone) 11%,var(--card))}
+#faq-results .topic{margin-top:11px}
+#faq-results .topic:first-child{margin-top:0}
+.topic .topic-group{background:var(--card);border:1px solid var(--edge);border-radius:11px}
+.topic-group>summary{display:flex;align-items:center;gap:8px;justify-content:space-between;list-style:none;color:var(--tone);padding:13px 17px;background:var(--tint);border-radius:10px;border-left:5px solid var(--tone)}
+.topic-group>summary::-webkit-details-marker{display:none}
+.topic-group[open]>summary{border-bottom:1px solid var(--edge);border-radius:10px 10px 0 0}
+.topic-group>summary::after{content:"";width:8px;height:8px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0}
+.topic-group[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.topic-group>summary h2{margin:0;font-size:1.12rem;color:inherit;line-height:1.55}
+.topic-count{display:inline-block;min-width:24px;text-align:center;color:var(--tone);border:1px solid var(--edge);background:var(--card);border-radius:14px;font:700 .81rem/1.6 Arial,sans-serif;margin-left:4px;padding-inline:5px;vertical-align:middle}
+.topic .questions details{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:18px}
+.topic .questions details:last-child{border:0;border-radius:0 0 10px 10px}
+.topic .questions summary{font-weight:500;color:var(--ink);line-height:1.5;padding-block:12px}
+.topic .questions summary strong,.topic .questions summary::after{color:var(--tone);font-weight:700}
+.topic .questions details[open]{background:var(--panel)}
+.topic .questions p{line-height:1.65;padding-bottom:14px}
+@media(max-width:590px){
+  .topic-group>summary{padding:12px 13px 12px 11px}
+  .topic-group>summary h2{font-size:1rem}
+  .topic .questions details{padding-inline:12px}
+  .faq-heading h2{font-size:1.12rem}
+  .faq-tag{font-size:.825rem;padding:5px 7px}
+  .faq-search:not([hidden]){padding:9px 12px}
+  .faq-search input{flex-basis:100%}
+}
+@media print{.topic .topic-group{display:block}}

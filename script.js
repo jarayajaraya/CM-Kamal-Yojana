@@ -11,9 +11,9 @@ function updateTheme(dark) {
   root.classList.toggle('dark', dark);
   document.querySelector('meta[name="color-scheme"]').content = dark ? 'dark' : 'light';
   themeColor.content = dark ? '#101824' : '#ffffff';
-  reading.querySelector('#theme').setAttribute('title',dark ? localize('लाइट मोड','Light mode') : localize('डार्क मोड','Dark mode'));
+  reading.querySelector('#theme').setAttribute('title',dark ? localize('Light Mode','Light mode') : localize('Dark Mode','Dark mode'));
   reading.querySelector('#theme').querySelector('span').textContent = dark
-    ? localize('लाइट मोड', 'Light mode') : localize('डार्क मोड', 'Dark mode');
+    ? localize('Light Mode', 'Light mode') : localize('Dark Mode', 'Dark mode');
 }
 
 
@@ -34,6 +34,8 @@ function switchLanguage() {
   reading.querySelectorAll('.checklist input').forEach((box,i) => boxes[i].checked = box.checked);
   const panels = next.querySelectorAll('details');
   reading.querySelectorAll('details').forEach((panel,i) => panels[i].open = panel.open);
+  const filter = reading.querySelector('#faq-filter');
+  if (filter) next.querySelector('#faq-filter').value = filter.value;
   if (next.querySelector('#district')) {
     next.querySelector('#district').selectedIndex = reading.querySelector('#district').selectedIndex;
     next.querySelector('#locality').value = reading.querySelector('#locality').value;
@@ -136,7 +138,88 @@ reading.addEventListener('click',e=>{
     sessionStorage.setItem(prefKey,JSON.stringify({path:a.pathname,en:inEnglish(),dark:root.classList.contains('dark'),time:Date.now()}));
   } catch {}
 });
+// Build one local search index from both language views, including the hidden template.
+// Aliases cover Hindi words rendered as English, transliteration and common spellings.
+const faqAliases = [
+  ['ration','rationcard','rashan','raashan','राशन','रासन'], ['card','कार्ड'],
+  ['form','फॉर्म','फार्म','फारम'], ['apply','application','आवेदन','अप्लाई'],
+  ['registration','रजिस्ट्रेशन','पंजीकरण'], ['loan','ऋण','लोन'],
+  ['installment','installments','instalment','instalments','kist','किस्त','किश्त'], ['first','पहली','पहला','pehli'],
+  ['second','दूसरी','दूसरा','dusri'], ['payment','भुगतान','पैसा','पैसे'],
+  ['voter','वोटर','मतदाता'], ['list','लिस्ट','सूची'], ['age','उम्र','आयु'],
+  ['eligibility','eligible','पात्रता','पात्र'], ['family','परिवार','parivar'],
+  ['document','documents','दस्तावेज','कागज'], ['certificate','प्रमाणपत्र','प्रमाण'],
+  ['domicile','residence','निवास'], ['income','आय','इनकम'], ['caste','जाति'],
+  ['bank','बैंक'], ['account','खाता','खाते'], ['pension','पेंशन'],
+  ['training','ट्रेनिंग','प्रशिक्षण'], ['business','बिजनेस','व्यवसाय'],
+  ['aadhaar','aadhar','आधार'], ['qualification','education','पढ़ाई','शिक्षा'],
+  ['deadline','last','अंतिम','आखिरी'], ['date','तारीख','तिथि'], ['marriage','married','शादी'],
+  ['student','छात्रा','छात्राओं'], ['scholarship','छात्रवृत्ति'], ['interest','ब्याज'],
+  ['verification','verified','सत्यापन','जांच'], ['employee','कर्मचारी'], ['tax','टैक्स','आयकर']
+];
+const cleanFAQ = s => s.normalize('NFD').toLowerCase().replace(/[₹,\u093c]/g,'')
+  .replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406)).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
+  .replace(/\b(?:ra{1,2}sh?an|ration)\s*card/g,'ration card').replace(/राशनकार्ड/g,'राशन कार्ड');
+const synonyms = new Map();
+for(const group of faqAliases){
+  const words = group.map(cleanFAQ);
+  for(const word of words) synonyms.set(word,words);
+}
+const faqIndex = new Map();
+for(const view of [reading,alternate.content]){
+  for(const panel of view.querySelectorAll('[data-question]')){
+    const key=panel.dataset.question;
+    const words=cleanFAQ(panel.querySelector('summary').textContent+' '+panel.querySelector('p').textContent).split(' ');
+    faqIndex.set(key,[...(faqIndex.get(key)||[]),...words]);
+  }
+}
+let beforeSearch;
+function filterQuestions(input) {
+  const terms = cleanFAQ(input.value).split(' ').filter(Boolean).map(term=>synonyms.get(term)||[term]);
+  const topics=reading.querySelectorAll('#faq-results > section');
+  if(terms.length && !beforeSearch) beforeSearch=Array.from(topics,s=>s.querySelector('details').open);
+  let count = 0;
+  topics.forEach((section,i)=>{
+    let matches = 0;
+    for (const panel of section.querySelectorAll('[data-question]')) {
+      const words=faqIndex.get(panel.dataset.question);
+      panel.hidden = !terms.every(group=>group.some(term=>words.some(word=>term==='आय' ? word===term : word.startsWith(term))));
+      if (!panel.hidden) matches++;
+    }
+    section.hidden = !matches;
+    section.querySelector('.topic-count').textContent=matches;
+    const group=section.querySelector('.topic-group');
+    if(terms.length) group.open=!!matches;
+    else if(beforeSearch) group.open=beforeSearch[i];
+    reading.querySelectorAll('a[href="#'+section.id+'"]').forEach(link=>link.hidden = !matches);
+    count += matches;
+  });
+  if(!terms.length) beforeSearch=undefined;
+  reading.querySelector('.toc').hidden = !count;
+  input.parentElement.querySelector('output').textContent = !terms.length ? '' : count
+    ? count + localize(count===1?' सवाल मिला':' सवाल मिले', count===1?' result':' results')
+    : localize('कोई सवाल नहीं मिला। दूसरा शब्द लिखें।','No results. Try a different word.');
+}
+function openTopic(hash) {
+  if(!hash.startsWith('#part-'))return;
+  const group=document.getElementById(hash.slice(1))?.querySelector('.topic-group');
+  if(group)group.open=true;
+}
+reading.addEventListener('click',e=>{
+  const link=e.target.closest('.toc a');
+  if(link)openTopic(link.hash);
+});
+window.addEventListener('hashchange',()=>openTopic(location.hash));
+reading.addEventListener('input', e=>{
+  if(e.target.id==='faq-filter') filterQuestions(e.target);
+});
+
 function activateView() {
+  const search = reading.querySelector('#faq-filter');
+  if (search) {
+    search.parentElement.hidden = false;
+    filterQuestions(search);
+  }
   for(const el of reading.querySelectorAll('.preferences,#csc form'))el.hidden=false;
   if(location.protocol==='file:'){
     reading.querySelectorAll('a[href$="/"]:not([target])').forEach(a=>a.href+='index.html');
@@ -146,6 +229,7 @@ function activateView() {
   headlines();
 }
 root.classList.add('js');
+openTopic(location.hash);
 let previousView;
 try{
   const pref=JSON.parse(sessionStorage.getItem(prefKey));
