@@ -30,6 +30,16 @@ function updateCount() {
 // Keep the same sections, checklist progress and search when switching views.
 function switchLanguage() {
   const next = alternate.content;
+  // Move the single main heading to the incoming language, leaving a slot in the other view.
+  const heading = reading.querySelector('h1');
+  const slot = next.querySelector('[data-heading]');
+  const outgoing = document.createDocumentFragment();
+  outgoing.append(...heading.childNodes);
+  heading.append(...slot.childNodes);
+  const placeholder = slot.cloneNode(false);
+  placeholder.append(outgoing);
+  heading.replaceWith(placeholder);
+  slot.replaceWith(heading);
   const boxes = next.querySelectorAll('.checklist input');
   reading.querySelectorAll('.checklist input').forEach((box,i) => boxes[i].checked = box.checked);
   const panels = next.querySelectorAll('details');

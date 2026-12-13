@@ -523,7 +523,7 @@ html[lang=en] .finder label,html[lang=en] .finder p{line-height:1.4}
 .poster-family{--paper:#ebf6ff;--ribbon:#0c674d;--strip:#0a5544;--edge:#e69619}
 .poster-family .picture{background:url("assets/yogi-women-illustration.jpg") no-repeat right center/auto 100%}
 .poster-family strong{font-size:8.6cqw}
-.poster-scheme .picture{background:url("assets/yogi-portrait.jpg") no-repeat 50% 28%/cover;width:49%}
+.poster-scheme .picture{background:url("assets/yogi-portrait-224.webp") no-repeat 50% 28%/cover;width:49%}
 .poster-payment{--paper:#e5faf6;--ribbon:#142e60;--edge:#275394;--strip:#075846}
 .poster-payment .picture{background-position:100% 100%}
 html[lang=en] .poster-copy span,html[lang=en] .poster-copy em{font-size:5cqw}
@@ -536,7 +536,7 @@ html[lang=en] .poster-family strong{font-size:7.6cqw}
 html[lang=en] .poster-copy strong{letter-spacing:-.04em}
 .photo-pair{position:absolute;inset:0;pointer-events:none}
 .photo-pair span{position:absolute;box-shadow:0 .6cqw 2cqw #15213e45;border:.85cqw solid white;display:block}
-.leader-photo{border-radius:50%;width:29%;aspect-ratio:1;bottom:1cqw;right:1.6cqw;background:url("assets/yogi-portrait.jpg") center 21%/cover no-repeat}
+.leader-photo{border-radius:50%;width:29%;aspect-ratio:1;bottom:1cqw;right:1.6cqw;background:url("assets/yogi-portrait-224.webp") center 21%/cover no-repeat}
 .note-photo{width:24%;aspect-ratio:1.52;right:26.3cqw;bottom:1.5cqw;border-radius:2.1cqw;background:url("assets/rupees.jpg") 51% 53%/190% auto no-repeat;transform:rotate(-6deg)}
 .poster-scheme .leader-photo{display:none}
 .poster-scheme .note-photo{right:27cqw;bottom:1.4cqw;width:23%}
