@@ -38,9 +38,6 @@ function switchLanguage() {
     next.querySelector('#district').selectedIndex = reading.querySelector('#district').selectedIndex;
     next.querySelector('#locality').value = reading.querySelector('#locality').value;
   }
-  const answers=next.querySelectorAll('.checker input');
-  reading.querySelectorAll('.checker input').forEach((box,i)=>answers[i].checked=box.checked);
-  const showResult=Boolean(reading.querySelector('.result')?.textContent);
   const previous = document.createDocumentFragment();
   previous.append(...reading.childNodes);
   reading.append(next);
@@ -50,7 +47,6 @@ function switchLanguage() {
   [description.content, alternate.dataset.description] = [alternate.dataset.description, description.content];
 
   activateView();
-  if(showResult) checkEligibility();
 }
 
 reading.addEventListener('change', e => {
@@ -59,35 +55,12 @@ reading.addEventListener('change', e => {
 
 // Only the search phrase is sent to Google Maps, upon explicit submission.
 reading.addEventListener('submit', e => {
-  if (e.target.matches('.checker')) {
-    e.preventDefault();
-    checkEligibility();
-    return;
-  }
   if (!e.target.matches('#csc form')) return;
   const area = reading.querySelector('#locality').value.trim().replace(/\s+/g, ' ');
   const district = reading.querySelector('#district').value;
   e.target.elements.namedItem('query').value =
     [localize('जन सेवा केंद्र', 'Jan Seva Kendra'), area, district, localize('उत्तर प्रदेश', 'Uttar Pradesh')]
       .filter(Boolean).join(' ');
-});
-
-// A local assessment only. No answers, identifiers or results are stored or sent.
-function checkEligibility(){
-  const form=reading.querySelector('.checker');
-  const answers=new FormData(form);
-  const result=form.querySelector('.result');
-  const reasons=localize(
-    ['उत्तर प्रदेश में स्थायी निवास','आयु सीमा','मतदाता सूची में नाम','नियमित सरकारी नौकरी','आयकर','एक परिवार से एक लाभार्थी'],
-    ['permanent residence','age range','voter registration','regular government employment','income tax','one beneficiary per family']
-  ).filter((_,i)=>answers.get('q'+i)!==(i<3?'1':'0'));
-  result.classList.toggle('review',!!reasons.length);
-  result.textContent=reasons.length
-    ?localize('इन जवाबों के आधार पर पात्रता में बाधा हो सकती है। केंद्र से इन शर्तों की पुष्टि करें — ','These answers suggest a possible exclusion. Check these conditions with the centre — ')+reasons.join(', ')
-    :localize('घोषित नियमों के अनुसार आप योजना के लिए संभावित रूप से पात्र हैं। यह सरकारी मंजूरी नहीं है।','Your answers suggest you may be eligible under the announced rules. This does not guarantee approval.');
-}
-for(const event of ['change','reset'])reading.addEventListener(event,e=>{
-  if(e.target.closest('.checker'))reading.querySelector('.result').textContent='';
 });
 
 // Use native horizontal scrolling so the same links work without motion or JS.
@@ -164,7 +137,7 @@ reading.addEventListener('click',e=>{
   } catch {}
 });
 function activateView() {
-  for(const el of reading.querySelectorAll('.preferences,#csc form,.checker'))el.hidden=false;
+  for(const el of reading.querySelectorAll('.preferences,#csc form'))el.hidden=false;
   if(location.protocol==='file:'){
     reading.querySelectorAll('a[href$="/"]:not([target])').forEach(a=>a.href+='index.html');
   }
