@@ -151,6 +151,7 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
+  ['fee','fees','free','शुल्क','फीस','निःशुल्क'], ['epic','ईपीआईसी'], ['status','स्थिति','स्टेटस'], ['contract','संविदा'], ['outsourcing','आउटसोर्सिंग'], ['मानदेय','honorarium'],['reference','रेफरेंस'],['फॉर्म6','form6'],
   ['ration','rationcard','rashan','raashan','राशन','रासन'], ['card','कार्ड'],
   ['form','फॉर्म','फार्म','फारम'], ['apply','application','आवेदन','अप्लाई'],
   ['registration','रजिस्ट्रेशन','पंजीकरण'], ['loan','ऋण','लोन'],
@@ -169,7 +170,7 @@ const faqAliases = [
 ];
 const cleanFAQ = s => s.normalize('NFD').toLowerCase().replace(/[₹,\u093c]/g,'')
   .replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406)).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
-  .replace(/\b(?:ra{1,2}sh?an|ration)\s*card/g,'ration card').replace(/राशनकार्ड/g,'राशन कार्ड');
+  .replace(/(form|फॉर्म)\s*6/g,'form 6').replace(/\b(?:ra{1,2}sh?an|ration)\s*card/g,'ration card').replace(/राशनकार्ड/g,'राशन कार्ड');
 const synonyms = new Map();
 for(const group of faqAliases){
   const words = group.map(cleanFAQ);

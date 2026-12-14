@@ -698,3 +698,31 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
   .faq-search input{flex-basis:100%}
 }
 @media print{.topic .topic-group{display:block}}
+/* The portal is external. Keep these controls separate from advertising and forms. */
+.official-links{margin:12px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);isolation:isolate;overflow-wrap:anywhere}
+.action-label{display:inline-block;background:var(--yes);color:var(--go);padding:4px 10px;border-radius:16px;font-size:.9rem;font-weight:700}
+.action-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px;margin-top:8px}
+.action{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:45px;border:1px solid var(--blue);color:var(--blue);background:var(--card);font-size:1rem;font-weight:700;line-height:1.4;border-radius:8px;text-decoration:none;padding:9px 14px;min-width:0}
+.action span{font:700 1rem Arial}
+.primary-action{background:#076540;border-color:#076540;color:white}
+.dark .primary-action{background:#97ebbb;border-color:#97ebbb;color:#103724}
+.action:hover{text-decoration:underline;box-shadow:0 2px 6px #0002}
+.official-links .portal-note,.official-links .status-hint{font-size:.9rem;line-height:1.5;color:var(--ink);margin-top:7px}
+.official-links .portal-note{border-top:1px solid var(--line);padding-top:7px;font-weight:600}
+.voter-help,.news-correction{font-size:.96rem;line-height:1.5;padding:11px 13px;border-radius:8px;border-left:4px solid var(--blue);background:var(--panel);color:var(--ink);margin:10px 0}
+.voter-help a{font-weight:700}
+.other-docs summary{color:var(--blue);font-weight:700;padding:10px 0;line-height:1.5}
+.other-docs table{margin-bottom:10px}
+#documents .other-docs table{font-size:.95rem}
+#application .finder,.guide .finder{margin-top:16px}
+.guide .action{font-size:.94rem;padding-inline:11px}
+.poster-alert{--paper:#ffe0df;--strip:#7d1820;--edge:#9e1127}
+.poster-alert .picture{background-position:100% 100%}
+.poster-alert .poster-copy strong{font-size:8cqw}
+@media(max-width:720px){
+  .action-row{gap:7px}
+  .action{flex:1 1 130px;font-size:.94rem;padding:8px 9px}
+  .action-row .primary-action{flex-basis:100%}
+  .official-links{padding:10px}
+}
+@media print{.official-links .action-row{display:none}}
