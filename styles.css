@@ -726,3 +726,97 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
   .official-links{padding:10px}
 }
 @media print{.official-links .action-row{display:none}}
+
+/* Homepage: summary, FAQ and form help before secondary topics. */
+.simple .brand{padding:20px 0;flex-wrap:nowrap;border-bottom:1px solid var(--line)}
+.simple .logo{object-fit:contain}
+.simple .stamp{display:block;line-height:1.55;margin-top:3px;color:var(--muted)}
+.simple .stamp time{white-space:normal}
+.simple .share{margin:0;font-weight:700}
+.simple #overview{margin-top:20px}
+.simple h2{font-size:1.35rem}
+.simple section{margin-top:24px}
+.simple .highlights>div{justify-content:flex-start;gap:14px;padding:14px 18px}
+.simple .highlights span{font-size:.95rem}
+.apply-strip{margin-top:14px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#123563;color:#fff;padding:18px 21px}
+.apply-strip h3,.options h3,.trust{display:flex;align-items:center;gap:9px}
+.apply-strip h3{font-size:1.15rem;line-height:1.45;color:white}
+.apply-strip h3 svg{color:#ffcf79}
+.apply-strip p{color:#e2edff;margin-top:5px}
+.apply-now{color:#172554;background:#ffcc78;display:block;border-radius:9px;padding:10px 24px 8px;text-decoration:none;font-size:1.07rem;text-align:center;font-weight:700;line-height:1.45;flex:none}
+.apply-now small{display:block;font-weight:500;font-size:.875rem}
+.apply-now:hover{background:#ffda98;color:#172554}
+.apply-now:focus-visible{outline-color:white}
+.simple .trust{font-size:.91rem;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.trust svg{color:var(--go)}
+.simple #faq .faq-link{background:transparent;color:var(--blue);padding:5px 0}
+.simple #faq details{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:4px}
+.simple #faq details+details{margin:0}
+.simple #faq summary{padding-block:12px;color:var(--ink)}
+.simple #faq summary::after{border-radius:50%;background:var(--panel);width:26px;line-height:26px;text-align:center}
+.simple #faq details[open]{padding-inline:12px}
+.simple #faq details p{padding-bottom:12px}
+.simple #faq .faq-heading{margin:0;border-bottom:1px solid var(--line);padding-bottom:5px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.options>div{border-radius:10px;padding:15px 17px;background:var(--panel)}
+.options h3{font-size:1.05rem;color:var(--blue);margin-bottom:6px}
+.options>div+div{background:var(--yes)}
+.options>div+div h3{color:var(--go)}
+.options p,.follow-up,.simple .fold,.simple #eligibility,.simple #dates{color:var(--ink);font-size:1rem;line-height:1.65}
+.follow-up{margin-block:12px}
+.simple .fold{border:1px solid var(--line);border-radius:10px;margin-top:10px;padding:0 15px}
+.simple .fold summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;font-weight:700}
+.simple .fold summary::-webkit-details-marker{display:none}
+.simple .fold summary::after{content:"＋";font:1.15rem Arial}
+.simple .fold[open] summary::after{content:"−"}
+.simple .fold[open]{padding-bottom:14px}
+.simple #sources>div{display:flex;flex-wrap:wrap;gap:4px 20px;overflow-wrap:anywhere}
+.simple .further::after{content:" →";margin-left:6px}
+.simple .further{font-size:1rem}
+.simple #documents{padding:17px 18px 10px}
+.simple .important{font-size:.96rem;line-height:1.55}
+.simple #documents .list-head h2{color:var(--navy)}
+@media(max-width:850px){
+  .simple .highlights>div{justify-content:center;text-align:center;padding:10px 5px;gap:6px}
+  .simple .highlights svg{display:none}
+  .apply-strip{padding:15px}
+  .apply-strip h3{font-size:1.05rem}
+  .apply-now{padding-inline:14px}
+}
+@media(max-width:680px){
+  .simple .brand{padding:13px 0;gap:9px}
+  .simple .mast h1{font-size:clamp(1.2rem,5.5vw,1.7rem)}
+  .simple .stamp{font-size:.8rem}
+  .simple .share{font-size:0;padding:0;gap:0;min-width:42px;min-height:42px;justify-content:center;border-radius:50%}
+  .simple .logo{width:46px;height:46px}
+  .simple .highlights span{font-size:.82rem;line-height:1.42}
+  .simple h2,.simple #documents .list-head h2{font-size:1.17rem}
+  .simple section,.simple #overview{margin-top:17px}
+  .apply-strip{display:block;margin-top:10px;padding:13px 14px}
+  .apply-strip p{font-size:.945rem}
+  .apply-strip h3,.trust{align-items:flex-start}
+  .apply-now{display:flex;align-items:center;justify-content:center;gap:2px 8px;flex-wrap:wrap;margin-top:11px;padding:10px 6px;font-size:1rem}
+  .apply-now small{font-size:.8rem}
+  .options{grid-template-columns:1fr;gap:8px}
+  .simple #faq{gap:0}
+  .simple #faq summary{font-size:1rem;padding-block:10px}
+  .simple #documents{padding:12px 10px 6px}
+  .simple .fold{padding-inline:11px}
+  .simple .trust{font-size:.87rem}
+}
+@media(max-width:359px){
+  .simple .highlights>div{padding:7px 9px}
+  .simple .highlights>div div{gap:5px;text-align:left}
+  .simple .highlights span{text-align:right}
+}
+.simple .apply-strip .apply-now small{color:inherit}
+#documents .other-docs table{overflow-wrap:anywhere}
+#documents .other-docs thead th:first-child{width:30%}
+#documents .other-docs tbody th{font-weight:700;color:var(--navy)}
+@media(max-width:560px){
+  #documents .other-docs thead th:first-child{width:34%}
+  #documents .other-docs th,#documents .other-docs td{vertical-align:top;line-height:1.55;padding:8px}
+  .simple .stamp span{display:inline-block}
+  .simple .stamp time{white-space:normal}
+  .simple .apply-strip .apply-now small{font-weight:600}
+}

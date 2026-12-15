@@ -22,7 +22,7 @@ function updateCount() {
   const checked = reading.querySelectorAll('.checklist input:checked').length;
   const counter = reading.querySelector('#documents output');
   if (!counter) return;
-  const suffix = checked === total ? localize('चयनित', 'selected') : localize('तैयार', 'ready');
+  const suffix = checked === total ? localize('तैयार', 'selected') : localize('तैयार', 'ready');
   counter.textContent = checked + ' / ' + total + ' ' + suffix;
   counter.hidden = false;
 }
@@ -75,52 +75,6 @@ reading.addEventListener('submit', e => {
       .filter(Boolean).join(' ');
 });
 
-// Use native horizontal scrolling so the same links work without motion or JS.
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let frame, paused=false;
-function headlines(){
-  cancelAnimationFrame(frame);
-  const tape=reading.querySelector('.tape'), run=tape.querySelector('.run'), button=reading.querySelector('.pause');
-  tape.querySelector('.repeat')?.remove();
-  button.hidden=reduced.matches;
-  tape.scrollLeft=0;
-  if(reduced.matches) return;
-  const copy=run.cloneNode(true);
-  copy.classList.add('repeat');
-  copy.setAttribute('aria-hidden','true');
-  copy.querySelectorAll('a').forEach(link=>link.tabIndex=-1);
-  tape.append(copy);
-  let pos=0, last=0, held=false;
-  function state(){
-    button.classList.toggle('stopped',paused);
-    const label=paused ? localize('खबरें चलाएँ','Resume headlines') : localize('खबरें रोकें','Pause headlines');
-    button.setAttribute('aria-label',label);
-    button.title=label;
-  }
-  state();
-  button.onclick=()=>{paused=!paused;state()};
-  tape.onpointerenter=e=>{if(e.pointerType==='mouse')held=true};
-  tape.onpointerleave=()=>held=false;
-  tape.onpointerdown=e=>{if(e.pointerType!=='mouse'){paused=true;state()}};
-  tape.onfocusin=e=>{
-    if(e.target.matches('.run a'))e.target.scrollIntoView({block:'nearest',inline:'nearest'});
-  };
-  const width=run.getBoundingClientRect().width;
-  function move(now){
-    if(held||paused||tape.matches(':focus-within')||document.hidden){
-      pos=tape.scrollLeft;
-    }else if(last && width){
-      pos=(pos+Math.min(60,now-last)*0.028)%width;
-      tape.scrollLeft=pos;
-    }
-    last=now;
-    frame=requestAnimationFrame(move);
-  }
-  frame=requestAnimationFrame(move);
-}
-reduced.addEventListener('change',headlines);
-let lastWidth=innerWidth;
-window.addEventListener('resize',()=>{if(lastWidth!==innerWidth){lastWidth=innerWidth;headlines()}});
 function setMenu(open){
   reading.querySelector('.menu-toggle').setAttribute('aria-expanded',String(open));
   reading.querySelector('#menu').classList.toggle('open',open);
@@ -237,7 +191,6 @@ function activateView() {
   }
   updateCount();
   updateTheme(root.classList.contains('dark'));
-  headlines();
 }
 root.classList.add('js');
 openTopic(location.hash);
@@ -250,4 +203,3 @@ try{
 if(previousView?.en)switchLanguage();else activateView();
 if(previousView?.dark)updateTheme(true);
 window.addEventListener('pageshow',updateCount);
-document.fonts.ready.then(headlines);
