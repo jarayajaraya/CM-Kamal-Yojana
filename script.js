@@ -27,6 +27,35 @@ function updateCount() {
   counter.hidden = false;
 }
 
+// Removing a loaded iframe, even briefly, reloads its content. Swap the
+// translated siblings around the fixed slot, keeping its ancestors attached.
+function exchangeViews(next) {
+  let live = reading.querySelector('[data-banner]');
+  let other = next.querySelector('[data-banner]');
+  if (!live || !other) {
+    const previous = document.createDocumentFragment();
+    previous.append(...reading.childNodes);
+    reading.append(next);
+    next.append(previous);
+    return;
+  }
+  function siblings(node, direction) {
+    const nodes = [];
+    for (let n = node[direction]; n; n = n[direction]) nodes.push(n);
+    return direction === 'previousSibling' ? nodes.reverse() : nodes;
+  }
+  while (live !== reading) {
+    for (const [direction, place] of [['previousSibling','before'], ['nextSibling','after']]) {
+      const outgoing = siblings(live, direction);
+      const incoming = siblings(other, direction);
+      live[place](...incoming);
+      other[place](...outgoing);
+    }
+    live = live.parentNode;
+    other = other.parentNode;
+  }
+}
+
 // Keep the same sections, checklist progress and search when switching views.
 function switchLanguage() {
   const next = alternate.content;
@@ -50,10 +79,7 @@ function switchLanguage() {
     next.querySelector('#district').selectedIndex = reading.querySelector('#district').selectedIndex;
     next.querySelector('#locality').value = reading.querySelector('#locality').value;
   }
-  const previous = document.createDocumentFragment();
-  previous.append(...reading.childNodes);
-  reading.append(next);
-  next.append(previous);
+  exchangeViews(next);
   root.lang = inEnglish() ? 'hi' : 'en';
   [document.title, alternate.dataset.title] = [alternate.dataset.title, document.title];
   [description.content, alternate.dataset.description] = [alternate.dataset.description, description.content];

@@ -825,3 +825,14 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
 .sectors ul{padding:0 14px 12px 34px;columns:2 230px;column-gap:34px}
 .sectors li{break-inside:avoid;padding-block:5px;line-height:1.55}
 .sectors li::marker{color:var(--blue)}
+
+/* In-flow standard banners. Never float over text or official actions. */
+.sponsor-space{margin:26px 0;padding-block:12px 15px;text-align:center;border-block:1px solid var(--line);color:var(--muted);clear:both}
+.sponsor-space[hidden],.sponsor-space.too-narrow>*,.sponsor-space.too-narrow{height:0;padding:0;margin:0;border:0;overflow:hidden}
+.sponsor-space.too-narrow>*{display:none}
+.banner-caption{font-size:.875rem;line-height:1.5;margin-bottom:8px}
+.banner-box{margin-inline:auto;max-width:100%;overflow:hidden}
+.banner-box iframe{border:0;display:block}
+.banner-preview .banner-box{display:grid;place-items:center;font-size:.925rem;background:var(--panel);border:1px dashed var(--line);border-radius:6px}
+@media(max-width:351px){.sponsor-space{margin-inline:-16px}}
+@media print{.sponsor-space{display:none}}
