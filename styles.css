@@ -855,3 +855,11 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
 .doc-choices details[open] summary::after{content:"−"}
 .doc-choices details[open] summary{color:var(--blue)}
 .doc-choices details p{padding:0 14px 13px;color:var(--ink);font-size:1rem;line-height:1.65}
+/* Supporting context stays inside the expanded answer. */
+.questions .answer-copy span{display:block;line-height:1.65;overflow-wrap:anywhere}
+.questions .answer-copy span+span{margin-top:9px}
+.questions .answer-refs{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;color:var(--muted);font-size:.9rem;line-height:1.5;padding:0 0 12px}
+.questions .answer-refs b{font-weight:600}
+.questions .answer-refs a{display:inline-flex;align-items:center;min-height:34px;overflow-wrap:anywhere}
+.topic .questions .answer-refs{padding-inline:18px}
+@media(max-width:540px){.topic .questions .answer-refs{padding-inline:12px}.questions .answer-refs b{flex-basis:100%}.questions .answer-refs a{min-height:40px}}

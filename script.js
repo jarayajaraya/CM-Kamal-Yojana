@@ -131,13 +131,17 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
+  ['booth','बूथ'], ['serial','क्रमांक','सीरियल'], ['number','no','नंबर','नम्बर','संख्या'],
+  ['csc','सीएससी','केंद्र','केन्द्र'], ['help','मदद','सहायता'], ['unavailable','down','ठप','503'], ['resend','दोबारा'], ['delay','delayed','देरी','देर'], ['error','कोड','code','एरर','त्रुटि'],
+  ['fraud','scam','ठगी','फर्जी','नकली'], ['submit','सबमिट','जमा'], ['edit','correction','सुधार','गलती','गलत'],
+
   ['otp','ओटीपी'], ['mobile','phone','मोबाइल','फोन'], ['dbt','डीबीटी'], ['address','पता','पते','एड्रेस'],
   ['proof','प्रूफ'], ['receipt','रसीद'], ['pan','पैन'], ['photo','फोटो'], ['linked','link','लिंक','जुड़ा'],
-  ['sector','सेक्टर'], ['draft','ड्राफ्ट'], ['submit','सबमिट','जमा'], ['portal','पोर्टल','website','वेबसाइट','server','सर्वर'], ['passbook','पासबुक'], ['ifsc','आईएफएससी'],
+  ['sector','सेक्टर'], ['draft','ड्राफ्ट'], ['portal','पोर्टल','website','वेबसाइट','server','सर्वर'], ['passbook','पासबुक'], ['ifsc','आईएफएससी'],
   ['fee','fees','free','शुल्क','फीस','निःशुल्क'], ['epic','ईपीआईसी'], ['status','स्थिति','स्टेटस'], ['contract','संविदा'], ['outsourcing','आउटसोर्सिंग'], ['मानदेय','honorarium'],['reference','रेफरेंस'],['फॉर्म6','form6'],
   ['ration','rationcard','rashan','raashan','राशन','रासन'], ['card','कार्ड'],
-  ['form','फॉर्म','फार्म','फारम'], ['apply','application','आवेदन','अप्लाई'],
-  ['registration','रजिस्ट्रेशन','पंजीकरण'], ['loan','ऋण','लोन'],
+  ['form','फॉर्म','फार्म','फारम'],
+  ['registration','रजिस्ट्रेशन','पंजीकरण','आवेदन','application','apply','अप्लाई'], ['loan','ऋण','लोन'],
   ['installment','installments','instalment','instalments','kist','किस्त','किश्त'], ['first','पहली','पहला','pehli'],
   ['second','दूसरी','दूसरा','dusri'], ['payment','भुगतान','पैसा','पैसे'],
   ['voter','वोटर','मतदाता'], ['list','लिस्ट','सूची'], ['age','उम्र','आयु'],
