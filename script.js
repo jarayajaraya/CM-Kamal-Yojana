@@ -131,6 +131,8 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
+  ['otp','ओटीपी'], ['mobile','phone','मोबाइल','फोन'], ['dbt','डीबीटी'], ['address','पता','पते','एड्रेस'],
+  ['proof','प्रूफ'], ['receipt','रसीद'], ['pan','पैन'], ['photo','फोटो'], ['linked','link','लिंक','जुड़ा'],
   ['sector','सेक्टर'], ['draft','ड्राफ्ट'], ['submit','सबमिट','जमा'], ['portal','पोर्टल','website','वेबसाइट','server','सर्वर'], ['passbook','पासबुक'], ['ifsc','आईएफएससी'],
   ['fee','fees','free','शुल्क','फीस','निःशुल्क'], ['epic','ईपीआईसी'], ['status','स्थिति','स्टेटस'], ['contract','संविदा'], ['outsourcing','आउटसोर्सिंग'], ['मानदेय','honorarium'],['reference','रेफरेंस'],['फॉर्म6','form6'],
   ['ration','rationcard','rashan','raashan','राशन','रासन'], ['card','कार्ड'],
@@ -151,7 +153,7 @@ const faqAliases = [
 ];
 const cleanFAQ = s => s.normalize('NFD').toLowerCase().replace(/[₹,\u093c]/g,'')
   .replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406)).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
-  .replace(/(form|फॉर्म)\s*6/g,'form 6').replace(/\b(?:ra{1,2}sh?an|ration)\s*card/g,'ration card').replace(/राशनकार्ड/g,'राशन कार्ड');
+  .replace(/(?:form|फॉर्म|फार्म)\s*([68])/g,'form $1').replace(/\b(?:ra{1,2}sh?an|ration)\s*card/g,'ration card').replace(/राशनकार्ड/g,'राशन कार्ड');
 const synonyms = new Map();
 for(const group of faqAliases){
   const words = group.map(cleanFAQ);
@@ -168,6 +170,10 @@ for(const view of [reading,alternate.content]){
 let beforeSearch;
 function filterQuestions(input) {
   const terms = cleanFAQ(input.value).split(' ').filter(Boolean).map(term=>synonyms.get(term)||[term]);
+  for(const btn of input.parentElement.querySelectorAll('[data-find]')){
+    if(btn.dataset.find)btn.setAttribute('aria-pressed',String(cleanFAQ(btn.dataset.find)===cleanFAQ(input.value)));
+    else btn.hidden=!terms.length;
+  }
   const topics=reading.querySelectorAll('#faq-results > section');
   if(terms.length && !beforeSearch) beforeSearch=Array.from(topics,s=>s.querySelector('details').open);
   let count = 0;
@@ -175,7 +181,7 @@ function filterQuestions(input) {
     let matches = 0;
     for (const panel of section.querySelectorAll('[data-question]')) {
       const words=faqIndex.get(panel.dataset.question);
-      panel.hidden = !terms.every(group=>group.some(term=>words.some(word=>term==='आय' ? word===term : word.startsWith(term))));
+      panel.hidden = !terms.every(group=>group.some(term=>words.some(word=>(term==='आय'||/^\d+$/.test(term)) ? word===term : word.startsWith(term))));
       if (!panel.hidden) matches++;
     }
     section.hidden = !matches;
@@ -198,6 +204,14 @@ function openTopic(hash) {
   if(group)group.open=true;
 }
 reading.addEventListener('click',e=>{
+  const button=e.target.closest('[data-find]');
+  if(button){
+    const input=reading.querySelector('#faq-filter');
+    input.value=button.getAttribute('aria-pressed')==='true'?'':button.dataset.find;
+    filterQuestions(input);
+    if(!button.dataset.find)input.focus({preventScroll:true});
+    return;
+  }
   const link=e.target.closest('.toc a');
   if(link)openTopic(link.hash);
 });
