@@ -820,3 +820,8 @@ html[lang=en] .poster-copy strong{letter-spacing:-.04em}
   .simple .stamp time{white-space:normal}
   .simple .apply-strip .apply-now small{font-weight:600}
 }
+.sectors{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:1rem}
+.sectors summary{padding:12px 14px;font-weight:700}
+.sectors ul{padding:0 14px 12px 34px;columns:2 230px;column-gap:34px}
+.sectors li{break-inside:avoid;padding-block:5px;line-height:1.55}
+.sectors li::marker{color:var(--blue)}

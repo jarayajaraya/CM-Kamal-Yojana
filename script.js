@@ -105,6 +105,7 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
+  ['sector','सेक्टर'], ['draft','ड्राफ्ट'], ['submit','सबमिट','जमा'], ['portal','पोर्टल','website','वेबसाइट','server','सर्वर'], ['passbook','पासबुक'], ['ifsc','आईएफएससी'],
   ['fee','fees','free','शुल्क','फीस','निःशुल्क'], ['epic','ईपीआईसी'], ['status','स्थिति','स्टेटस'], ['contract','संविदा'], ['outsourcing','आउटसोर्सिंग'], ['मानदेय','honorarium'],['reference','रेफरेंस'],['फॉर्म6','form6'],
   ['ration','rationcard','rashan','raashan','राशन','रासन'], ['card','कार्ड'],
   ['form','फॉर्म','फार्म','फारम'], ['apply','application','आवेदन','अप्लाई'],
