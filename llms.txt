@@ -14,12 +14,15 @@ See the dated sources on each page. Proposed schedules are subject to confirmati
 - [CM Kamal Yojana 2026 – Form fields and business sectors](https://kamalyojana.org/application-form/): Use this guide to prepare. Enter personal details only at cmkamal.up.gov.in.
 - [CM Kamal Yojana payment status and installments](https://kamalyojana.org/payment-status/): Track the application on the government portal. Confirm actual deposits with your bank.
 - [CM Kamal Yojana application dates and payment targets](https://kamalyojana.org/important-dates/): The portal launched on 14 December. Online registration opened on 15 December.
-- [CM Kamal Yojana 2026: 80 frequently asked questions](https://kamalyojana.org/faq/): Search by problem or error code. Tap a question to see what it means and what you can do.
+- [CM Kamal Yojana 2026: 124 frequently asked questions](https://kamalyojana.org/faq/): Search by problem or error code. Tap a question to see what it means and what you can do.
 - [CM Kamal Yojana 2026 – Latest updates and reports](https://kamalyojana.org/latest-updates/): On 15 December, applicants in several districts reported portal and OTP delays. Find steps for missing application numbers, voter details and requests for extra documents at centres.
+
+- [Application Status guide](https://kamalyojana.org/application-status/): Check status through the official government portal and understand approval versus payment.
+- [District-wise first-day applications](https://kamalyojana.org/updates/district-wise-applications/): Reported figures at 5 pm on 15 December, not live data.
 
 ## Reports
 
-- [CM Kamal Yojana – OTP delays and application status](https://kamalyojana.org/updates/official-portal-launch/): Applicants in Agra and Banda reported delays. What to do if you see a 503 error or receive no application number.
+- [CM Kamal Yojana – OTP delays and application status](https://kamalyojana.org/updates/official-portal-launch/): Applicants in Agra and Banda reported delays. What to do if you see a 503 or 504 error or receive no application number.
 - [CM Kamal Yojana – Mobile registration guide](https://kamalyojana.org/updates/online-registration-guide/): Follow the form from e-KYC to submission. A helper verifies first in assisted mode.
 - [CM Kamal Yojana without voter ID – Form 6 steps](https://kamalyojana.org/updates/apply-without-voter-id/): Check the electoral roll first. New voters can use their enrolment reference.
 - [CM Kamal Yojana – New document checklist and e-KYC](https://kamalyojana.org/updates/updated-documents-list/): Some applicants in Etawah were asked for extra paperwork. Learn which checks relate to voter enrolment and which to the scheme.
