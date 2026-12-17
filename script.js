@@ -79,6 +79,12 @@ function switchLanguage() {
     next.querySelector('#district').selectedIndex = reading.querySelector('#district').selectedIndex;
     next.querySelector('#locality').value = reading.querySelector('#locality').value;
   }
+  for (const input of reading.querySelectorAll('[data-check]')) {
+    const twin=next.querySelector('[data-check="'+input.dataset.check+'"]');
+    if(twin){if(input.type==='checkbox')twin.checked=input.checked;else twin.value=input.value;}
+  }
+  const districtChoice=reading.querySelector('#v35-district');
+  if(districtChoice)next.querySelector('#v35-district').value=districtChoice.value;
   exchangeViews(next);
   root.lang = inEnglish() ? 'hi' : 'en';
   [document.title, alternate.dataset.title] = [alternate.dataset.title, document.title];
@@ -224,6 +230,98 @@ reading.addEventListener('input', e=>{
   if(e.target.id==='faq-filter') filterQuestions(e.target);
 });
 
+// V35 applicant tools and privacy-safe Google Tag Manager event signals.
+// GTM must route these custom events to the existing GA4 property (see setup notes).
+function v35Track(name, params = {}) {
+  // No answers, dates of birth, input strings, phone numbers or identifiers are sent.
+  if (!/^([a-z][a-z0-9_]{0,39})$/.test(name)) return;
+  if (location.protocol !== 'https:' || !['kamalyojana.org','www.kamalyojana.org'].includes(location.hostname)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({event:name, ...params});
+}
+let v35Completed = false;
+let v35SearchTimer;
+let v35ChecklistReported = false;
+const v35Lang = (hi,en) => root.lang === 'en' ? en : hi;
+function v35Age() {
+  const dob=reading.querySelector('[data-check="dob"]');
+  if (!dob || !dob.value || !dob.validity.valid) return null;
+  const [y,m,d]=dob.value.split('-').map(Number);
+  if (!Number.isInteger(y)||y<1900||y>2027) return null;
+  return 2027-y-((m>1||(m===1&&d>1))?1:0);
+}
+function v35UpdateAge() {
+  const dob=reading.querySelector('[data-check="dob"]'); if (!dob) return;
+  const unknown=reading.querySelector('[data-check="ageunknown"]');
+  dob.disabled=unknown.checked;
+  const age=unknown.checked?null:v35Age();
+  reading.querySelector('#v35-age-output').textContent=age===null?'':v35Lang('1 जनवरी 2027 को Age: '+age+' साल','Age on 1 January 2027: '+age+' years');
+}
+function v35Result() {
+  const result=reading.querySelector('.v35-result');if(!result)return;
+  const inputs=Object.fromEntries([...reading.querySelectorAll('select[data-check]')].map(x=>[x.dataset.check,x.value]));
+  const unknown=reading.querySelector('[data-check="ageunknown"]').checked;
+  const age=unknown?null:v35Age();
+  const incomplete=Object.values(inputs).includes('')||(!unknown&&age===null);
+  const fail=[], verify=[], prep=[];
+  const push=(arr,hi,en)=>arr.push(v35Lang(hi,en));
+  if(incomplete){result.hidden=false;result.textContent=v35Lang('सभी सवालों का जवाब दें। यदि कोई जानकारी नहीं है, तो “पक्का नहीं” चुनें। Date of Birth सही भरें या “अभी नहीं पता” चुनें।','Answer every question. Choose “Not sure” if necessary, and enter a valid date of birth or select “I do not know”.');return false;}
+  if(age!==null&&(age<18||age>60))push(fail,'Age 18–60 साल की सीमा के बाहर है।','Age is outside the 18–60 range.');
+  if(age===null)push(verify,'Age की पुष्टि जरूरी है।','Age needs verification.');
+  if(inputs.residence==='no')push(fail,'UP की निवासी महिला होना जरूरी है।','The scheme requires a woman resident in Uttar Pradesh.');
+  if(inputs.residence==='unsure')push(verify,'UP Residence की पुष्टि करें।','Verify UP residence.');
+  if(inputs.voter==='no')push(prep,'UP Voter Registration / Form 6 की प्रक्रिया पूरी करें।','Complete UP voter registration or the Form 6 process.');
+  if(inputs.voter==='unsure')push(verify,'Voter List / Form 6 की स्थिति जांचें।','Verify voter list or Form 6 status.');
+  const issues={tax:['Income Tax देने वाली महिला या पति के लिए पात्रता नियम लागू है।','The income-tax exclusion applies to the woman or husband.','ITR और actual tax liability की पुष्टि करें।','Verify ITR and actual tax liability.'],gov:['परिवार में नियमित सरकारी नौकरी पात्रता रोक सकती है।','Regular government employment in the family may exclude eligibility.','Family Definition और Job Category की पुष्टि करें।','Verify family definition and employment category.'],contract:['सरकारी विभाग में खुद Contract / Outsourcing / मानदेय पर काम करना अपात्रता का नियम है।','Personally working in government on contract, outsourcing or honorarium is an exclusion.','Appointment Category की पुष्टि करें।','Verify the appointment category.'],elected:['निर्वाचित पद वाला नियम लागू है; ग्राम पंचायत सदस्य का अपवाद है।','The elected-office exclusion applies, except Gram Panchayat members.','निर्वाचित पद की Category की पुष्टि करें।','Verify the elected-office category.'],family:['एक Family से एक महिला; पहले आवेदन की स्थिति और Family Definition की जांच करें।','One woman per family; check the previous application and scheme family definition.','Family ID और Family Definition जांचें।','Check Family ID and scheme family definition.']};
+  for(const [key,labels] of Object.entries(issues)){
+    if(inputs[key]==='yes')push(key==='family'?verify:fail,labels[0],labels[1]);
+    if(inputs[key]==='unsure')push(verify,labels[2],labels[3]);
+  }
+  if(inputs.bank==='no')push(prep,'Payment के लिए अपने नाम का DBT-enabled Bank Account तैयार करें।','Prepare your own DBT-enabled bank account for payment.');
+  if(inputs.bank==='unsure')push(verify,'Bank से Aadhaar Seeding और DBT की स्थिति जांचें।','Check Aadhaar seeding and DBT status with the bank.');
+  const title=fail.length?v35Lang('कुछ Eligibility शर्तें पूरी नहीं दिख रही हैं','Some eligibility conditions appear unmet'):verify.length?v35Lang('Verification जरूरी है','Further verification needed'):prep.length?v35Lang('कुछ तैयारी बाकी है','Some preparation is still needed'):v35Lang('आप उपलब्ध मुख्य नियमों के अनुसार Eligible हो सकती हैं','You may be eligible under the main published rules');
+  result.replaceChildren();const strong=document.createElement('strong');strong.textContent=title;result.append(strong);
+  if(fail.length||verify.length||prep.length){const ul=document.createElement('ul');for(const text of [...fail,...verify,...prep]){const li=document.createElement('li');li.textContent=text;ul.append(li);}result.append(ul);}
+  const p=document.createElement('p');p.textContent=v35Lang('यह केवल जानकारी के लिए है। अंतिम निर्णय सरकारी Verification से होगा। ','This is informational only. Government verification determines eligibility. ');result.append(p);
+  for(const [url,label] of [['/eligibility/',v35Lang('Eligibility Rules','Eligibility rules')],['/documents/',v35Lang('Documents','Documents')],['/how-to-apply/',v35Lang('Application Guide','Application guide')]]){const a=document.createElement('a');a.href=url;a.textContent=label;p.append(a,document.createTextNode(' · '));}p.lastChild.textContent='';result.hidden=false;return true;
+}
+function v35District() {
+  const select=reading.querySelector('#v35-district');if(!select)return;
+  const link=reading.querySelector('#v35-district-link');
+  link.href='/helpline/'+(select.value?'#district-'+select.value:'');
+}
+function v35Activate() {
+  for(const e of reading.querySelectorAll('.v35-checker,.v35-district'))e.hidden=false;
+  v35UpdateAge();v35District();if(v35Completed)v35Result();
+}
+reading.addEventListener('change',e=>{
+  if(e.target.matches('[data-check]')){v35UpdateAge();v35Completed=false;const r=reading.querySelector('.v35-result');if(r)r.hidden=true;}
+  if(e.target.id==='v35-district'){v35District();v35Track('district_help_select');}
+  if(e.target.matches('.checklist input')){const boxes=[...reading.querySelectorAll('.checklist input')];if(boxes.length&&boxes.every(x=>x.checked)&&!v35ChecklistReported){v35ChecklistReported=true;v35Track('document_checklist_complete');}}
+});
+reading.addEventListener('click',e=>{
+  if(e.target.closest('[data-check-run]')){const done=v35Result();if(done&&!v35Completed)v35Track('eligibility_checker_complete');v35Completed=done;return;}
+  if(e.target.closest('[data-check-reset]')){for(const x of reading.querySelectorAll('[data-check]')){if(x.type==='checkbox')x.checked=false;else x.value='';}v35Completed=false;reading.querySelector('.v35-result').hidden=true;v35UpdateAge();return;}
+  if(e.target.closest('#language')){v35Track('language_switch');return;}
+  if(e.target.closest('[data-find]')){clearTimeout(v35SearchTimer);if(reading.querySelector('#faq-filter')?.value.trim())v35Track('faq_search');}
+  const a=e.target.closest('a[href]');if(!a)return;
+  const href=a.getAttribute('href');
+  if(href.startsWith('tel:')){v35Track('helpline_call_click',{contact_type:a.closest('[id^=district-]')?'district':'department'});return;}
+  const url=new URL(a.href,location.href);
+  if(url.hostname==='cmkamal.up.gov.in'){
+    if(/^\/Apply\/Aavedan\.aspx$/i.test(url.pathname))v35Track(url.searchParams.get('mode')==='anya'?'official_assisted_apply_click':'official_apply_click');
+    else if(/^\/Status\.aspx$/i.test(url.pathname))v35Track('official_status_click');
+    else if(url.pathname==='/')v35Track('official_portal_click');
+  }
+  const task=a.dataset.task;
+  if(task?.startsWith('error:'))v35Track('error_help_select',{task_name:task.slice(6)});
+  else if(task&&['apply','status','errors','eligibility','documents','helpline','next'].includes(task))v35Track('task_select',{task_name:task});
+  if(url.origin===location.origin&&url.pathname.startsWith('/updates/'))v35Track('update_article_click');
+});
+reading.addEventListener('input',e=>{if(e.target.id==='faq-filter'){clearTimeout(v35SearchTimer);if(e.target.value.trim())v35SearchTimer=setTimeout(()=>v35Track('faq_search'),650);}});
+// Capture a deliberate FAQ open, not automatic accordion expansion caused by search or translation.
+reading.addEventListener('click',e=>{const summary=e.target.closest('summary');const panel=summary?.parentElement;if(panel?.matches('[data-question],[data-home-faq]')&&!panel.open)v35Track('faq_answer_open');});
+
 function activateView() {
   const search = reading.querySelector('#faq-filter');
   if (search) {
@@ -235,6 +333,7 @@ function activateView() {
     reading.querySelectorAll('a[href$="/"]:not([target])').forEach(a=>a.href+='index.html');
   }
   updateCount();
+  v35Activate();
   updateTheme(root.classList.contains('dark'));
 }
 root.classList.add('js');
