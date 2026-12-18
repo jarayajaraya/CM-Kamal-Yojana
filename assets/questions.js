@@ -28,7 +28,8 @@
     article{padding:14px 0;border-bottom:1px solid var(--stroke);overflow-wrap:anywhere}
     article:last-child{border:0;padding-bottom:0}
     article p{font-size:1rem;color:var(--ink);white-space:pre-line}
-    article small{display:block;margin-bottom:5px}
+    .comment-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
+    .comment-meta time{flex:none;text-align:right;color:var(--sub);font-size:.85rem;line-height:1.45;white-space:pre-line}
     article .reply{margin:10px 0 0;border-left:3px solid #159877;padding-left:10px;color:var(--ink)}
     output{display:block;font-weight:700;margin-top:9px;color:var(--danger)}output.good{color:var(--success)}
     :focus-visible{outline:3px solid var(--link);outline-offset:2px}
@@ -64,6 +65,8 @@
     reader:['पाठक','Reader'], reply:['टीम का जवाब','Site team'], recent:['हाल के सवाल','Recent questions'], wait:['भेज रहे हैं…','Sending…']
   };
   const tr=k=>labels[k][document.documentElement.lang==='en'?1:0];
+  const day=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'});
+  const clock=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
   function showState(){
     note.classList.toggle('good',state==='sent');
     note.textContent=state?tr(state):'';
@@ -82,8 +85,12 @@
     add('h3',feed,tr('recent'));
     for(const row of messages){
       const entry=add('article',feed,'');
-      const date=new Date(row.created*1000).toLocaleDateString(document.documentElement.lang==='en'?'en-IN':'hi-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'});
-      add('small',entry,(row.display||tr('reader'))+' · '+date);
+      const meta=add('div',entry,'','comment-meta');
+      add('strong',meta,row.display||tr('reader'));
+      const created=new Date(row.created*1000);
+      const stamp=add('time',meta,day.format(created)+'\n'+clock.format(created)+' IST');
+      stamp.dateTime=created.toISOString();
+      stamp.lang='en';
       add('p',entry,row.question);
       if(row.reply){const box=add('div',entry,'','reply');add('strong',box,tr('reply'));add('p',box,row.reply);}
     }
