@@ -25,6 +25,8 @@ function updateCount() {
   const suffix = checked === total ? localize('तैयार', 'selected') : localize('तैयार', 'ready');
   counter.textContent = checked + ' / ' + total + ' ' + suffix;
   counter.hidden = false;
+  const bar=reading.querySelector('.doc-tools progress');
+  if(bar){bar.max=total;bar.value=checked;}
 }
 
 // Removing a loaded iframe, even briefly, reloads its content. Swap the
@@ -71,8 +73,10 @@ function switchLanguage() {
   slot.replaceWith(heading);
   const boxes = next.querySelectorAll('.checklist input');
   reading.querySelectorAll('.checklist input').forEach((box,i) => boxes[i].checked = box.checked);
-  const panels = next.querySelectorAll('details');
-  reading.querySelectorAll('details').forEach((panel,i) => panels[i].open = panel.open);
+  stopVoice();
+  const fixedPanels=view=>[...view.querySelectorAll('details')].filter(panel=>!panel.closest('.ranked,.visited'));
+  const panels=fixedPanels(next);
+  fixedPanels(reading).forEach((panel,i)=>{if(panels[i])panels[i].open=panel.open;});
   const filter = reading.querySelector('#faq-filter');
   if (filter) next.querySelector('#faq-filter').value = filter.value;
   if (next.querySelector('#district')) {
@@ -137,8 +141,11 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
-  ['booth','बूथ'], ['serial','क्रमांक','सीरियल'], ['number','no','नंबर','नम्बर','संख्या'],
-  ['csc','सीएससी','केंद्र','केन्द्र'], ['help','मदद','सहायता'], ['unavailable','down','ठप','503'], ['resend','दोबारा'], ['delay','delayed','देरी','देर'], ['error','कोड','code','एरर','त्रुटि'],
+  ['lost','kho','खो','खोया','गुम','missing','forgot','bhul','खोए'],['reject','rejected','rejection','रिजेक्ट','अस्वीकृत'],
+  ['expired','expire','एक्सपायर'],['pending','पेंडिंग','लंबित'],['approved','approve','मंजूर','स्वीकृत'],['failed','fail','फेल'],
+  ['helpline','हेल्पलाइन','contact','संपर्क','shikayat','complaint','शिकायत'],['invalid','इनवैलिड'],['check','चेक'],
+  ['booth','बूथ'], ['serial','क्रमांक','सीरियल'], ['number','no','nambar','numbar','नंबर','नम्बर','संख्या'],
+  ['csc','सीएससी','केंद्र','केन्द्र'], ['help','मदद','सहायता'], ['down','unavailable','ठप','503'], ['resend','दोबारा'], ['delay','delayed','देरी','देर'], ['error','कोड','code','एरर','त्रुटि'],
   ['fraud','scam','ठगी','फर्जी','नकली'], ['submit','सबमिट','जमा'], ['edit','correction','सुधार','गलती','गलत'],
 
   ['otp','ओटीपी'], ['mobile','phone','मोबाइल','फोन'], ['dbt','डीबीटी'], ['address','पता','पते','एड्रेस'],
@@ -147,9 +154,9 @@ const faqAliases = [
   ['fee','fees','free','शुल्क','फीस','निःशुल्क'], ['epic','ईपीआईसी'], ['status','स्थिति','स्टेटस'], ['contract','संविदा'], ['outsourcing','आउटसोर्सिंग'], ['मानदेय','honorarium'],['reference','रेफरेंस'],['फॉर्म6','form6'],
   ['ration','rationcard','rashan','raashan','राशन','रासन'], ['card','कार्ड'],
   ['form','फॉर्म','फार्म','फारम'],
-  ['registration','रजिस्ट्रेशन','पंजीकरण','आवेदन','application','apply','अप्लाई'], ['loan','ऋण','लोन'],
-  ['installment','installments','instalment','instalments','kist','किस्त','किश्त'], ['first','पहली','पहला','pehli'],
-  ['second','दूसरी','दूसरा','dusri'], ['payment','भुगतान','पैसा','पैसे'],
+  ['registration','avedan','aavedan','रजिस्ट्रेशन','पंजीकरण','आवेदन','application','apply','अप्लाई'], ['loan','ऋण','लोन'],
+  ['installment','kisht','installments','instalment','instalments','kist','किस्त','किश्त'], ['first','पहली','पहला','pehli'],
+  ['second','दूसरी','दूसरा','dusri'], ['payment','paisa','paise','pese','rupaye','रुपये','भुगतान','पैसा','पैसे'],
   ['voter','वोटर','मतदाता'], ['list','लिस्ट','सूची'], ['age','उम्र','आयु'],
   ['eligibility','eligible','पात्रता','पात्र'], ['family','परिवार','parivar'],
   ['document','documents','दस्तावेज','कागज'], ['certificate','प्रमाणपत्र','प्रमाण'],
@@ -157,9 +164,9 @@ const faqAliases = [
   ['bank','बैंक'], ['account','खाता','खाते'], ['pension','पेंशन'],
   ['training','ट्रेनिंग','प्रशिक्षण'], ['business','बिजनेस','व्यवसाय'],
   ['aadhaar','aadhar','आधार'], ['qualification','education','पढ़ाई','शिक्षा'],
-  ['deadline','last','अंतिम','आखिरी'], ['date','तारीख','तिथि'], ['marriage','married','शादी'],
+  ['deadline','last','lastdate','अंतिम','आखिरी'], ['date','तारीख','तिथि'], ['marriage','married','शादी'],
   ['student','छात्रा','छात्राओं'], ['scholarship','छात्रवृत्ति'], ['interest','ब्याज'],
-  ['verification','verified','सत्यापन','जांच'], ['employee','कर्मचारी'], ['tax','टैक्स','आयकर']
+  ['verification','verify','verified','सत्यापन','जांच'], ['employee','कर्मचारी'], ['tax','टैक्स','आयकर']
 ];
 const cleanFAQ = s => s.normalize('NFD').toLowerCase().replace(/[₹,\u093c]/g,'')
   .replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406)).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
@@ -169,78 +176,368 @@ for(const group of faqAliases){
   const words = group.map(cleanFAQ);
   for(const word of words) synonyms.set(word,words);
 }
-const faqIndex = new Map();
-for(const view of [reading,alternate.content]){
-  for(const panel of view.querySelectorAll('[data-question]')){
-    const key=panel.dataset.question;
-    const words=cleanFAQ(panel.querySelector('summary').textContent+' '+panel.querySelector('p').textContent).split(' ');
-    faqIndex.set(key,[...(faqIndex.get(key)||[]),...words]);
+// Reuse the published bilingual FAQ. Fetch it only when someone uses Home search.
+const catalog = new Map();
+const ignored = new Set(cleanFAQ('a an and the for i my is to in of what why how when do can will did does me it get has have was cm kamal yojana scheme se ka kya kab ko ki milega milegi milenge kabtak kyun kyu kaise kare karu hai h nahi nhi aa aaya aya rha raha rahi rahi aayega ayega aaegi aayegi aae ab हुआ है हैं क्या या की का के कैसे में मैं कब से को तो भी नहीं हुआ हो रही रहा आ आया आएगा आयेगा आएगी आएंगे आएंगे मिलेंगे मिलेगी मिलेगा करूं करें पर क्यों और मेरा').split(' '));
+const termsFor = text => [...new Set(cleanFAQ(text).split(' ').filter(w=>w && !ignored.has(w)).map(w=>synonyms.get(w)?.[0]||w))];
+function indexQuestions(hi,en) {
+  const english=new Map([...en.querySelectorAll('[data-question]')].map(q=>[q.dataset.question,q]));
+  for(const q of hi.querySelectorAll('[data-question]')){
+    const id=q.dataset.question, twin=english.get(id);
+    if(!twin)continue;
+    const title=panel=>panel.querySelector('summary').textContent.trim().replace(/\s+/g,' ');
+    const titles=[title(q),title(twin)];
+    catalog.set(id,{panels:[q,twin],titles,topic:q.closest('section').id,
+      keywords:termsFor(titles.join(' ')),body:termsFor(q.querySelector('p').textContent+' '+twin.querySelector('p').textContent)});
   }
 }
-let beforeSearch;
-function filterQuestions(input) {
-  const terms = cleanFAQ(input.value).split(' ').filter(Boolean).map(term=>synonyms.get(term)||[term]);
-  for(const btn of input.parentElement.querySelectorAll('[data-find]')){
-    if(btn.dataset.find)btn.setAttribute('aria-pressed',String(cleanFAQ(btn.dataset.find)===cleanFAQ(input.value)));
-    else btn.hidden=!terms.length;
-  }
-  const topics=reading.querySelectorAll('#faq-results > section');
-  if(terms.length && !beforeSearch) beforeSearch=Array.from(topics,s=>s.querySelector('details').open);
-  let count = 0;
-  topics.forEach((section,i)=>{
-    let matches = 0;
-    for (const panel of section.querySelectorAll('[data-question]')) {
-      const words=faqIndex.get(panel.dataset.question);
-      panel.hidden = !terms.every(group=>group.some(term=>words.some(word=>(term==='आय'||/^\d+$/.test(term)) ? word===term : word.startsWith(term))));
-      if (!panel.hidden) matches++;
+indexQuestions(reading,alternate.content);
+let loading;
+function ensureCatalog(){
+  if(catalog.size)return Promise.resolve();
+  if(!loading)loading=fetch('/faq/').then(async r=>{
+    if(!r.ok)throw Error('FAQ unavailable');
+    const fragment=document.createElement('template');
+    fragment.innerHTML=await r.text();
+    const doc=fragment.content;
+    indexQuestions(doc.querySelector('#reading'),doc.querySelector('#alternate').content);
+    if(!catalog.size)throw Error('Missing FAQ');
+  }).finally(()=>{loading=null;});
+  return loading;
+}
+// Pin very specific intents before matching question titles, then answer text.
+function rankQuestions(query){
+  const words=termsFor(query), has=(...keys)=>keys.every(key=>words.includes(key));
+  const prefer=[];
+  if(has('953'))prefer.push('73');
+  else if(has('111'))prefer.push('74');
+  else if(has('504'))prefer.push('124');
+  else if(has('503')||has('portal','down'))prefer.push('64');
+  else if(has('otp'))prefer.push(has('expired')?'83':'59');
+  else if(has('aadhaar','invalid'))prefer.push('81');
+  else if(has('voter','verification'))prefer.push('82');
+  else if(has('reject'))prefer.push('123','125');
+  else if(has('number','lost')&&!has('voter')&&!has('mobile')&&!has('aadhaar'))prefer.push('75');
+  else if(has('form','6')&&words.length===2)prefer.push('43','118');
+  else if(has('dbt','failed'))prefer.push('55');
+  else if(has('installment','second'))prefer.push('15');
+  else if(has('approved')||has('payment','pending'))prefer.push('103');
+  else if(has('pending'))prefer.push('125');
+  else if(has('status')&&words.every(w=>['status','registration','form','check'].includes(w)))prefer.push('51','125','75');
+  else if(has('deadline'))prefer.push('13');
+  else if(has('helpline'))prefer.push('120');
+  else if(has('ration'))prefer.push('4');
+  else if(has('payment')&&has('status'))prefer.push('103','14');
+  else if((has('payment')||has('installment')||has('10000'))&&words.every(w=>['payment','10000','installment','first','bank','account','aayenge','aayegi','credited'].includes(w)))prefer.push('14','103');
+  else if(has('registration','number'))prefer.push('75','51');
+  if(!words.length)return [];
+  const hits=[];
+  for(const [id,entry] of catalog){
+    let score=0,count=0;
+    for(const w of words){
+      const prefix=x=>w.length>=3 && !/^\d+$/.test(w) && x.startsWith(w);
+      const pts=entry.keywords.includes(w)?10:entry.keywords.some(prefix)?6:entry.body.includes(w)?2:entry.body.some(prefix)?1:0;
+      if(pts){count++;score+=pts;}
     }
-    section.hidden = !matches;
-    section.querySelector('.topic-count').textContent=matches;
-    const group=section.querySelector('.topic-group');
-    if(terms.length) group.open=!!matches;
-    else if(beforeSearch) group.open=beforeSearch[i];
-    reading.querySelectorAll('a[href="#'+section.id+'"]').forEach(link=>link.hidden = !matches);
-    count += matches;
-  });
-  if(!terms.length) beforeSearch=undefined;
-  reading.querySelector('.toc').hidden = !count;
-  input.parentElement.querySelector('output').textContent = !terms.length ? '' : count
-    ? count + localize(count===1?' सवाल मिला':' सवाल मिले', count===1?' result':' results')
-    : localize('कोई सवाल नहीं मिला। दूसरा शब्द लिखें।','No results. Try a different word.');
+    if(prefer.includes(id))score+=1000-prefer.indexOf(id)*100;
+    else if(count<Math.ceil(words.length*.8))continue;
+    hits.push({id,score});
+  }
+  return hits.sort((a,b)=>b.score-a.score).map(hit=>hit.id);
 }
-function openTopic(hash) {
-  if(!hash.startsWith('#part-'))return;
-  const group=document.getElementById(hash.slice(1))?.querySelector('.topic-group');
-  if(group)group.open=true;
+function make(tag,cls,text){
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text)n.textContent=text;
+  return n;
 }
-reading.addEventListener('click',e=>{
-  const button=e.target.closest('[data-find]');
-  if(button){
-    const input=reading.querySelector('#faq-filter');
-    input.value=button.getAttribute('aria-pressed')==='true'?'':button.dataset.find;
-    filterQuestions(input);
-    if(!button.dataset.find)input.focus({preventScroll:true});
+function action(label,key){
+  const el=make('button','',label);el.type='button';el.dataset.action=key;return el;
+}
+function faqLink(id){
+  const a=make('a','',catalog.get(id).titles[+inEnglish()]);
+  a.href=(reading.querySelector('#faq-results')?'':'/faq/')+'#question-'+id;
+  return a;
+}
+const historyKey='kamal-recent-questions';
+function recentIds(){
+  try{return (JSON.parse(sessionStorage.getItem(historyKey))||[]).filter(id=>/^\d+$/.test(id)).slice(0,4);}catch{return [];}
+}
+function recentList(){
+  const box=reading.querySelector('.visited');if(!box)return;
+  const ids=recentIds().filter(id=>catalog.has(id));
+  box.hidden=!ids.length;
+  if(!ids.length)return;
+  const summary=make('summary','',localize('हाल में देखे सवाल','Recently viewed questions'));
+  box.replaceChildren(summary,...ids.map(faqLink),action(localize('सूची हटाएँ','Clear list'),'clear'));
+}
+function remember(id){
+  try{sessionStorage.setItem(historyKey,JSON.stringify([id,...recentIds().filter(i=>i!==id)].slice(0,4)));}catch{}
+  recentList();
+}
+const relatedSets=['14 103 55 68 104 99 100 15 97','125 51 123 75 78 62 20','59 83 73 74 67 85','64 124 86 87 80','82 114 43 118 61 117 77','3 4 5 44 45 76','13 2 1 42 119 120'];
+function relatedIds(id){
+  const group=relatedSets.map(g=>g.split(' ')).find(g=>g.includes(id));
+  return (group||[...catalog.keys()].filter(key=>catalog.get(key).topic===catalog.get(id)?.topic))
+    .filter(k=>k!==id && catalog.has(k)).slice(0,2);
+}
+let speaking;
+function stopVoice(){
+  if(!speaking)return;
+  const btn=speaking;speaking=null;
+  speechSynthesis.cancel();
+  btn.textContent=btn.dataset.label;btn.setAttribute('aria-pressed','false');
+}
+function say(panel,button){
+  const wasPlaying=speaking===button;
+  stopVoice();if(wasPlaying)return;
+  const text=[...panel.querySelectorAll('summary,p:not(.answer-refs)')].map(el=>el.textContent.trim()).join('. ');
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=inEnglish()?'en-IN':'hi-IN';utterance.rate=.92;
+  const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')===utterance.lang&&v.localService);
+  if(voice)utterance.voice=voice;
+  speaking=button;button.textContent=localize('रोकें','Stop');button.setAttribute('aria-pressed','true');
+  utterance.onend=utterance.onerror=e=>{
+    if(speaking!==button)return;
+    speaking=null;button.textContent=button.dataset.label;button.setAttribute('aria-pressed','false');
+    if(e.type==='error')button.textContent=localize('आवाज़ उपलब्ध नहीं','Audio unavailable');
+  };
+  speechSynthesis.speak(utterance);
+}
+window.addEventListener('pagehide',stopVoice);
+const votes=new Map();
+function toolsFor(panel){
+  if(panel.querySelector('.answer-tools'))return;
+  const id=panel.dataset.question||panel.dataset.homeFaq;
+  const tools=make('div','answer-tools');
+  if('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window){
+    const btn=action(localize('▶ सुनें','▶ Listen'),'listen');
+    btn.dataset.label=btn.textContent;btn.setAttribute('aria-pressed','false');tools.append(btn);
+  }
+  const share=make('a','',localize('WhatsApp पर भेजें','Share via WhatsApp'));
+  share.href='https://wa.me/?text='+encodeURIComponent(panel.querySelector('summary').textContent.trim()+'\nhttps://kamalyojana.org/faq/#question-'+id);
+  share.rel='noopener noreferrer';share.target='_blank';
+  share.onclick=()=>v35Track('faq_share',{question_id:id});
+  const vote=make('div','rate');vote.setAttribute('aria-live','polite');
+  if(votes.has(id))vote.textContent=localize('आपकी राय के लिए धन्यवाद।','Thanks for your feedback.');
+  else vote.append(localize('जवाब काम आया?','Was this helpful?'),action(localize('हाँ','Yes'),'yes'),action(localize('नहीं','No'),'no'));
+  tools.append(share,vote);
+  if(catalog.has(id)){
+    const related=make('div','similar');
+    related.append(make('strong','',localize('ये भी देखें','Related questions')),...relatedIds(id).map(faqLink));
+    tools.append(related);
+  }
+  panel.append(tools);
+}
+function activateAnswer(panel){
+  const id=panel.dataset.question||panel.dataset.homeFaq;
+  toolsFor(panel);remember(id);
+  v35Track('faq_answer_open',{question_id:id,question_topic:catalog.get(id)?.topic||'home'});
+  if(!catalog.size)ensureCatalog().then(()=>{
+    if(!panel.isConnected)return;
+    const links=make('div','similar');
+    links.append(make('strong','',localize('ये भी देखें','Related questions')),...relatedIds(id).map(faqLink));
+    panel.querySelector('.answer-tools')?.append(links);recentList();
+  }).catch(()=>{});
+}
+function searchInit(){
+  const input=reading.querySelector('#faq-filter');if(!input)return;
+  const field=input.closest('.faq-search,.find-box');
+  field.hidden=false;
+  if(!reading.querySelector('#matches')){
+    const list=make('div','questions ranked');list.id='matches';list.hidden=true;
+    const recent=make('details','visited');recent.hidden=true;
+    field.after(list,recent);
+    input.setAttribute('aria-controls','matches');input.maxLength=100;
+    field.querySelectorAll('[data-find]').forEach(b=>b.setAttribute('aria-controls','matches'));
+    if(!field.querySelector('[data-find=""]')){
+      const clear=action(localize('हटाएँ','Clear'),'reset');clear.dataset.find='';clear.hidden=true;
+      field.querySelector('.quick').append(clear);
+    }
+  }
+  if(recentIds().length)ensureCatalog().then(recentList).catch(()=>{});
+  else recentList();
+  filterQuestions(input,false);
+}
+function showSearch(input,on){
+  const matches=reading.querySelector('#matches');
+  matches.hidden=!on;
+  const full=reading.querySelector('#faq-results');
+  if(full)full.closest('.columns').hidden=on;
+  if(!on){
+    input.closest('.faq-search,.find-box').querySelector('output').textContent='';
+    matches.replaceChildren();
+  }
+  return matches;
+}
+let searchRun=0, searchTimer;
+async function filterQuestions(input,track=true){
+  const run=++searchRun, query=input.value.trim(), field=input.closest('.faq-search,.find-box');
+  clearTimeout(searchTimer);
+  for(const b of field.querySelectorAll('[data-find]')){
+    if(!b.dataset.find)b.hidden=!query;
+    else b.setAttribute('aria-pressed',String(cleanFAQ(query)===cleanFAQ(b.dataset.find)));
+  }
+  stopVoice();
+  const list=showSearch(input,!!query);
+  if(!query)return;
+  const output=field.querySelector('output');
+  list.replaceChildren();
+  if(!catalog.size)output.textContent=localize('सवाल खोज रहे हैं…','Searching…');
+  try{await ensureCatalog();}catch{
+    if(run!==searchRun||!input.isConnected)return;
+    output.textContent=localize('Search लोड नहीं हो पाया।','Search could not load.');
+    const a=make('a','',localize('सभी सवाल खोलें','Open all questions'));a.href='/faq/';list.append(a);return;
+  }
+  if(run!==searchRun||!input.isConnected)return;
+  const hits=rankQuestions(query);
+  if(track)searchTimer=setTimeout(()=>{
+    v35Track('faq_search',{result_count:hits.length});
+    if(!hits.length)v35Track('faq_no_results');
+  },700);
+  if(!hits.length){
+    output.textContent=localize('जवाब नहीं मिला। छोटा शब्द लिखें या नीचे चुनें।','Try a shorter phrase or choose a topic below.');
+    list.append(...['59','75','14','120'].filter(id=>catalog.has(id)).map(faqLink));
     return;
   }
-  const link=e.target.closest('.toc a');
-  if(link)openTopic(link.hash);
+  output.textContent=hits.length+localize(' सवाल मिले',hits.length===1?' match':' matches');
+  let pos=0;
+  function more(){
+    list.querySelector('[data-more]')?.remove();
+    const to=Math.min(pos+5,hits.length);
+    for(;pos<to;pos++){
+      const panel=catalog.get(hits[pos]).panels[+inEnglish()].cloneNode(true);
+      panel.removeAttribute('id');panel.open=false;panel.querySelector('.answer-tools')?.remove();
+      list.append(panel);
+    }
+    if(pos<hits.length){
+      const btn=action(localize('और सवाल देखें','Show more questions'),'more');
+      btn.dataset.more='';btn.onclick=()=>{const first=pos;more();list.children[first].querySelector('summary').focus();};list.append(btn);
+    }
+  }
+  more();
+}
+function openTopic(hash){
+  if(hash.startsWith('#part-')){
+    const group=document.getElementById(hash.slice(1))?.querySelector('.topic-group');
+    if(group)group.open=true;
+  }
+  if(!/^#question-\d+$/.test(hash))return;
+  const panel=document.getElementById(hash.slice(1));if(!panel)return;
+  const input=reading.querySelector('#faq-filter');
+  if(input.value){input.value='';filterQuestions(input,false);}
+  panel.closest('.topic-group').open=true;
+  panel.open=true;activateAnswer(panel);
+  requestAnimationFrame(()=>{panel.scrollIntoView({block:'start'});panel.querySelector('summary').focus({preventScroll:true});});
+}
+reading.addEventListener('click',e=>{
+  const chip=e.target.closest('[data-find]');
+  if(chip){
+    const input=reading.querySelector('#faq-filter');
+    input.value=chip.getAttribute('aria-pressed')==='true'?'':chip.dataset.find;
+    filterQuestions(input);if(!chip.dataset.find)input.focus({preventScroll:true});
+    return;
+  }
+  const btn=e.target.closest('[data-action]');
+  const panel=e.target.closest('[data-question],[data-home-faq]');
+  if(btn?.dataset.action==='clear'){
+    try{sessionStorage.removeItem(historyKey);}catch{}
+    recentList();
+  }
+  if(panel&&btn){
+    const id=panel.dataset.question||panel.dataset.homeFaq;
+    if(btn.dataset.action==='listen')say(panel,btn);
+    if(['yes','no'].includes(btn.dataset.action)){
+      if(!votes.has(id))v35Track('faq_feedback',{question_id:id,helpful:btn.dataset.action});
+      votes.set(id,btn.dataset.action);
+      for(const vote of reading.querySelectorAll('[data-question="'+id+'"] .rate,[data-home-faq="'+id+'"] .rate')){
+        vote.textContent=localize('आपकी राय के लिए धन्यवाद।','Thanks for your feedback.');
+        if(btn.dataset.action==='no'){
+          const a=make('a','',localize('मदद खोजें','Get help'));a.href='/helpline/';vote.append(a);
+        }
+      }
+    }
+  }
+  const a=e.target.closest('a');
+  if(a?.getAttribute('href')?.startsWith('#question-')&&a.hash===location.hash){e.preventDefault();openTopic(a.hash);}
+  else if(a?.closest('.toc'))openTopic(a.hash);
+  const summary=e.target.closest('summary');
+  if(!summary)return;
+  if(panel){
+    if(!panel.open)activateAnswer(panel);
+    else if(panel.contains(speaking))stopVoice();
+  }
+  const guide=summary.closest('details[data-guide]');
+  if(guide&&!guide.open){
+    if(guide.getAttribute('name')==='errors')v35Track('error_help_select',{task_name:guide.dataset.guide});
+    else v35Track('guidance_open',{guide_type:'payment'});
+  }
 });
 window.addEventListener('hashchange',()=>openTopic(location.hash));
-reading.addEventListener('input', e=>{
-  if(e.target.id==='faq-filter') filterQuestions(e.target);
-});
+reading.addEventListener('input',e=>{if(e.target.id==='faq-filter')filterQuestions(e.target);});
+reading.addEventListener('focusin',e=>{if(e.target.id==='faq-filter')ensureCatalog().catch(()=>{});});
+
+// Only the district cards contain phone numbers. Use them for the quick picker too.
+let chosenContact='', chosenDay='';
+function initDirectory(){
+  const box=reading.querySelector('.pick-contact');if(!box)return;
+  const cards=[...reading.querySelectorAll('article[id^="district-"]')];
+  const label=make('label','',localize('अपना ज़िला चुनें','Choose your district'));
+  label.htmlFor='district-call';
+  const select=make('select');select.id=label.htmlFor;
+  select.add(new Option(localize('ज़िले का नाम','Select a district'),''));
+  for(const card of cards)select.add(new Option(card.querySelector('h3').textContent,card.id));
+  select.add(new Option(localize('मेरा ज़िला नहीं दिख रहा','My district is missing'),'part-2'));
+  box.hidden=false;
+  const result=make('div','contact-preview');result.setAttribute('aria-live','polite');
+  box.replaceChildren(label,select,result);
+  function show(){
+    result.replaceChildren();if(!select.value)return;
+    const original=document.getElementById(select.value);
+    for(const item of original.querySelectorAll('.help-badge,p,.help-phones'))result.append(item.cloneNode(true));
+    const a=make('a','',localize('मूल जानकारी देखें','See full listing')+' ↓');a.href='#'+original.id;result.append(a);
+  }
+  select.value=chosenContact;show();
+  select.onchange=()=>{chosenContact=select.value;show();v35Track('district_help_select');};
+}
+function initUpdates(){
+  const grid=reading.querySelector('.inside > .stories');
+  if(!grid)return;
+  const days=[...new Set([...grid.querySelectorAll('time')].map(t=>t.dateTime.slice(0,10)))].sort().reverse();
+  if(!days.length)return;
+  let filters=reading.querySelector('.by-day');
+  if(!filters){
+    filters=make('div','by-day');grid.before(filters);
+    filters.append(make('strong','',localize('दिन के हिसाब से अपडेट','Updates by day')));
+    for(const day of ['',...days]){
+      const label=day?new Date(day+'T12:00:00').toLocaleDateString(inEnglish()?'en-IN':'hi-IN',{day:'numeric',month:'short'}):localize('सभी','All');
+      const btn=action(label,'day');btn.dataset.date=day;
+      btn.onclick=()=>{chosenDay=day;initUpdates();};filters.append(btn);
+    }
+  }
+  for(const btn of filters.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(chosenDay===btn.dataset.date));
+  for(const card of grid.querySelectorAll('article'))card.hidden=!!chosenDay&&!card.querySelector('time')?.dateTime.startsWith(chosenDay);
+}
+function initChecklist(){
+  const head=reading.querySelector('#documents .list-head');if(!head||reading.querySelector('.doc-tools'))return;
+  const bar=make('div','doc-tools');
+  const meter=make('progress');meter.setAttribute('aria-label',localize('Documents की तैयारी','Documents ready'));
+  const download=make('a','',localize('Checklist PDF डाउनलोड करें','Download checklist PDF')+' ↓');
+  download.href='/assets/checklist-'+root.lang+'.pdf';download.download='kamal-checklist-'+root.lang+'.pdf';
+  download.onclick=()=>v35Track('checklist_download');
+  bar.append(meter,download);head.after(bar);
+}
 
 // V35 applicant tools and privacy-safe Google Tag Manager event signals.
-// GTM must route these custom events to the existing GA4 property (see setup notes).
+// The published Google tag already configures this stream. Send once without another config or page view.
 function v35Track(name, params = {}) {
   // No answers, dates of birth, input strings, phone numbers or identifiers are sent.
   if (!/^([a-z][a-z0-9_]{0,39})$/.test(name)) return;
   if (location.protocol !== 'https:' || !['kamalyojana.org','www.kamalyojana.org'].includes(location.hostname)) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({event:name, ...params});
+  if(typeof window.gtag==='function')window.gtag('event',name,{send_to:'G-JQP4KPSFCB',...params});
 }
 let v35Completed = false;
-let v35SearchTimer;
+
 let v35ChecklistReported = false;
 const v35Lang = (hi,en) => root.lang === 'en' ? en : hi;
 function v35Age() {
@@ -270,6 +567,7 @@ function v35Result() {
   if(age===null)push(verify,'Age की पुष्टि जरूरी है।','Age needs verification.');
   if(inputs.residence==='no')push(fail,'UP की निवासी महिला होना जरूरी है।','The scheme requires a woman resident in Uttar Pradesh.');
   if(inputs.residence==='unsure')push(verify,'UP Residence की पुष्टि करें।','Verify UP residence.');
+  if(inputs.voter==='pending')push(verify,'Form 6 की रसीद रखें। Voter List में नाम जुड़ने की स्थिति अलग से जाँचें।','Keep your Form 6 receipt and check whether your voter registration is confirmed.');
   if(inputs.voter==='no')push(prep,'UP Voter Registration / Form 6 की प्रक्रिया पूरी करें।','Complete UP voter registration or the Form 6 process.');
   if(inputs.voter==='unsure')push(verify,'Voter List / Form 6 की स्थिति जांचें।','Verify voter list or Form 6 status.');
   const issues={tax:['Income Tax देने वाली महिला या पति के लिए पात्रता नियम लागू है।','The income-tax exclusion applies to the woman or husband.','ITR और actual tax liability की पुष्टि करें।','Verify ITR and actual tax liability.'],gov:['परिवार में नियमित सरकारी नौकरी पात्रता रोक सकती है।','Regular government employment in the family may exclude eligibility.','Family Definition और Job Category की पुष्टि करें।','Verify family definition and employment category.'],contract:['सरकारी विभाग में खुद Contract / Outsourcing / मानदेय पर काम करना अपात्रता का नियम है।','Personally working in government on contract, outsourcing or honorarium is an exclusion.','Appointment Category की पुष्टि करें।','Verify the appointment category.'],elected:['निर्वाचित पद वाला नियम लागू है; ग्राम पंचायत सदस्य का अपवाद है।','The elected-office exclusion applies, except Gram Panchayat members.','निर्वाचित पद की Category की पुष्टि करें।','Verify the elected-office category.'],family:['एक Family से एक महिला; पहले आवेदन की स्थिति और Family Definition की जांच करें।','One woman per family; check the previous application and scheme family definition.','Family ID और Family Definition जांचें।','Check Family ID and scheme family definition.']};
@@ -303,10 +601,10 @@ reading.addEventListener('click',e=>{
   if(e.target.closest('[data-check-run]')){const done=v35Result();if(done&&!v35Completed)v35Track('eligibility_checker_complete');v35Completed=done;return;}
   if(e.target.closest('[data-check-reset]')){for(const x of reading.querySelectorAll('[data-check]')){if(x.type==='checkbox')x.checked=false;else x.value='';}v35Completed=false;reading.querySelector('.v35-result').hidden=true;v35UpdateAge();return;}
   if(e.target.closest('#language')){v35Track('language_switch');return;}
-  if(e.target.closest('[data-find]')){clearTimeout(v35SearchTimer);if(reading.querySelector('#faq-filter')?.value.trim())v35Track('faq_search');}
+
   const a=e.target.closest('a[href]');if(!a)return;
   const href=a.getAttribute('href');
-  if(href.startsWith('tel:')){v35Track('helpline_call_click',{contact_type:a.closest('[id^=district-]')?'district':'department'});return;}
+  if(href.startsWith('tel:')){v35Track('helpline_call_click',{contact_type:a.closest('article[id^=district-],.contact-preview')?'district':'department'});return;}
   const url=new URL(a.href,location.href);
   if(url.hostname==='cmkamal.up.gov.in'){
     if(/^\/Apply\/Aavedan\.aspx$/i.test(url.pathname))v35Track(url.searchParams.get('mode')==='anya'?'official_assisted_apply_click':'official_apply_click');
@@ -315,19 +613,14 @@ reading.addEventListener('click',e=>{
   }
   const task=a.dataset.task;
   if(task?.startsWith('error:'))v35Track('error_help_select',{task_name:task.slice(6)});
-  else if(task&&['apply','status','errors','eligibility','documents','helpline','next'].includes(task))v35Track('task_select',{task_name:task});
+  else if(task&&['apply','status','errors','payment','eligibility','documents','helpline','next'].includes(task))v35Track('task_select',{task_name:task});
   if(url.origin===location.origin&&url.pathname.startsWith('/updates/'))v35Track('update_article_click');
 });
-reading.addEventListener('input',e=>{if(e.target.id==='faq-filter'){clearTimeout(v35SearchTimer);if(e.target.value.trim())v35SearchTimer=setTimeout(()=>v35Track('faq_search'),650);}});
-// Capture a deliberate FAQ open, not automatic accordion expansion caused by search or translation.
-reading.addEventListener('click',e=>{const summary=e.target.closest('summary');const panel=summary?.parentElement;if(panel?.matches('[data-question],[data-home-faq]')&&!panel.open)v35Track('faq_answer_open');});
+
 
 function activateView() {
-  const search = reading.querySelector('#faq-filter');
-  if (search) {
-    search.parentElement.hidden = false;
-    filterQuestions(search);
-  }
+  searchInit();initDirectory();initUpdates();initChecklist();
+  for(const panel of reading.querySelectorAll('[data-question][open],[data-home-faq][open]'))toolsFor(panel);
   for(const el of reading.querySelectorAll('.preferences,#csc form'))el.hidden=false;
   if(location.protocol==='file:'){
     reading.querySelectorAll('a[href$="/"]:not([target])').forEach(a=>a.href+='index.html');
@@ -337,7 +630,6 @@ function activateView() {
   updateTheme(root.classList.contains('dark'));
 }
 root.classList.add('js');
-openTopic(location.hash);
 let previousView;
 try{
   const pref=JSON.parse(sessionStorage.getItem(prefKey));
@@ -346,4 +638,5 @@ try{
 }catch{}
 if(previousView?.en)switchLanguage();else activateView();
 if(previousView?.dark)updateTheme(true);
+openTopic(location.hash);
 window.addEventListener('pageshow',updateCount);

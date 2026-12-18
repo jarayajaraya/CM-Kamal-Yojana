@@ -30,3 +30,12 @@ See the dated sources on each page. Proposed schedules are subject to confirmati
 - [CM Kamal Yojana – Government jobs and contract workers](https://kamalyojana.org/updates/government-employee-eligibility/): Regular government employment and government contract work have different effects on family members.
 - [CM Kamal Yojana – Family and dependent parent rules](https://kamalyojana.org/updates/updated-family-rules/): Unmarried children and dependent parents count. A common address alone does not settle eligibility.
 - [CM Kamal Yojana scam warning – Check the official site](https://kamalyojana.org/updates/fake-website-alert/): How to recognise the genuine portal and avoid requests for money or verification codes.
+
+## District help and troubleshooting
+
+- [District helplines](https://kamalyojana.org/helpline/) – Find local assistance and complaint numbers by district.
+- [Aadhaar centres](https://kamalyojana.org/updates/aadhaar-centre-women-counters/) – Check local counter availability.
+- [Aadhaar verification](https://kamalyojana.org/updates/aadhaar-verification-error/) – What to do after an invalid response.
+- [Approved but unpaid](https://kamalyojana.org/updates/application-approved-payment-pending/) – Distinguish approval from a bank credit.
+- [Post office and DBT](https://kamalyojana.org/updates/post-office-ippb-dbt/) – Check payment readiness.
+- [Voter ID verification](https://kamalyojana.org/updates/voter-id-verification-error/) – Resolve EPIC matching issues.
