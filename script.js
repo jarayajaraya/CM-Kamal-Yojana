@@ -137,6 +137,7 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
+  ['husband','पति','pati','husbands'], ['beneficiary','लाभार्थी','लाभार्थियों','beneficiaries'],
   ['transgender','trans','ट्रांसजेंडर','किन्नर','kinnar'],['budget','बजट','अनुपूरक'],
   ['helper','assisted','सहायक'],['closed','band','बंद','shutdown','close'],
 
@@ -208,7 +209,10 @@ function ensureCatalog(){
 function rankQuestions(query){
   const words=termsFor(query), has=(...keys)=>keys.every(key=>words.includes(key));
   const prefer=[];
-  if(has('transgender'))prefer.push('12');
+  if(has('husband','account')||has('husband','bank'))prefer.push('98');
+  else if(has('beneficiary','list'))prefer.push('51');
+  else if(has('fraud')||has('1930')||has('upi','pin'))prefer.push('79');
+  else if(has('transgender'))prefer.push('12');
   else if(has('budget')||has('60325')||has('60000'))prefer.push('39');
   else if(has('helper'))prefer.push('56');
   else if(has('closed')&&!has('mobile'))prefer.push('64');
