@@ -22,8 +22,13 @@
     if (slot.dataset.loaded || slot.hidden) return;
     const box = slot.querySelector('.banner-box');
     const width = slot.clientWidth;
+    // Never substitute a tall rectangle for the first narrow banner.
+    if (slot.dataset.banner === 'lead' && width < units.mobile[0]) {
+      slot.hidden = true;
+      return;
+    }
     const name = slot.dataset.banner === 'rectangle' ? 'rectangle'
-      : width >= 728 ? 'wide' : width >= 320 ? 'mobile' : 'rectangle';
+      : width >= units.wide[0] ? 'wide' : 'mobile';
     const [w,h] = units[name];
     if (width < w || used.has(name)) {
       slot.hidden = true;
@@ -65,6 +70,12 @@
     resize?.observe(slot);
   }
   for (const slot of document.querySelectorAll('#reading [data-banner]')) {
+    if (slot.dataset.banner === 'lead') {
+      // Keep the caption and ad separate from application controls.
+      slot.style.marginBlock = '8px 16px';
+      slot.style.paddingBlock = '7px 10px';
+      slot.querySelector('.banner-caption').style.marginBottom = '4px';
+    }
     slot.hidden = false;
     if (slot.dataset.banner === 'rectangle' && waitForScroll && !preview) {
       if (used.has('rectangle') || slot.clientWidth < 300) {slot.hidden=true;continue;}
