@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin">
+<title>Advertisement</title>
+<style>html,body{margin:0;padding:0;overflow:hidden}iframe{border:0;display:block}</style>
+</head>
+<body>
+<script data-cfasync="false">
+// Parser-inserted tags keep Adsterra's atOptions and synchronous script together.
+// Only these supplied snippets can be written, never a string from the query.
+(function () {
+  if (self === top || !['https://kamalyojana.org','https://www.kamalyojana.org'].includes(location.origin)) return;
+  const placements = new Map([
+    ['wide', `<script>
+  atOptions = {
+    'key' : '7372a32b9d78d0d3208d03867db8da70',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="https://bicea.org/22/7372a32b9d78d0d3208d03867db8da70"><\/script>`],
+    ['mobile', `<script>
+  atOptions = {
+    'key' : '60f7b1711b1a733d2b6d654af496d096',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="https://bicea.org/22/60f7b1711b1a733d2b6d654af496d096"><\/script>`],
+    ['rectangle', `<script>
+  atOptions = {
+    'key' : 'c732c835f616ff636f9d12364ae2718c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="https://bicea.org/22/c732c835f616ff636f9d12364ae2718c"><\/script>`],
+  ]);
+  const code = placements.get(new URLSearchParams(location.search).get('size'));
+  if (!code) return;
+  window.addEventListener('error', event=>{
+    if (event.target instanceof HTMLScriptElement && event.target.src.startsWith('https://bicea.org/22/')) {
+      parent.postMessage('banner-load-failed',location.origin);
+    }
+  },true);
+  document.write(code);
+})();
+</script>
+</body>
+</html>

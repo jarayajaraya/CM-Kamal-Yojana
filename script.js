@@ -29,35 +29,31 @@ function updateCount() {
   if(bar){bar.max=total;bar.value=checked;}
 }
 
-// Removing a loaded iframe, even briefly, reloads its content. Swap the
-// translated siblings around the fixed slot, keeping its ancestors attached.
+// Swap translated siblings, keeping the live banner frames and their ancestors
+// connected. Moving an iframe between documents would request the ad again.
 function exchangeViews(next) {
-  let live = reading.querySelector('[data-banner]');
-  let other = next.querySelector('[data-banner]');
-  if (!live || !other) {
-    const previous = document.createDocumentFragment();
-    previous.append(...reading.childNodes);
-    reading.append(next);
-    next.append(previous);
-    return;
-  }
-  function siblings(node, direction) {
-    const nodes = [];
-    for (let n = node[direction]; n; n = n[direction]) nodes.push(n);
-    return direction === 'previousSibling' ? nodes.reverse() : nodes;
-  }
-  while (live !== reading) {
-    for (const [direction, place] of [['previousSibling','before'], ['nextSibling','after']]) {
-      const outgoing = siblings(live, direction);
-      const incoming = siblings(other, direction);
-      live[place](...incoming);
-      other[place](...outgoing);
+  function partition(node) {
+    const anchors = [], gaps = [[]];
+    for (const child of node.childNodes) {
+      if (child.nodeType === 1 && (child.matches('[data-banner]') || child.querySelector('[data-banner]'))) {
+        anchors.push(child);
+        gaps.push([]);
+      } else gaps[gaps.length-1].push(child);
     }
-    live = live.parentNode;
-    other = other.parentNode;
+    return {anchors,gaps};
   }
+  function swap(live, other) {
+    const a=partition(live), b=partition(other);
+    if (a.anchors.length!==b.anchors.length) throw new Error('Banner placements differ between languages');
+    for(let i=0;i<a.gaps.length;i++){
+      const here=a.anchors[i], there=b.anchors[i];
+      for(const child of a.gaps[i])other.insertBefore(child,there||null);
+      for(const child of b.gaps[i])live.insertBefore(child,here||null);
+      if(here && !here.matches('[data-banner]'))swap(here,there);
+    }
+  }
+  swap(reading,next);
 }
-
 // Keep the same sections, checklist progress and search when switching views.
 function switchLanguage() {
   const next = alternate.content;
@@ -141,6 +137,9 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
+  ['transgender','trans','ट्रांसजेंडर','किन्नर','kinnar'],['budget','बजट','अनुपूरक'],
+  ['helper','assisted','सहायक'],['closed','band','बंद','shutdown','close'],
+
   ['lost','kho','खो','खोया','गुम','missing','forgot','bhul','खोए'],['reject','rejected','rejection','रिजेक्ट','अस्वीकृत'],
   ['expired','expire','एक्सपायर'],['pending','पेंडिंग','लंबित'],['approved','approve','मंजूर','स्वीकृत'],['failed','fail','फेल'],
   ['helpline','हेल्पलाइन','contact','संपर्क','shikayat','complaint','शिकायत'],['invalid','इनवैलिड'],['check','चेक'],
@@ -209,7 +208,11 @@ function ensureCatalog(){
 function rankQuestions(query){
   const words=termsFor(query), has=(...keys)=>keys.every(key=>words.includes(key));
   const prefer=[];
-  if(has('953'))prefer.push('73');
+  if(has('transgender'))prefer.push('12');
+  else if(has('budget')||has('60325')||has('60000'))prefer.push('39');
+  else if(has('helper'))prefer.push('56');
+  else if(has('closed')&&!has('mobile'))prefer.push('64');
+  else if(has('953'))prefer.push('73');
   else if(has('111'))prefer.push('74');
   else if(has('504'))prefer.push('124');
   else if(has('503')||has('portal','down'))prefer.push('64');
@@ -565,7 +568,7 @@ function v35Result() {
   if(incomplete){result.hidden=false;result.textContent=v35Lang('सभी सवालों का जवाब दें। यदि कोई जानकारी नहीं है, तो “पक्का नहीं” चुनें। Date of Birth सही भरें या “अभी नहीं पता” चुनें।','Answer every question. Choose “Not sure” if necessary, and enter a valid date of birth or select “I do not know”.');return false;}
   if(age!==null&&(age<18||age>60))push(fail,'Age 18–60 साल की सीमा के बाहर है।','Age is outside the 18–60 range.');
   if(age===null)push(verify,'Age की पुष्टि जरूरी है।','Age needs verification.');
-  if(inputs.residence==='no')push(fail,'UP की निवासी महिला होना जरूरी है।','The scheme requires a woman resident in Uttar Pradesh.');
+  if(inputs.residence==='no')push(fail,'UP में निवास ज़रूरी है।','Applicants must live in Uttar Pradesh.');
   if(inputs.residence==='unsure')push(verify,'UP Residence की पुष्टि करें।','Verify UP residence.');
   if(inputs.voter==='pending')push(verify,'Form 6 की रसीद रखें। Voter List में नाम जुड़ने की स्थिति अलग से जाँचें।','Keep your Form 6 receipt and check whether your voter registration is confirmed.');
   if(inputs.voter==='no')push(prep,'UP Voter Registration / Form 6 की प्रक्रिया पूरी करें।','Complete UP voter registration or the Form 6 process.');
