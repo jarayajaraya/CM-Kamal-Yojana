@@ -52,6 +52,22 @@
       parent.postMessage('banner-load-failed',location.origin);
     }
   },true);
+  // Only report a rendered-sized creative, never tracking pixels or script elements.
+  function inspect(){
+    const ready=Array.from(document.querySelectorAll('iframe,img,object,embed,canvas')).some(el=>{
+      if(el.tagName==='IMG' && !el.naturalWidth)return false;
+      if(el.tagName==='IFRAME' && !el.srcdoc && (!el.src || el.src==='about:blank') && !el.contentDocument?.body?.childElementCount)return false;
+      const bounds=el.getBoundingClientRect();
+      return bounds.width>=100 && bounds.height>=30;
+    });
+    if(!ready)return;
+    observer.disconnect();
+    document.removeEventListener('load',inspect,true);
+    parent.postMessage('banner-rendered',location.origin);
+  }
+  const observer=new MutationObserver(inspect);
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true});
+  document.addEventListener('load',inspect,true);
   document.write(code);
 })();
 </script>
