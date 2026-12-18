@@ -6,8 +6,28 @@
     (['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('previewAds'));
   if ((!production && !preview) || /^#(?:privacy|disclaimer)$/i.test(location.hash)) return;
 
-  const displayZone = document.currentScript.dataset.adcash;
+  // Keep all five priority pages on the same Display zones. The original
+  // narrow placement is measured after render because its tag omits size.
+  const zones = document.currentScript.hasAttribute('data-adcash') ? {
+    mobile:'12573518', wide:'12573822', rectangle:'12573778'
+  } : {};
   const units = {wide:[728,90],mobile:[320,50],rectangle:[300,250]};
+  let library;
+  function loadAdcash(){
+    if(window.aclib?.runBanner)return Promise.resolve();
+    if(!library){
+      library=new Promise((resolve,reject)=>{
+        const lib=document.createElement('script');
+        lib.id='aclib';
+        lib.dataset.cfasync='false';
+        lib.src='https://acscdn.com/script/aclib.js';
+        lib.onload=resolve;
+        lib.onerror=reject;
+        document.head.append(lib);
+      });
+    }
+    return library;
+  }
   const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries=>{
     for (const entry of entries) if (entry.isIntersecting) {
       observer.unobserve(entry.target);
@@ -19,9 +39,10 @@
     if(slot.dataset.loaded || slot.hidden)return;
     const box=slot.querySelector('.banner-box');
     const lead=slot.dataset.banner==='lead';
-    const size=!lead?'rectangle':slot.clientWidth>=728?'wide':'mobile';
+    const size=!lead?'rectangle':slot.clientWidth>=units.wide[0]?'wide':'mobile';
     const [w,h]=units[size];
-    const useCash=lead && displayZone && slot.clientWidth>=300;
+    const displayZone=zones[size];
+    const useCash=displayZone && slot.clientWidth>=(size==='mobile'?300:w);
     if(!useCash && slot.clientWidth<w){slot.hidden=true;return}
     if(preview){
       slot.classList.add('banner-preview');
@@ -85,7 +106,7 @@
     // The zone sets the actual size. Centre it and never scale or crop an ad.
     slot.dataset.loaded='adcash';
     const target=document.createElement('div');
-    target.id='kamal-display';
+    target.id='kamal-display-'+size;
     target.style.cssText='width:max-content;margin:auto;line-height:0';
     box.replaceChildren(target);
     function inspect(){
@@ -110,19 +131,12 @@
       mutation.observe(target,{childList:true,subtree:true,attributes:true});
       target.addEventListener('load',inspect,true);
       try{
-        window.aclib.runBanner({zoneId:displayZone,renderIn:'#kamal-display'});
+        window.aclib.runBanner({zoneId:displayZone,renderIn:'#'+target.id});
         inspect();
       }catch{if(mutation)adsterra()}
     }
     timeout=setTimeout(discard,6000);
-    if(window.aclib?.runBanner)return run();
-    const lib=document.createElement('script');
-    lib.id='aclib';
-    lib.dataset.cfasync='false';
-    lib.src='https://acscdn.com/script/aclib.js';
-    lib.onload=run;
-    lib.onerror=adsterra;
-    document.head.append(lib);
+    loadAdcash().then(run,adsterra);
   }
 
   for(const slot of document.querySelectorAll('#reading [data-banner]')){
