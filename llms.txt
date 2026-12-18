@@ -18,7 +18,7 @@ See the dated sources on each page. Proposed schedules are subject to confirmati
 - [CM Kamal Yojana 2026 – Latest updates and reports](https://kamalyojana.org/latest-updates/): On 15 December, applicants in several districts reported portal and OTP delays. Find steps for missing application numbers, voter details and requests for extra documents at centres.
 
 - [Application Status guide](https://kamalyojana.org/application-status/): Check status through the official government portal and understand approval versus payment.
-- [District application figures](https://kamalyojana.org/updates/district-wise-applications/): Reports for 17 December and a separate first-day snapshot. Counts do not confirm a payment.
+- [District application figures](https://kamalyojana.org/updates/district-wise-applications/): Registration statement on 18 December, district figures for 17 December and a separate first-day snapshot. Counts do not confirm a payment.
 
 ## Reports
 
@@ -33,7 +33,7 @@ See the dated sources on each page. Proposed schedules are subject to confirmati
 
 ## District help and troubleshooting
 
-- [District helplines](https://kamalyojana.org/helpline/) – 29 contacts across 12 districts for local assistance and complaints as of 18 December 2026.
+- [District helplines](https://kamalyojana.org/helpline/) – 39 contacts across 17 districts for local assistance and complaints as of 18 December 2026.
 - [Aadhaar centres](https://kamalyojana.org/updates/aadhaar-centre-women-counters/) – Check local counter availability.
 - [Aadhaar verification](https://kamalyojana.org/updates/aadhaar-verification-error/) – What to do after an invalid response.
 - [Approved but unpaid](https://kamalyojana.org/updates/application-approved-payment-pending/) – Distinguish approval from a bank credit.

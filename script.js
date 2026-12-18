@@ -209,7 +209,9 @@ function ensureCatalog(){
 function rankQuestions(query){
   const words=termsFor(query), has=(...keys)=>keys.every(key=>words.includes(key));
   const prefer=[];
-  if(has('husband','account')||has('husband','bank'))prefer.push('98');
+  if(has('1076')||words.length<=2&&words.some(w=>['amethi','अमेठी','mathura','मथुरा','sambhal','संभल','jaunpur','जौनपुर','kanpur','कानपुर'].includes(w)))prefer.push('120');
+  else if(has('22','lakh')||has('22','लाख')||words.some(w=>['total','कितने','कुल','kitne'].includes(w))&&words.some(w=>['registration','registrations','applications','form','फॉर्म'].includes(w)))prefer.push('125');
+  else if(has('husband','account')||has('husband','bank'))prefer.push('98');
   else if(has('beneficiary','list'))prefer.push('51');
   else if(has('fraud')||has('1930')||has('upi','pin'))prefer.push('79');
   else if(has('transgender'))prefer.push('12');
