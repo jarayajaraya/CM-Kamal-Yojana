@@ -69,7 +69,7 @@ function switchLanguage() {
   slot.replaceWith(heading);
   const boxes = next.querySelectorAll('.checklist input');
   reading.querySelectorAll('.checklist input').forEach((box,i) => boxes[i].checked = box.checked);
-  stopVoice();
+
   const fixedPanels=view=>[...view.querySelectorAll('details')].filter(panel=>!panel.closest('.ranked,.visited'));
   const panels=fixedPanels(next);
   fixedPanels(reading).forEach((panel,i)=>{if(panels[i])panels[i].open=panel.open;});
@@ -290,39 +290,11 @@ function relatedIds(id){
   return (group||[...catalog.keys()].filter(key=>catalog.get(key).topic===catalog.get(id)?.topic))
     .filter(k=>k!==id && catalog.has(k)).slice(0,2);
 }
-let speaking;
-function stopVoice(){
-  if(!speaking)return;
-  const btn=speaking;speaking=null;
-  speechSynthesis.cancel();
-  btn.textContent=btn.dataset.label;btn.setAttribute('aria-pressed','false');
-}
-function say(panel,button){
-  const wasPlaying=speaking===button;
-  stopVoice();if(wasPlaying)return;
-  const text=[...panel.querySelectorAll('summary,p:not(.answer-refs)')].map(el=>el.textContent.trim()).join('. ');
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang=inEnglish()?'en-IN':'hi-IN';utterance.rate=.92;
-  const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')===utterance.lang&&v.localService);
-  if(voice)utterance.voice=voice;
-  speaking=button;button.textContent=localize('रोकें','Stop');button.setAttribute('aria-pressed','true');
-  utterance.onend=utterance.onerror=e=>{
-    if(speaking!==button)return;
-    speaking=null;button.textContent=button.dataset.label;button.setAttribute('aria-pressed','false');
-    if(e.type==='error')button.textContent=localize('आवाज़ उपलब्ध नहीं','Audio unavailable');
-  };
-  speechSynthesis.speak(utterance);
-}
-window.addEventListener('pagehide',stopVoice);
 const votes=new Map();
 function toolsFor(panel){
   if(panel.querySelector('.answer-tools'))return;
   const id=panel.dataset.question||panel.dataset.homeFaq;
   const tools=make('div','answer-tools');
-  if('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window){
-    const btn=action(localize('▶ सुनें','▶ Listen'),'listen');
-    btn.dataset.label=btn.textContent;btn.setAttribute('aria-pressed','false');tools.append(btn);
-  }
   const share=make('a','',localize('WhatsApp पर भेजें','Share via WhatsApp'));
   share.href='https://wa.me/?text='+encodeURIComponent(panel.querySelector('summary').textContent.trim()+'\nhttps://kamalyojana.org/faq/#question-'+id);
   share.rel='noopener noreferrer';share.target='_blank';
@@ -387,7 +359,7 @@ async function filterQuestions(input,track=true){
     if(!b.dataset.find)b.hidden=!query;
     else b.setAttribute('aria-pressed',String(cleanFAQ(query)===cleanFAQ(b.dataset.find)));
   }
-  stopVoice();
+
   const list=showSearch(input,!!query);
   if(!query)return;
   const output=field.querySelector('output');
@@ -455,7 +427,6 @@ reading.addEventListener('click',e=>{
   }
   if(panel&&btn){
     const id=panel.dataset.question||panel.dataset.homeFaq;
-    if(btn.dataset.action==='listen')say(panel,btn);
     if(['yes','no'].includes(btn.dataset.action)){
       if(!votes.has(id))v35Track('faq_feedback',{question_id:id,helpful:btn.dataset.action});
       votes.set(id,btn.dataset.action);
@@ -474,7 +445,6 @@ reading.addEventListener('click',e=>{
   if(!summary)return;
   if(panel){
     if(!panel.open)activateAnswer(panel);
-    else if(panel.contains(speaking))stopVoice();
   }
   const guide=summary.closest('details[data-guide]');
   if(guide&&!guide.open){
