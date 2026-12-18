@@ -4134,6 +4134,167 @@
     ></script>
     <link href="/engagement.css" rel="stylesheet" />
   <link rel="stylesheet" href="help.css?v=2"/>
+  <style id="home-palette">
+  /* Homepage only. Use the same tones on the shortcut and its destination. */
+  @media screen {
+    .simple {
+      --sky-bg:#eff6ff; --sky-edge:#cddff8; --sky-ink:#1856a5;
+      --mint-bg:#edf9f3; --mint-edge:#c7e8d8; --mint-ink:#116848;
+      --peach-bg:#fff5e9; --peach-edge:#f6dbbc; --peach-ink:#a4440b;
+      --sky-icon:#d8e9ff; --mint-icon:#d1efdf; --peach-icon:#ffe4c7;
+    }
+    .dark .simple {
+      --sky-bg:#14263e; --sky-edge:#354e6f; --sky-ink:#a8d1ff;
+      --mint-bg:#102c2a; --mint-edge:#29504c; --mint-ink:#94e2be;
+      --peach-bg:#30251e; --peach-edge:#5d4939; --peach-ink:#ffc18b;
+      --sky-icon:#253f61; --mint-icon:#1c4740; --peach-icon:#513522;
+    }
+    .simple :is(.find-box,.help-tasks a,#faq,#application-status-home,#documents,#eligibility){
+      --wash:var(--sky-bg);--rim:var(--sky-edge);--key:var(--sky-ink);--tile:var(--sky-icon)
+    }
+    .simple :is(.help-tasks a[data-task="helpline"],.help-tasks a[data-task="payment"],#district-help,#payment-help,#eligibility-checker) {
+      --wash:var(--mint-bg);--rim:var(--mint-edge);--key:var(--mint-ink);--tile:var(--mint-icon)
+    }
+    .simple :is(.help-tasks a[data-task="apply"],.help-tasks a[data-task="errors"],#application,#portal-help,#dates,.briefs) {
+      --wash:var(--peach-bg);--rim:var(--peach-edge);--key:var(--peach-ink);--tile:var(--peach-icon)
+    }
+    .simple .brand{border:0;padding:18px 0}
+    .simple .identity{min-width:0}
+    .simple .stamp{color:var(--muted);font-size:.9rem;gap:4px;flex-wrap:wrap}
+    .simple .stamp time{font-weight:500;color:inherit}
+    .simple .assist-grid{margin-top:0;column-gap:20px}
+    .simple .find-box{border-radius:16px;border:1px solid var(--rim);padding:15px 17px;background:var(--wash)}
+    .simple .find-head{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:7px}
+    .simple .find-head label{margin:0;font-size:1.18rem}
+    .simple .find-head a{font-size:.93rem;color:var(--key);font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:34px}
+    .simple .find-head a:is(:hover,:focus-visible){text-decoration:underline}
+    .simple .query input{border:1px solid var(--sky-edge);box-shadow:0 2px 4px #15386d09;font-size:1rem}
+    .simple .query svg{color:var(--key)}
+    .simple .quick button:not([aria-pressed=true]){background:var(--card);border-color:var(--rim);color:var(--key)}
+    .simple .quick button:hover{border-color:var(--key)}
+    .simple .help-tasks{margin-top:12px;gap:10px}
+    #reading .simple .help-tasks a{
+      background:var(--wash);border:1px solid var(--rim);box-shadow:none;
+      padding:12px;gap:10px;min-height:79px;grid-template-columns:auto minmax(0,1fr) auto;
+    }
+    #reading .simple .help-tasks svg{width:41px;height:41px;padding:9px;background:var(--tile);color:var(--key);border-radius:12px}
+    .simple .help-tasks strong{color:var(--navy);font-size:1.04rem}
+    .simple .help-tasks a:is([data-task="helpline"],[data-task="apply"]) strong{color:var(--key)}
+    .simple .help-tasks small{color:var(--ink);font-size:.88rem;margin-top:3px}
+    #reading .simple .help-tasks b{color:var(--key);font-size:1.35rem;display:block}
+    #reading .simple .help-tasks a:is(:hover,:focus-visible,:active){border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key)}
+    .simple .assist-main>.assist-links{gap:8px;display:grid;grid-template-columns:1fr 1fr;padding:0;margin:10px 0 0}
+    .simple .assist-main>.assist-links a{border:1px solid var(--line);border-radius:10px;display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:6px;color:var(--navy);text-align:center;line-height:1.35}
+    .simple .assist-main>.assist-links svg{color:var(--blue)}
+    .simple .assist-main>.assist-links a:hover{border-color:var(--blue)}
+    .simple .trust{align-items:flex-start;font-size:.94rem}
+    .simple .trust strong{color:var(--peach-ink)}
+    .simple .v35-direct a{padding-inline:5px}
+    .simple .assist-grid #faq{padding:16px 18px;border:1px solid var(--rim);background:var(--wash);align-self:start;border-radius:16px}
+    .simple .assist-grid #faq .faq-heading{border:0;padding:0 0 6px}
+    .simple .assist-grid #faq .faq-link{color:var(--key)}
+    #reading .simple .assist-grid #faq details{border:1px solid var(--rim);background:var(--card);border-radius:10px;padding:0 12px;margin:0}
+    #reading .simple .assist-grid #faq details+details{margin-top:8px}
+    .simple .assist-grid #faq summary{color:var(--navy);font-size:1.025rem;padding:14px 0}
+    #reading .simple .assist-grid #faq details[open]{border-color:var(--key)}
+    .simple .assist-grid #faq details[open] summary{color:var(--key)}
+    .simple .assist-grid #faq summary::after{color:var(--key);background:var(--wash);border:none}
+    .simple .assist-grid #faq p{font-size:.97rem;line-height:1.65}
+    .simple :is(.help-pair section,#application,#documents,#eligibility,#dates,#eligibility-checker,.briefs){
+      background:var(--wash);border:1px solid var(--rim);border-radius:16px;padding:18px;
+    }
+    .simple :is(.help-pair section,#application,#documents,#eligibility,#dates,#eligibility-checker,.briefs,#overview) h2{
+      display:flex;align-items:center;gap:9px;color:var(--navy);text-wrap:balance;
+    }
+    .simple h2>svg{flex:none;width:1.18em;height:1.18em;color:var(--key,var(--blue))}
+    .simple .brief-grid a{border-color:var(--rim);box-shadow:none}
+    .simple .brief-more{margin:10px 0 0;text-align:left;line-height:1.85}
+    .simple .brief-grid a:nth-child(2) span{background:var(--mint-bg);color:var(--mint-ink)}
+    .simple .brief-grid a:nth-child(3) span{background:var(--peach-bg);color:var(--peach-ink)}
+    .simple .adviser details{background:var(--card);border:1px solid var(--rim);border-radius:9px;padding:0 12px}
+    .simple .adviser details+details{margin-top:6px}
+    .simple .adviser summary:after,.simple .adviser details[open] summary{color:var(--key)}
+    .simple .help-pair .adviser>p{color:var(--ink)}
+    .simple .fold,.simple .other-docs,.simple .checklist label{background:var(--card);border-color:var(--rim,var(--line))}
+    .simple #application .official-links{background:var(--card);border-color:var(--rim)}
+    .simple #district-help .v35-button{background:#136645;border-color:#136645;color:white}
+    .simple .help-pair .v35-secondary{background:var(--card)}
+    .simple #district-help strong{color:var(--mint-ink)}
+    .simple #dates>p:first-of-type strong{color:var(--peach-ink)}
+    .simple #eligibility .further{display:inline-block;margin-top:10px}
+    .simple #documents .list-head{flex-wrap:wrap}
+    .simple #overview .highlights>div{border-radius:12px}
+    @media (min-width:941px){
+      .simple .assist-grid #faq summary{min-height:66px}
+    }
+    @media (max-width:720px){
+      #reading .simple .brand{padding:13px 0;gap:9px}
+      .simple .stamp{display:block;font-size:.78rem;line-height:1.5}
+      .simple .find-box{padding:7px 12px 11px;border-radius:14px}
+      .simple .find-head{margin:0 0 4px;gap:5px}
+      .simple .find-head label{font-size:1.05rem}
+      .simple .find-head a{font-size:.86rem;min-height:36px}
+      .simple .query input{min-height:45px;padding-block:7px}
+      .simple .quick{gap:6px;margin-top:8px}
+      .simple .quick button{padding:6px 11px;min-height:35px;font-size:.83rem}
+      .simple .help-tasks{gap:8px;margin-top:11px}
+      #reading .simple .help-tasks a{min-height:72px;padding:9px 8px;gap:6px}
+      #reading .simple .help-tasks svg{width:31px;height:33px;padding:6px;border-radius:9px}
+      .simple .help-tasks strong{font-size:.94rem}
+      .simple .help-tasks small{font-size:.79rem;line-height:1.48}
+      .simple .assist-main>.assist-links a{font-size:.84rem;min-height:42px;gap:5px}
+      .simple .trust{margin-bottom:8px;font-size:.86rem}
+      .simple .assist-main .v35-direct a{font-size:.84rem}
+      .simple .assist-grid #faq{padding:8px 12px 12px}
+      .simple .assist-grid #faq summary{padding:10px 0;font-size:.97rem;min-height:51px}
+      .simple .assist-grid #faq .faq-link{font-size:.84rem}
+      .simple .assist-grid #faq .faq-heading{padding-bottom:4px}
+      .simple :is(.help-pair section,#application,#documents,#eligibility,#dates,#eligibility-checker,.briefs){margin-top:16px;border-radius:14px;padding:13px}
+      .simple :is(.help-pair section,#application,#eligibility,#dates,#eligibility-checker) p{font-size:.96rem}
+      .simple .adviser summary{font-size:.96rem}
+      .simple .brief-grid a{padding:11px}
+      .simple .brief-more{margin-top:0;font-size:.88rem}
+      .simple #documents .list-head h2{font-size:1.1rem}
+      #reading .simple [data-banner="lead"]{margin-block:14px}
+    }
+    @media(max-width:380px){
+      #reading .simple .help-tasks a{grid-template-columns:auto 1fr}
+      #reading .simple .help-tasks b{display:none}
+      .simple .help-tasks strong{font-size:.9rem}
+      .simple .quick button{padding:6px 8px;font-size:.78rem}
+      .simple .stamp span{display:inline}
+      .simple .assist-main>.assist-links a{font-size:.8rem}
+    }
+    .simple .brief-more a{display:inline-block}
+    .simple #documents .other-docs{margin-block:10px;padding:9px 11px;border-radius:8px}
+    .simple #documents .other-docs summary{font-size:.93rem}
+    #reading .simple .help-pair .v35-actions a{font-size:.91rem;padding-inline:7px}
+    .simple .v35-direct a{font-weight:700}
+    @media(max-width:380px){
+      .simple .stamp{font-size:.75rem}
+      #reading .simple .v35-direct{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:5px}
+      #reading .simple .v35-direct a{font-size:.79rem;padding:6px 2px}
+      .simple .assist-main .trust{font-size:.82rem}
+    }
+    @media(max-width:345px){
+      #reading .simple .brand{gap:6px}
+      .simple .logo{width:37px;height:37px}
+      #reading .simple .mast h1{font-size:1.09rem}
+      #reading .simple .stamp{font-size:.7rem}
+      .simple .help-tasks strong{font-size:.84rem}
+      #reading .simple .help-tasks a{gap:4px;padding:8px 5px}
+      #reading .simple .v35-direct a{font-size:.74rem}
+      .simple .find-head label{font-size:.94rem}
+      .simple .find-head a{font-size:.78rem}
+      .simple .quick{gap:4px}
+      .simple .quick button{padding-inline:6px}
+      .simple .help-tasks small{font-size:.76rem}
+      #reading .simple .help-tasks svg{width:25px;height:28px;padding:4px}
+      .simple .assist-grid #faq .faq-link{font-size:.8rem}
+      .simple .assist-main>.assist-links svg{display:none}
+    }
+  }
+  </style>
 </head>
   <body>
     <div id="reading">
@@ -4237,8 +4398,7 @@
 <h1>सीएम कमल योजना <strong>2026</strong></h1>
 </div>
 <div class="stamp">
-              उत्तर प्रदेश · अपडेट
-              <span><time datetime="2026-12-18T13:00:00+05:30">18 दिसंबर 2026 · 1 PM IST संस्करण</time></span>
+              UP · Updated <span><time datetime="2026-12-18T13:00:00+05:30">18 Dec 2026 · 1 PM IST</time></span>
 </div>
 </div>
 <a aria-label="WhatsApp पर Share करें" class="share" href="https://wa.me/?text=%F0%9F%8C%B8%20%E0%A4%B8%E0%A5%80%E0%A4%8F%E0%A4%AE%20%E0%A4%95%E0%A4%AE%E0%A4%B2%20%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%202026%0A%E0%A4%AF%E0%A5%82%E0%A4%AA%E0%A5%80%20%E0%A4%95%E0%A5%80%20%E0%A4%AA%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%AE%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%93%E0%A4%82%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E2%82%B920%2C000%20%E0%A4%95%E0%A5%80%20%E0%A4%86%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%95%20%E0%A4%AE%E0%A4%A6%E0%A4%A6!%20%F0%9F%92%B0%0AEligibility%2C%20%E0%A4%9C%E0%A4%BC%E0%A4%B0%E0%A5%82%E0%A4%B0%E0%A5%80%20Documents%20%E0%A4%94%E0%A4%B0%20Registration%20%E0%A4%95%E0%A5%80%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%F0%9F%91%87%0Ahttps%3A%2F%2Fkamalyojana.org%2F%0A(%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F)" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
@@ -4247,67 +4407,65 @@
 </header>
 <div class="assist-grid"><div class="assist-main">
  <div class="find-box" role="search" hidden>
- <label for="faq-filter">आपको किस चीज़ में मदद चाहिए?</label>
- <div class="query"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2.3 5.7L22 22"/></svg><input id="faq-filter" type="search" maxlength="100" autocomplete="off" aria-controls="matches" placeholder="सवाल लिखें, जैसे otp nahi aa raha"></div>
- <div class="quick"><button type="button" data-find="OTP" aria-pressed="false">OTP</button><button type="button" data-find="Payment" aria-pressed="false">₹10,000 किस्त</button><button type="button" data-find="Status" aria-pressed="false">Status</button><button type="button" data-find="Last Date" aria-pressed="false">Last Date</button></div><output for="faq-filter" aria-live="polite"></output></div><nav class="help-tasks" aria-label="ज़रूरी काम"><a href="#application" data-task="apply"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5v18h14v-9M9 8h2M9 16l1-4 9-9 3 3-9 9Z"/></svg><span><strong>नया आवेदन</strong><small>Form कैसे भरें?</small></span><b aria-hidden="true">›</b></a>
-<a href="#application-status-home" data-task="status"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 13l3 3 5-6"/></svg><span><strong>Form Status</strong><small>मंज़ूरी कैसे देखें?</small></span><b aria-hidden="true">›</b></a>
-<a href="#payment-help" data-task="payment"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M8 3c9 0 9 10 0 10H6l9 8"/></svg><span><strong>Payment</strong><small>₹10,000 कब मिलेंगे?</small></span><b aria-hidden="true">›</b></a>
-<a href="#portal-help" data-task="errors"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 2 18q-1 2 2 2h16q3 0 2-2L14 4q-2-3-4 0ZM12 9v4m0 3v.3"/></svg><span><strong>Error Help</strong><small>OTP, Aadhaar, 504</small></span><b aria-hidden="true">›</b></a>
-<a href="#district-help" data-task="helpline"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v6q0 3-5 3h-4M3 12h4v6H4q-1 0-1-1Zm18 0h-4v6h4"/></svg><span><strong>Helpline</strong><small>अपने ज़िले में मदद</small></span><b aria-hidden="true">›</b></a>
-<a href="#documents" data-task="documents"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3ZM7 14l3 3 6-6"/></svg><span><strong>Documents</strong><small>Checklist देखें</small></span><b aria-hidden="true">›</b></a>
+ <div class="find-head"><label for="faq-filter">आपको क्या जानना है?</label><a href="./faq/">124 FAQs <span aria-hidden="true">→</span></a></div>
+ <div class="query"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2.3 5.7L22 22"/></svg><input id="faq-filter" type="search" maxlength="100" autocomplete="off" aria-controls="matches" placeholder="Search करें, जैसे OTP नहीं आया"></div>
+ <div class="quick"><button type="button" data-find="OTP" aria-pressed="false">OTP</button><button type="button" data-find="Payment" aria-pressed="false">Payment</button><button type="button" data-find="Status" aria-pressed="false">Status</button><button type="button" data-find="Last Date" aria-pressed="false">Last Date</button></div><output for="faq-filter" aria-live="polite"></output></div><nav class="help-tasks" aria-label="Quick Help · ज़रूरी लिंक">
+<a href="./helpline/" data-task="helpline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 1 1 18 0v6q0 3-5 3h-4M3 11h4v7H4q-1 0-1-1Zm18 0h-4v7h4"/></svg><span><strong>Helpline</strong><small>ज़िला चुनें</small></span><b aria-hidden="true">›</b></a>
+<a href="./how-to-apply/" data-task="apply"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9-4 1Z"/></svg><span><strong>How to Apply</strong><small>घर से या CSC से</small></span><b aria-hidden="true">›</b></a>
+<a href="#application-status-home" data-task="status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-4M9 2h6v5H9zM8 13l3 3 5-6"/></svg><span><strong>Form Status</strong><small>Approve हुआ?</small></span><b aria-hidden="true">›</b></a>
+<a href="#payment-help" data-task="payment"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M8 4c9 0 9 10 0 10H6l8 7"/></svg><span><strong>Payment</strong><small>₹10,000 कब?</small></span><b aria-hidden="true">›</b></a>
+<a href="#portal-help" data-task="errors"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 2 18q-1 2 2 2h16q3 0 2-2L14 4q-2-3-4 0ZM12 9v4m0 3v.3"/></svg><span><strong>Error Help</strong><small>OTP या Server</small></span><b aria-hidden="true">›</b></a>
+<a href="#documents" data-task="documents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l3 3h9v12H3ZM8 14l3 3 5-6"/></svg><span><strong>Documents</strong><small>Checklist देखें</small></span><b aria-hidden="true">›</b></a>
 </nav>
 <div class="sponsor-space" data-banner="lead" data-nosnippet="" hidden><div class="banner-caption">Advertisement / <span lang="hi">विज्ञापन</span></div><div class="banner-box"></div></div>
-<div class="assist-links"><a href="#eligibility-checker" data-task="eligibility">Eligibility चेक करें →</a><a href="#dates">ज़रूरी तारीखें →</a></div><p class="trust"> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="12" r="9.5"></circle> <path d="m7.5 12 3 3 6-6" stroke-width="2.3"></path></svg>यह सरकारी वेबसाइट नहीं है। Form सिर्फ़ UP सरकार के Portal पर भरें। OTP किसी को न दें। </p><div aria-label="सरकारी Portal Links" class="v35-direct"> <a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx" rel="noopener noreferrer" target="_blank">स्वयं आवेदन ↗</a><a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya" rel="noopener noreferrer" target="_blank">मदद से भरें ↗</a><a href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">सरकारी Status ↗</a> </div></div><section id="faq" class="questions"><div class="faq-heading"><h2><span class="faq-tag" lang="en">FAQ</span> आम सवाल</h2><a class="faq-link" href="./faq/">सभी 124 देखें →</a></div><details data-home-faq="14"><summary><span>पहली ₹10,000 की किस्त कब मिलेगी?</span></summary><p>सरकार ने 25 दिसंबर का लक्ष्य बताया है। सभी को उसी दिन पैसे मिलने की गारंटी नहीं है। पहले आवेदन का Status और फिर अपना Bank Statement देखें। <a href="/faq/#question-14">पूरी जानकारी →</a></p></details>
-<details data-home-faq="125"><summary><span>Form Pending है। क्या यह Reject हो गया?</span></summary><p>Pending का मतलब है कि फैसला बाकी है। रसीद संभालें। नया Form भरने से पहले सरकारी Portal पर Status देखें। <a href="/faq/#question-125">पूरी जानकारी →</a></p></details>
-<details data-home-faq="123"><summary><span>Application Reject हो गया। अब क्या करें?</span></summary><p>पहले Portal पर वजह पढ़ें। सुधार का विकल्प न मिले तो रसीद के साथ District Help Centre से पूछें कि आगे क्या करना है। <a href="/faq/#question-123">पूरी जानकारी →</a></p></details>
+<div class="assist-links"><a data-task="eligibility" href="#eligibility-checker"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></svg>Eligibility चेक करें</a><a href="#dates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4m12-4v4M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm2 9h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg>Important Dates</a></div><p class="trust"> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="12" r="9.5"></circle> <path d="m7.5 12 3 3 6-6" stroke-width="2.3"></path></svg><span>यह सरकारी वेबसाइट नहीं है। Form सिर्फ़ UP सरकार के Portal पर भरें। <strong>OTP किसी को न दें।</strong></span></p><div aria-label="सरकारी Portal Links" class="v35-direct"> <a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx" rel="noopener noreferrer" target="_blank">Self Apply ↗</a><a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya" rel="noopener noreferrer" target="_blank">मदद से Apply ↗</a><a href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">Status देखें ↗</a> </div></div><section id="faq" class="questions"><div class="faq-heading"><h2><span class="faq-tag" lang="en">FAQ</span> आम सवाल</h2><a class="faq-link" href="./faq/">सभी 124 FAQs →</a></div><details data-home-faq="14"><summary><span>पहली ₹10,000 की किस्त कब मिलेगी?</span></summary><p>सरकार ने 25 दिसंबर का लक्ष्य बताया है। सभी को उसी दिन पैसे मिलने की गारंटी नहीं है। पहले आवेदन का Status और फिर अपना Bank Statement देखें। <a href="/faq/#question-14">पूरी जानकारी →</a></p></details>
+<details data-home-faq="125"><summary><span>क्या Pending का मतलब Reject है?</span></summary><p>Pending का मतलब है कि फैसला बाकी है। रसीद संभालें। नया Form भरने से पहले सरकारी Portal पर Status देखें। <a href="/faq/#question-125">पूरी जानकारी →</a></p></details>
+<details data-home-faq="123"><summary><span>Form Reject हुआ तो क्या करें?</span></summary><p>पहले Portal पर वजह पढ़ें। सुधार का विकल्प न मिले तो रसीद के साथ District Help Centre से पूछें कि आगे क्या करना है। <a href="/faq/#question-123">पूरी जानकारी →</a></p></details>
 <details data-home-faq="59"><summary><span>Aadhaar OTP नहीं आया तो क्या करें?</span></summary><p>OTP में देरी से Form Reject नहीं होता। Aadhaar से जुड़े Mobile पर SMS चेक करें। थोड़ा रुककर एक बार Resend करें और सबसे नया OTP खुद डालें। <a href="/faq/#question-59">पूरी जानकारी →</a></p></details>
-<details data-home-faq="75"><summary><span>Application Number खो गया। कैसे ढूँढें?</span></summary><p>SMS, रसीद और Download किए हुए Form में नंबर देखें। नहीं मिले तो जहाँ Form भरा था वहाँ से रसीद की कॉपी माँगें। <a href="/faq/#question-75">पूरी जानकारी →</a></p></details>
-</section></div><section class="briefs"><div class="brief-heading"><h2>ताज़ा अपडेट</h2><a href="/latest-updates/">सभी दिन देखें →</a></div><div class="brief-grid"><a href="/updates/official-portal-launch/#part-1"><span>Portal की खबर</span><time datetime="2026-12-18">18 दिसंबर</time><strong>क्या सरकारी Portal बंद हो गया है? →</strong></a><a href="/eligibility/#part-1"><span>पात्रता</span><time datetime="2026-12-18">18 दिसंबर</time><strong>ट्रांसजेंडर आवेदक भी योजना में शामिल →</strong></a><a href="/yojana-ki-jankari/#part-1"><span>बजट</span><time datetime="2026-12-18">18 दिसंबर</time><strong>₹60,325 करोड़ में क्या शामिल है? →</strong></a></div><div class="brief-more"><a href="/helpline/">12 ज़िलों के 29 नंबर</a> · <a href="/important-dates/">आवेदन की Last Date</a> · <a href="/payment-status/">₹10,000 की किस्त</a></div></section>
+<details data-home-faq="75"><summary><span>Application Number कैसे ढूँढें?</span></summary><p>SMS, रसीद और Download किए हुए Form में नंबर देखें। नहीं मिले तो जहाँ Form भरा था वहाँ से रसीद की कॉपी माँगें। <a href="/faq/#question-75">पूरी जानकारी →</a></p></details>
+</section></div><section class="briefs"><div class="brief-heading"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10l12-6v16L5 14zm0 0H3v4h2m1 1 2 6h3l-2-5M20 9q3 3 0 6"/></svg>Latest Updates</h2><a href="/latest-updates/">सभी Updates →</a></div><div class="brief-grid"><a href="/updates/official-portal-launch/#part-1"><span>Portal Update</span><time datetime="2026-12-18">18 दिसंबर</time><strong>क्या सरकारी Portal बंद हो गया है? →</strong></a><a href="/eligibility/#part-1"><span>Eligibility</span><time datetime="2026-12-18">18 दिसंबर</time><strong>ट्रांसजेंडर आवेदक भी योजना में शामिल →</strong></a><a href="/yojana-ki-jankari/#part-1"><span>Budget</span><time datetime="2026-12-18">18 दिसंबर</time><strong>₹60,325 करोड़ में क्या शामिल है? →</strong></a></div><div class="brief-more"><a href="/helpline/">29 Helplines</a> · <a href="/important-dates/">Last Date</a> · <a href="/payment-status/">Payment</a></div></section>
 <div class="sponsor-space" data-banner="rectangle" data-nosnippet="" hidden><div class="banner-caption">Advertisement / <span lang="hi">विज्ञापन</span></div><div class="banner-box"></div></div>
-<section id="overview" aria-labelledby="key-heading"><h2 id="key-heading">योजना की मुख्य जानकारी</h2><div class="highlights"> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="M20 8V5H6a3 3 0 0 0 0 6h15v9H6a3 3 0 0 1-3-3V8"></path> <path d="M21 13h-5v4h5M6 8h11"></path> </svg> <div> <strong>₹20,000</strong><span>₹10,000 की दो किस्तें</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="5" r="2.6"></circle> <path d="M9 10h6l3 8H6l3-8Zm1 8v4m4-4v4M8 11l-3 4m11-4 3 4"></path> </svg> <div> <strong>18–60 साल</strong><span>Age · 1 जनवरी 2027 को</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="m3 9 9-6 9 6H3Zm1 12h16M6 12v6m6-6v6m6-6v6"></path> </svg> <div> <strong>₹10 लाख तक</strong><span>बिना ब्याज का Loan</span> </div> </div> </div></section>
+<section id="overview" aria-labelledby="key-heading"><h2 id="key-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v7H4zm10 0h6v7h-6zM4 14h6v7H4zm10 0h6v7h-6z"/></svg>Scheme की मुख्य जानकारी</h2><div class="highlights"> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="M20 8V5H6a3 3 0 0 0 0 6h15v9H6a3 3 0 0 1-3-3V8"></path> <path d="M21 13h-5v4h5M6 8h11"></path> </svg> <div> <strong>₹20,000</strong><span>₹10,000 की दो किस्तें</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="5" r="2.6"></circle> <path d="M9 10h6l3 8H6l3-8Zm1 8v4m4-4v4M8 11l-3 4m11-4 3 4"></path> </svg> <div> <strong>18–60 साल</strong><span>Age · 1 जनवरी 2027 को</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="m3 9 9-6 9 6H3Zm1 12h16M6 12v6m6-6v6m6-6v6"></path> </svg> <div> <strong>₹10 लाख तक</strong><span>बिना ब्याज का Loan</span> </div> </div> </div></section>
 <div class="help-pair"><section class="v35-panel" id="application-status-home">
-<h2>Form पहले भर दिया है?</h2>
-<p>
-            Application Number और Captcha से सरकारी Portal पर Status देखें।
-            Pending का मतलब Reject नहीं है और Approved का मतलब Payment नहीं है।
-          </p>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-4M9 2h6v5H9zM8 13l3 3 5-6"/></svg>Application Status कैसे देखें?</h2>
+<p>Official Portal पर Application Number और Captcha डालें। <strong>Pending</strong> का मतलब Reject नहीं है। Approval के बाद Payment अलग से चेक करें।</p>
 <div class="v35-actions">
-<a class="v35-button" href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">Official Status देखें ↗</a>
-<a class="v35-secondary" href="/application-status/">Status का मतलब समझें</a>
+<a class="v35-button" href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">Check Status ↗</a>
+<a class="v35-secondary" href="/application-status/">Status समझें</a>
 </div>
 
 </section><section class="v35-panel" id="district-help">
-<h2>अपने District में मदद खोजें</h2>
-<p>12 जिलों के 29 नंबर हैं। अपना ज़िला चुनें। ज़िला न मिले तो सामान्य शिकायत के लिए 1076 पर कॉल करें।</p>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 1 1 18 0v6q0 3-5 3h-4M3 11h4v7H4q-1 0-1-1Zm18 0h-4v7h4"/></svg>District Helpline</h2>
+<p>12 ज़िलों के <strong>29 Contact Numbers</strong> उपलब्ध हैं। आपका District न मिले तो सामान्य शिकायत के लिए <strong>1076</strong> पर कॉल करें।</p>
 <div class="v35-district" hidden="">
 <label for="v35-district">District चुनें</label><select id="v35-district">
 <option value="">सभी Districts / अन्य</option><option value="amroha">अमरोहा</option><option value="agra">आगरा</option><option value="azamgarh">आजमगढ़</option><option value="kanpur-nagar">कानपुर नगर</option><option value="ghaziabad">गाजियाबाद</option><option value="jhansi">झाँसी</option><option value="firozabad">फिरोजाबाद</option><option value="bahraich">बहराइच</option><option value="mirzapur">मिर्जापुर</option><option value="moradabad">मुरादाबाद</option><option value="rampur">रामपुर</option><option value="sonbhadra">सोनभद्र</option></select><a class="v35-button" href="/helpline/" id="v35-district-link">Helpline देखें</a>
 </div>
 <p class="note">
-<a href="/helpline/">सभी जारी Helpline Numbers और Help Centres</a>
+<a href="/helpline/">सभी Helpline Numbers देखें →</a>
 </p>
 </section></div>
-<div class="help-pair"><section id="payment-help" class="adviser"><h2>Payment और Form Status</h2><p>जो Status दिख रहा है, उसे चुनें। यहाँ सिर्फ़ अगला कदम बताया जाता है।</p><details name="payment" data-guide="pending"><summary>Pending</summary><p>जाँच या फैसला अभी बाकी है। अपनी रसीद रखें। Status फिर देखें और Portal पर कोई सुधार माँगा गया हो तो उसका निर्देश पढ़ें। <a href="/faq/#question-125">पूरा जवाब →</a></p></details>
+<div class="help-pair"><section id="payment-help" class="adviser"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M8 4c9 0 9 10 0 10H6l8 7"/></svg>Payment और Form Status</h2><p>जो Status दिख रहा है, उसे चुनें। यहाँ सिर्फ़ अगला कदम बताया जाता है।</p><details name="payment" data-guide="pending"><summary>Pending</summary><p>जाँच या फैसला अभी बाकी है। अपनी रसीद रखें। Status फिर देखें और Portal पर कोई सुधार माँगा गया हो तो उसका निर्देश पढ़ें। <a href="/faq/#question-125">पूरा जवाब →</a></p></details>
 <details name="payment" data-guide="approved"><summary>Approved</summary><p>आवेदन मंज़ूर होना और पैसा मिलना अलग बातें हैं। अपने Bank Statement या Passbook में जमा राशि देखें। <a href="/faq/#question-103">पूरा जवाब →</a></p></details>
 <details name="payment" data-guide="rejected"><summary>Rejected</summary><p>Portal पर कारण देखें। अगर सुधार का तरीका साफ़ नहीं है तो ज़िले के Help Centre से पूछें। अपने आप दूसरा Form न भरें। <a href="/faq/#question-123">पूरा जवाब →</a></p></details>
 <details name="payment" data-guide="missing"><summary>Application Number नहीं मिला</summary><p>SMS, रसीद और सेव किया हुआ Form देखें। CSC से आवेदन किया था तो वहाँ रसीद माँगें। Form 6 का नंबर यहाँ नहीं चलेगा। <a href="/faq/#question-75">पूरा जवाब →</a></p></details>
 <details name="payment" data-guide="unpaid"><summary>Payment नहीं मिला</summary><p>पहले मंज़ूरी और Bank Statement देखें। अगर DBT फेल दिखे तो Bank से Aadhaar Seeding और DBT की स्थिति जाँचने को कहें। OTP या PIN किसी को न दें। <a href="/faq/#question-55">पूरा जवाब →</a></p></details>
-<div class="assist-links"><a href="/payment-status/">किस्त और DBT →</a><a href="/helpline/">ज़िले में मदद →</a></div></section><section id="portal-help" class="adviser"><h2>Form भरने में परेशानी?</h2><p>अपनी परेशानी चुनें। यहाँ कोई नंबर या OTP न डालें।</p><details name="errors" data-guide="otp"><summary>OTP नहीं आया या Expire हो गया</summary><p>Aadhaar से जुड़े फोन पर SMS देखें। थोड़ा रुकें और Resend एक बार दबाएँ। सबसे नया OTP ही डालें। बार-बार OTP माँगने पर रोक लग सकती है। <a href="/faq/#question-59">पूरा जवाब →</a></p></details>
+<div class="assist-links"><a href="/payment-status/">किस्त और DBT →</a><a href="/helpline/">District Help →</a></div></section><section id="portal-help" class="adviser"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 2 18q-1 2 2 2h16q3 0 2-2L14 4q-2-3-4 0ZM12 9v4m0 3v.3"/></svg>OTP या Portal Error?</h2><p>अपना Error चुनें। यहाँ कोई नंबर या OTP न डालें।</p><details name="errors" data-guide="otp"><summary>OTP नहीं आया या Expire हो गया</summary><p>Aadhaar से जुड़े फोन पर SMS देखें। थोड़ा रुकें और Resend एक बार दबाएँ। सबसे नया OTP ही डालें। बार-बार OTP माँगने पर रोक लग सकती है। <a href="/faq/#question-59">पूरा जवाब →</a></p></details>
 <details name="errors" data-guide="aadhaar"><summary>Aadhaar Invalid Response</summary><p>यह तकनीकी दिक्कत भी हो सकती है। Aadhaar की जानकारी मिलाएँ और थोड़ी देर बाद फिर कोशिश करें। सिर्फ़ इस Error के आधार पर Aadhaar न बदलवाएँ। <a href="/faq/#question-81">पूरा जवाब →</a></p></details>
 <details name="errors" data-guide="voter"><summary>Voter ID / EPIC Verify नहीं हुआ</summary><p>EPIC के अक्षर और अंक Voter List से मिलाएँ। नए Voter का Form 6 Reference अलग विकल्प है। सही नंबर पर भी दिक्कत रहे तो Voter Help लें। <a href="/faq/#question-82">पूरा जवाब →</a></p></details>
 <details name="errors" data-guide="server"><summary>503 / 504 Server Error</summary><p>Submit दबाया था तो पहले SMS और रसीद देखें। नंबर मिला है तो Status देखें। वरना थोड़ी देर बाद Portal खोलें। बार-बार Submit न करें। <a href="/faq/#question-124">पूरा जवाब →</a></p></details>
 <details name="errors" data-guide="submit"><summary>Final Submit अटक गया</summary><p>Save Draft और Final Submit अलग हैं। रसीद या SMS देखें। पुष्टि न मिले तो Help Centre से जाँच कराएँ। <a href="/faq/#question-64">पूरा जवाब →</a></p></details>
-<details name="errors" data-guide="lost"><summary>आवेदन नंबर खो गया</summary><p>पुराने SMS और Downloads देखें। मदद से Form भरा था तो उसी Centre से रसीद की कॉपी माँगें। <a href="/faq/#question-75">पूरा जवाब →</a></p></details>
-<div class="assist-links"><a href="/updates/official-portal-launch/">Portal Guide →</a><a href="/helpline/">ज़िले में मदद →</a></div></section></div>
+<details name="errors" data-guide="lost"><summary>Application Number खो गया</summary><p>पुराने SMS और Downloads देखें। मदद से Form भरा था तो उसी Centre से रसीद की कॉपी माँगें। <a href="/faq/#question-75">पूरा जवाब →</a></p></details>
+<div class="assist-links"><a href="/updates/official-portal-launch/">Portal Guide →</a><a href="/helpline/">District Help →</a></div></section></div>
 <section id="application">
-<h2>Form कहाँ और कैसे भरें?</h2>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9-4 1Z"/></svg>Online Form कैसे भरें?</h2>
 <div class="official-links" data-nosnippet="">
 <div class="action-label">Free Registration · ₹0</div>
 <div class="action-row">
-<a class="action primary-action" href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx" rel="noopener noreferrer" target="_blank">स्वयं आवेदन <span aria-hidden="true">↗</span></a><a class="action" href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya" rel="noopener noreferrer" target="_blank">सहायता से आवेदन <span aria-hidden="true">↗</span></a><a class="action" href="https://cmkamal.up.gov.in/" rel="noopener noreferrer" target="_blank">सरकारी पोर्टल <span aria-hidden="true">↗</span></a>
+<a class="action primary-action" href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx" rel="noopener noreferrer" target="_blank">खुद Apply करें <span aria-hidden="true">↗</span></a><a class="action" href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya" rel="noopener noreferrer" target="_blank">मदद से Apply करें <span aria-hidden="true">↗</span></a><a class="action" href="https://cmkamal.up.gov.in/" rel="noopener noreferrer" target="_blank">Official Portal <span aria-hidden="true">↗</span></a>
 </div>
 <p class="status-hint">
-              सीधा लिंक न खुले तो सरकारी पोर्टल पर अपना विकल्प चुनें।
+              Link न खुले तो UP के Official Portal से Apply करें।
             </p>
 <p class="portal-note">
               Kamalyojana.org स्वतंत्र सूचना वेबसाइट है। आवेदन सिर्फ़
@@ -4317,7 +4475,7 @@
 </div>
 <p class="home-help">
             Form भरने में परेशानी या कोई पैसे माँग रहा है?
-            <a href="/helpline/">अपने District का Helpline Number देखें →</a>
+            <a href="/helpline/">District Helpline देखें →</a>
 </p>
 <details class="fold"><summary>Form भरने के 5 Steps</summary><div class="options">
 <div>
@@ -4498,7 +4656,7 @@
 </div>
 </details>
 <div class="more-links">
-<a class="further" href="./application-form/">Form में क्या पूछा है?</a><a class="further" href="./how-to-apply/">Step-by-step Guide</a><a class="further" href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">Application Status देखें</a>
+<a class="further" href="./application-form/">Form Details देखें</a><a class="further" href="./how-to-apply/">Step-by-step Guide</a><a class="further" href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">Application Status देखें</a>
 </div>
 <p class="note">
             Primary Mobile Number के लिए आवेदिका के Aadhaar में Registered
@@ -4514,10 +4672,7 @@
             </h2>
 <output aria-atomic="true" aria-live="polite" hidden=""></output>
 </div>
-<p>
-            जो चीज़ें तैयार हैं, उन पर टिक करें। यहाँ कोई Document Upload नहीं
-            करना है।
-          </p>
+<p>तैयार Documents पर टिक करें। यहाँ कोई File Upload नहीं करनी है।</p>
 <div class="checklist">
 <label><input autocomplete="off" type="checkbox"/><span><strong>1. Aadhaar</strong><small>e-KYC के लिए अपना 12 अंकों का नंबर।</small></span><svg aria-hidden="true" class="doc-icon" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 48 48">
 <g fill="#f19506">
@@ -4569,7 +4724,7 @@
 </g></svg></label>
 </div>
 <p class="important">
-            UP में रहना जरूरी है। 16 दिसंबर की रिपोर्ट में Kanpur CDO ने स्पष्ट
+            UP में रहना ज़रूरी है। 16 दिसंबर की रिपोर्ट में Kanpur CDO ने स्पष्ट
             किया कि Income, Caste और Domicile Certificate आवेदन के लिए जरूरी
             नहीं हैं। अन्य Document मांगा जाए तो कारण पूछें। (<a href="https://timesofindia.indiatimes.com/city/kanpur/only-aadhaar-voter-id-needed-for-cm-kamal-scheme/articleshow/136768651.cms" rel="noopener noreferrer" target="_blank">Times of India · 16 दिसंबर</a>)
           </p>
@@ -4669,12 +4824,12 @@
 </section><a class="further" href="./documents/">Documents की पूरी Guide</a>
 
 <section class="v35-panel" id="eligibility-checker">
-<h2>क्या मैं Eligible हूँ?</h2><p class="note">यह जाँच UP की महिलाओं और ट्रांसजेंडर आवेदकों के लिए है। <a href="/eligibility/#part-1">पात्रता की जानकारी</a></p>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></svg>Eligibility कैसे चेक करें?</h2><p class="note">यह जाँच UP की महिलाओं और ट्रांसजेंडर आवेदकों के लिए है। <a href="/eligibility/#part-1">पात्रता की जानकारी</a></p>
 <p>
             कुछ आसान सवालों से अपनी तैयारी और पात्रता समझें। यह सरकारी Approval
             नहीं है।
           </p>
-<details class="fold"><summary>Eligibility के सवाल देखें</summary><div class="v35-checker" hidden="">
+<details class="fold"><summary>Eligibility Check शुरू करें</summary><div class="v35-checker" hidden="">
 <div class="v35-fields">
 <div class="v35-field v35-age">
 <label for="v35-dob">Date of Birth (1 जनवरी 2027 को Age)</label><input autocomplete="off" data-check="dob" id="v35-dob" max="2027-01-01" min="1900-01-01" type="date"/><output aria-live="polite" id="v35-age-output"></output><label><input data-check="ageunknown" type="checkbox"/> Date of
@@ -4746,13 +4901,13 @@
 </p>
 </section>
 <section id="eligibility">
-<h2>Eligibility और Family Rules</h2>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6 20v-1a6 6 0 1 1 12 0v1M5 7a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M2 19q0-3 3-4m17 4q0-3-3-4"/></svg>Eligibility और Family Rules</h2>
 <p>
             एक Family से एक महिला। UP में रहना और विधानसभा Voter List में नाम
             होना ज़रूरी है। नीचे बाकी शर्तें देखें।
           </p>
 <details class="fold">
-<summary>कौन Apply कर सकता है?</summary>
+<summary>कौन Eligible है?</summary>
 <div class="compare">
 <div class="group">
 <h3>
@@ -4904,16 +5059,16 @@
 <a class="further" href="./eligibility/">सभी Eligibility Rules</a>
 </section>
 <section id="dates">
-<h2>Payment और Dates</h2>
-<p>पूरे UP की Final Last Date की पुष्टि नहीं हुई है। 21 दिसंबर ज़िलों का Target है। पहली किस्त के लिए 25 दिसंबर तक का लक्ष्य बताया गया है। <a href="/important-dates/">तारीखें और स्रोत</a></p>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4m12-4v4M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm2 9h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg>Payment और Important Dates</h2>
+<p>UP की <strong>Final Last Date</strong> अभी Confirm नहीं है। 21 दिसंबर ज़िलों का Registration Target है। पहली किस्त के लिए 25 दिसंबर तक का लक्ष्य है। <a href="/important-dates/">Dates और Sources</a></p>
 <details class="fold" id="benefits">
-<summary>किस्त और Loan कैसे मिलेंगे?</summary>
+<summary>Installment और Loan कैसे मिलेंगे?</summary>
 <p>
-<strong>पहली किस्त · ₹10,000</strong> — आवेदन, पात्रता जाँच और
+<strong>First Installment · ₹10,000</strong> — आवेदन, पात्रता जाँच और
               ज़िला समिति की मंज़ूरी के बाद DBT से।
             </p>
 <p>
-<strong>दूसरी किस्त · ₹10,000</strong> — काम चुनने, Training की
+<strong>Second Installment · ₹10,000</strong> — काम चुनने, Training की
               जाँच और ज़िला समिति की मंज़ूरी के बाद। पहले की मान्य Training भी
               जाँची जा सकती है।
             </p>
@@ -5203,8 +5358,7 @@
 <div data-heading="">CM Kamal Yojana <strong>2026</strong></div>
 </div>
 <div class="stamp">
-              Uttar Pradesh · Update
-              <span><time datetime="2026-12-18T13:00:00+05:30">18 December 2026 · 1 PM IST edition</time></span>
+              UP · Updated <span><time datetime="2026-12-18T13:00:00+05:30">18 Dec 2026 · 1 PM IST</time></span>
 </div>
 </div>
 <a aria-label="Share on WhatsApp" class="share" href="https://wa.me/?text=%F0%9F%8C%B8%20CM%20Kamal%20Yojana%202026%0A%E2%82%B920%2C000%20financial%20assistance%20for%20eligible%20women%20in%20Uttar%20Pradesh!%20%F0%9F%92%B0%0ARead%20the%20eligibility%20rules%2C%20document%20list%20and%20application%20steps%20%F0%9F%91%87%0Ahttps%3A%2F%2Fkamalyojana.org%2F%0A(Independent%20information%20website)" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
@@ -5213,26 +5367,27 @@
 </header>
 <div class="assist-grid"><div class="assist-main">
  <div class="find-box" role="search" hidden>
- <label for="faq-filter">What do you need help with?</label>
- <div class="query"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2.3 5.7L22 22"/></svg><input id="faq-filter" type="search" maxlength="100" autocomplete="off" aria-controls="matches" placeholder="Search questions, e.g. missing OTP"></div>
- <div class="quick"><button type="button" data-find="OTP" aria-pressed="false">OTP</button><button type="button" data-find="Payment" aria-pressed="false">Payment</button><button type="button" data-find="Status" aria-pressed="false">Status</button><button type="button" data-find="Last Date" aria-pressed="false">Deadline</button></div><output for="faq-filter" aria-live="polite"></output></div><nav class="help-tasks" aria-label="Quick help"><a href="#application" data-task="apply"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5v18h14v-9M9 8h2M9 16l1-4 9-9 3 3-9 9Z"/></svg><span><strong>New application</strong><small>How to apply</small></span><b aria-hidden="true">›</b></a>
-<a href="#application-status-home" data-task="status"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 13l3 3 5-6"/></svg><span><strong>Form status</strong><small>Check approval</small></span><b aria-hidden="true">›</b></a>
-<a href="#payment-help" data-task="payment"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M8 3c9 0 9 10 0 10H6l9 8"/></svg><span><strong>Payment</strong><small>First ₹10,000</small></span><b aria-hidden="true">›</b></a>
-<a href="#portal-help" data-task="errors"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 2 18q-1 2 2 2h16q3 0 2-2L14 4q-2-3-4 0ZM12 9v4m0 3v.3"/></svg><span><strong>Fix an error</strong><small>OTP, Aadhaar, 504</small></span><b aria-hidden="true">›</b></a>
-<a href="#district-help" data-task="helpline"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v6q0 3-5 3h-4M3 12h4v6H4q-1 0-1-1Zm18 0h-4v6h4"/></svg><span><strong>Helpline</strong><small>District contacts</small></span><b aria-hidden="true">›</b></a>
-<a href="#documents" data-task="documents"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3ZM7 14l3 3 6-6"/></svg><span><strong>Documents</strong><small>Your checklist</small></span><b aria-hidden="true">›</b></a>
+ <div class="find-head"><label for="faq-filter">How can we help?</label><a href="./faq/">124 FAQs <span aria-hidden="true">→</span></a></div>
+ <div class="query"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2.3 5.7L22 22"/></svg><input id="faq-filter" type="search" maxlength="100" autocomplete="off" aria-controls="matches" placeholder="Search, e.g. missing OTP"></div>
+ <div class="quick"><button type="button" data-find="OTP" aria-pressed="false">OTP</button><button type="button" data-find="Payment" aria-pressed="false">Payment</button><button type="button" data-find="Status" aria-pressed="false">Status</button><button type="button" data-find="Last Date" aria-pressed="false">Deadline</button></div><output for="faq-filter" aria-live="polite"></output></div><nav class="help-tasks" aria-label="Quick help">
+<a href="./helpline/" data-task="helpline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 1 1 18 0v6q0 3-5 3h-4M3 11h4v7H4q-1 0-1-1Zm18 0h-4v7h4"/></svg><span><strong>Helpline</strong><small>Select district</small></span><b aria-hidden="true">›</b></a>
+<a href="./how-to-apply/" data-task="apply"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9-4 1Z"/></svg><span><strong>How to Apply</strong><small>Online or CSC</small></span><b aria-hidden="true">›</b></a>
+<a href="#application-status-home" data-task="status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-4M9 2h6v5H9zM8 13l3 3 5-6"/></svg><span><strong>Form Status</strong><small>Check status</small></span><b aria-hidden="true">›</b></a>
+<a href="#payment-help" data-task="payment"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M8 4c9 0 9 10 0 10H6l8 7"/></svg><span><strong>Payment</strong><small>First ₹10,000</small></span><b aria-hidden="true">›</b></a>
+<a href="#portal-help" data-task="errors"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 2 18q-1 2 2 2h16q3 0 2-2L14 4q-2-3-4 0ZM12 9v4m0 3v.3"/></svg><span><strong>Error Help</strong><small>OTP or server</small></span><b aria-hidden="true">›</b></a>
+<a href="#documents" data-task="documents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l3 3h9v12H3ZM8 14l3 3 5-6"/></svg><span><strong>Documents</strong><small>Your checklist</small></span><b aria-hidden="true">›</b></a>
 </nav>
 <div class="sponsor-space" data-banner="lead" data-nosnippet="" hidden><div class="banner-caption">Advertisement / <span lang="hi">विज्ञापन</span></div><div class="banner-box"></div></div>
-<div class="assist-links"><a href="#eligibility-checker" data-task="eligibility">Check eligibility →</a><a href="#dates">Key dates →</a></div><p class="trust"> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="12" r="9.5"></circle> <path d="m7.5 12 3 3 6-6" stroke-width="2.3"></path></svg>Independent guide. Apply only on the UP government portal. Never share your OTP. </p><div aria-label="Official government links" class="v35-direct"> <a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx" rel="noopener noreferrer" target="_blank">Self apply ↗</a><a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya" rel="noopener noreferrer" target="_blank">With help ↗</a><a href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">Official status ↗</a> </div></div><section id="faq" class="questions"><div class="faq-heading"><h2><span class="faq-tag" lang="en">FAQ</span> Common questions</h2><a class="faq-link" href="./faq/">All 124 →</a></div><details data-home-faq="14"><summary><span>When will I get the first ₹10,000?</span></summary><p>25 December was reported as a target. Individual payment dates can vary. Check your application status and then your bank statement. <a href="/faq/#question-14">Full answer →</a></p></details>
+<div class="assist-links"><a data-task="eligibility" href="#eligibility-checker"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></svg>Check eligibility</a><a href="#dates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4m12-4v4M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm2 9h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg>Key dates</a></div><p class="trust"> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="12" r="9.5"></circle> <path d="m7.5 12 3 3 6-6" stroke-width="2.3"></path></svg><span>Independent guide. Apply only on the UP government portal. <strong>Never share your OTP.</strong></span></p><div aria-label="Official government links" class="v35-direct"> <a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx" rel="noopener noreferrer" target="_blank">Self apply ↗</a><a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya" rel="noopener noreferrer" target="_blank">With help ↗</a><a href="https://cmkamal.up.gov.in/Status.aspx" rel="noopener noreferrer" target="_blank">Official status ↗</a> </div></div><section id="faq" class="questions"><div class="faq-heading"><h2><span class="faq-tag" lang="en">FAQ</span> Common questions</h2><a class="faq-link" href="./faq/">All 124 →</a></div><details data-home-faq="14"><summary><span>When will I get the first ₹10,000?</span></summary><p>25 December was reported as a target. Individual payment dates can vary. Check your application status and then your bank statement. <a href="/faq/#question-14">Full answer →</a></p></details>
 <details data-home-faq="125"><summary><span>Does pending mean rejected?</span></summary><p>A decision is still pending. Keep your receipt and check the official portal before starting another application. <a href="/faq/#question-125">Full answer →</a></p></details>
 <details data-home-faq="123"><summary><span>What if my form was rejected?</span></summary><p>Check the reason on the portal. If no correction option appears, take your receipt to the district help centre and ask about next steps. <a href="/faq/#question-123">Full answer →</a></p></details>
 <details data-home-faq="59"><summary><span>Why has my Aadhaar OTP not arrived?</span></summary><p>A delay does not mean rejection. Check the phone linked to Aadhaar, wait, then request one resend. Enter only the latest OTP yourself. <a href="/faq/#question-59">Full answer →</a></p></details>
 <details data-home-faq="75"><summary><span>How do I find a lost application number?</span></summary><p>Look in your SMS messages, receipt or saved form. If needed, ask the centre that helped you apply for a copy of your receipt. <a href="/faq/#question-75">Full answer →</a></p></details>
-</section></div><section class="briefs"><div class="brief-heading"><h2>Latest updates</h2><a href="/latest-updates/">View history →</a></div><div class="brief-grid"><a href="/updates/official-portal-launch/#part-1"><span>Portal news</span><time datetime="2026-12-18">18 Dec</time><strong>Has the official portal closed? →</strong></a><a href="/eligibility/#part-1"><span>Eligibility</span><time datetime="2026-12-18">18 Dec</time><strong>Transgender applicants included →</strong></a><a href="/yojana-ki-jankari/#part-1"><span>Budget</span><time datetime="2026-12-18">18 Dec</time><strong>What does ₹60,325 crore cover? →</strong></a></div><div class="brief-more"><a href="/helpline/">29 district contacts</a> · <a href="/important-dates/">Application deadline</a> · <a href="/payment-status/">₹10,000 payment</a></div></section>
+</section></div><section class="briefs"><div class="brief-heading"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10l12-6v16L5 14zm0 0H3v4h2m1 1 2 6h3l-2-5M20 9q3 3 0 6"/></svg>Latest updates</h2><a href="/latest-updates/">View history →</a></div><div class="brief-grid"><a href="/updates/official-portal-launch/#part-1"><span>Portal news</span><time datetime="2026-12-18">18 Dec</time><strong>Has the official portal closed? →</strong></a><a href="/eligibility/#part-1"><span>Eligibility</span><time datetime="2026-12-18">18 Dec</time><strong>Transgender applicants included →</strong></a><a href="/yojana-ki-jankari/#part-1"><span>Budget</span><time datetime="2026-12-18">18 Dec</time><strong>What does ₹60,325 crore cover? →</strong></a></div><div class="brief-more"><a href="/helpline/">29 district contacts</a> · <a href="/important-dates/">Application deadline</a> · <a href="/payment-status/">₹10,000 payment</a></div></section>
 <div class="sponsor-space" data-banner="rectangle" data-nosnippet="" hidden><div class="banner-caption">Advertisement / <span lang="hi">विज्ञापन</span></div><div class="banner-box"></div></div>
-<section id="overview" aria-labelledby="key-heading"><h2 id="key-heading">Key details</h2><div class="highlights"> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="M20 8V5H6a3 3 0 0 0 0 6h15v9H6a3 3 0 0 1-3-3V8"></path> <path d="M21 13h-5v4h5M6 8h11"></path> </svg> <div> <strong>₹20,000</strong><span>Two ₹10,000 installments</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="5" r="2.6"></circle> <path d="M9 10h6l3 8H6l3-8Zm1 8v4m4-4v4M8 11l-3 4m11-4 3 4"></path> </svg> <div> <strong>18–60 years</strong><span>Age on 1 January 2027</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="m3 9 9-6 9 6H3Zm1 12h16M6 12v6m6-6v6m6-6v6"></path> </svg> <div> <strong>Up to ₹10 lakh</strong><span>Interest-free loan</span> </div> </div> </div></section>
+<section id="overview" aria-labelledby="key-heading"><h2 id="key-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v7H4zm10 0h6v7h-6zM4 14h6v7H4zm10 0h6v7h-6z"/></svg>Key details</h2><div class="highlights"> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="M20 8V5H6a3 3 0 0 0 0 6h15v9H6a3 3 0 0 1-3-3V8"></path> <path d="M21 13h-5v4h5M6 8h11"></path> </svg> <div> <strong>₹20,000</strong><span>Two ₹10,000 installments</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <circle cx="12" cy="5" r="2.6"></circle> <path d="M9 10h6l3 8H6l3-8Zm1 8v4m4-4v4M8 11l-3 4m11-4 3 4"></path> </svg> <div> <strong>18–60 years</strong><span>Age on 1 January 2027</span> </div> </div> <div> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"> <path d="m3 9 9-6 9 6H3Zm1 12h16M6 12v6m6-6v6m6-6v6"></path> </svg> <div> <strong>Up to ₹10 lakh</strong><span>Interest-free loan</span> </div> </div> </div></section>
 <div class="help-pair"><section class="v35-panel" id="application-status-home">
-<h2>Already applied?</h2>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-4M9 2h6v5H9zM8 13l3 3 5-6"/></svg>Already applied?</h2>
 <p>
             Check your status with the application number and captcha on the
             government portal. Pending does not mean rejected; approved does not
@@ -5244,7 +5399,7 @@
 </div>
 
 </section><section class="v35-panel" id="district-help">
-<h2>Find help in your district</h2>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 1 1 18 0v6q0 3-5 3h-4M3 11h4v7H4q-1 0-1-1Zm18 0h-4v7h4"/></svg>Find help in your district</h2>
 <p>Choose from 29 contacts in 12 districts. For general UP complaints, call 1076 if your district is missing.</p>
 <div class="v35-district" hidden="">
 <label for="v35-district">Choose district</label><select id="v35-district">
@@ -5254,12 +5409,12 @@
 <a href="/helpline/">All reported helplines and help centres</a>
 </p>
 </section></div>
-<div class="help-pair"><section id="payment-help" class="adviser"><h2>Payment and application status</h2><p>Choose the status you see for guidance. This tool does not access your record.</p><details name="payment" data-guide="pending"><summary>Pending</summary><p>A decision is still pending. Keep your receipt, check again and look for any request to correct your form. <a href="/faq/#question-125">Details →</a></p></details>
+<div class="help-pair"><section id="payment-help" class="adviser"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M8 4c9 0 9 10 0 10H6l8 7"/></svg>Payment and application status</h2><p>Choose the status you see for guidance. This tool does not access your record.</p><details name="payment" data-guide="pending"><summary>Pending</summary><p>A decision is still pending. Keep your receipt, check again and look for any request to correct your form. <a href="/faq/#question-125">Details →</a></p></details>
 <details name="payment" data-guide="approved"><summary>Approved</summary><p>Approval and payment are separate. Look for the credit in your statement or updated passbook. <a href="/faq/#question-103">Details →</a></p></details>
 <details name="payment" data-guide="rejected"><summary>Rejected</summary><p>Read the reason on the portal. Ask the district help centre about corrections before applying again. <a href="/faq/#question-123">Details →</a></p></details>
 <details name="payment" data-guide="missing"><summary>Missing application number</summary><p>Check your SMS messages and saved receipt. Ask the CSC for a copy if they assisted you. The Form 6 reference is a different number. <a href="/faq/#question-75">Details →</a></p></details>
 <details name="payment" data-guide="unpaid"><summary>Payment not received</summary><p>Check approval and your bank statement. If a DBT failure is shown, ask your bank to check Aadhaar seeding and DBT status. Never share an OTP or PIN. <a href="/faq/#question-55">Details →</a></p></details>
-<div class="assist-links"><a href="/payment-status/">Payment and DBT →</a><a href="/helpline/">District help →</a></div></section><section id="portal-help" class="adviser"><h2>Having trouble applying?</h2><p>Choose a problem. No personal numbers or OTPs are needed.</p><details name="errors" data-guide="otp"><summary>OTP delayed or expired</summary><p>Check the phone linked to Aadhaar. Wait, request one resend and use only the newest code. Repeated requests may trigger a limit. <a href="/faq/#question-59">Details →</a></p></details>
+<div class="assist-links"><a href="/payment-status/">Payment and DBT →</a><a href="/helpline/">District help →</a></div></section><section id="portal-help" class="adviser"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 2 18q-1 2 2 2h16q3 0 2-2L14 4q-2-3-4 0ZM12 9v4m0 3v.3"/></svg>Having trouble applying?</h2><p>Choose a problem. No personal numbers or OTPs are needed.</p><details name="errors" data-guide="otp"><summary>OTP delayed or expired</summary><p>Check the phone linked to Aadhaar. Wait, request one resend and use only the newest code. Repeated requests may trigger a limit. <a href="/faq/#question-59">Details →</a></p></details>
 <details name="errors" data-guide="aadhaar"><summary>Aadhaar invalid response</summary><p>Check the details against your Aadhaar and retry later. A temporary error alone does not mean you must change your Aadhaar. <a href="/faq/#question-81">Details →</a></p></details>
 <details name="errors" data-guide="voter"><summary>Voter ID or EPIC failed</summary><p>Compare the letters and digits with the voter list. A Form 6 reference has a separate option. If the correct EPIC still fails, contact voter support. <a href="/faq/#question-82">Details →</a></p></details>
 <details name="errors" data-guide="server"><summary>503 / 504 server error</summary><p>If you already submitted, check for a receipt or SMS first. Use the number to check status or try the portal later. Avoid repeated submissions. <a href="/faq/#question-124">Details →</a></p></details>
@@ -5267,7 +5422,7 @@
 <details name="errors" data-guide="lost"><summary>Lost application number</summary><p>Look through your SMS messages and downloads. Ask the centre that helped you apply for a copy of the receipt. <a href="/faq/#question-75">Details →</a></p></details>
 <div class="assist-links"><a href="/updates/official-portal-launch/">Portal guide →</a><a href="/helpline/">District help →</a></div></section></div>
 <section id="application">
-<h2>Where and how to apply</h2>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9-4 1Z"/></svg>Where and how to apply</h2>
 <div class="official-links" data-nosnippet="">
 <div class="action-label">Free registration · ₹0</div>
 <div class="action-row">
@@ -5633,7 +5788,7 @@
 </section><a class="further" href="./documents/">Full document guide</a>
 
 <section class="v35-panel" id="eligibility-checker">
-<h2>Check your likely eligibility</h2><p class="note">This guide is for women and transgender applicants in UP. <a href="/eligibility/#part-1">Eligibility details</a></p>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></svg>Check your likely eligibility</h2><p class="note">This guide is for women and transgender applicants in UP. <a href="/eligibility/#part-1">Eligibility details</a></p>
 <p>
             Answer a few questions to understand your likely eligibility and
             readiness. This is not government approval.
@@ -5711,7 +5866,7 @@
 </p>
 </section>
 <section id="eligibility">
-<h2>Eligibility and family rules</h2>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6 20v-1a6 6 0 1 1 12 0v1M5 7a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M2 19q0-3 3-4m17 4q0-3-3-4"/></svg>Eligibility and family rules</h2>
 <p>
             You must live in UP, be 18–60 and be on the UP Assembly voter list.
             Only one woman per family can benefit. Check the other rules below.
@@ -5872,7 +6027,7 @@
 <a class="further" href="./eligibility/">All eligibility rules</a>
 </section>
 <section id="dates">
-<h2>Payments and dates</h2>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4m12-4v4M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm2 9h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg>Payments and dates</h2>
 <p>No statewide final deadline was confirmed. The 21 December target is for districts. The reported goal for the first payment is 25 December. <a href="/important-dates/">Dates and sources</a></p>
 <details class="fold" id="benefits">
 <summary>How do installments and loans work?</summary>
