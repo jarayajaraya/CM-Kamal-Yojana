@@ -6,12 +6,12 @@
     (['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('previewAds'));
   if ((!production && !preview) || /^#(?:privacy|disclaimer)$/i.test(location.hash)) return;
 
-  // Keep all five priority pages on the same Display zones. The original
-  // narrow placement is measured after render because its tag omits size.
+  // Use one 300×250 Display placement on narrow screens.
   const zones = document.currentScript.hasAttribute('data-adcash') ? {
-    mobile:'12573518', wide:'12573822', rectangle:'12573778'
+    wide:'12573822', rectangle:'12573778'
   } : {};
   const units = {wide:[728,90],mobile:[320,50],rectangle:[300,250]};
+  const requested=new Set();
   let library;
   function loadAdcash(){
     if(window.aclib?.runBanner)return Promise.resolve();
@@ -41,14 +41,18 @@
     const lead=slot.dataset.banner==='lead';
     const size=!lead?'rectangle':slot.clientWidth>=units.wide[0]?'wide':'mobile';
     const [w,h]=units[size];
-    const displayZone=zones[size];
-    const useCash=displayZone && slot.clientWidth>=(size==='mobile'?300:w);
+    const adSize=size==='mobile'?'rectangle':size;
+    const displayZone=zones[adSize];
+    const useCash=displayZone && slot.clientWidth>=units[adSize][0];
+    if(useCash && requested.has(displayZone)){slot.hidden=true;return}
+    if(useCash)requested.add(displayZone);
     if(!useCash && slot.clientWidth<w){slot.hidden=true;return}
     if(preview){
       slot.classList.add('banner-preview');
       slot.dataset.loaded='preview';
-      box.style.width=Math.min(slot.clientWidth,w)+'px';
-      box.style.height=h+'px';
+      const [width,height]=units[useCash?adSize:size];
+      box.style.width=width+'px';
+      box.style.height=height+'px';
       box.textContent=(useCash?'Adcash Display':'Adsterra')+' · Preview';
       return;
     }
@@ -98,7 +102,7 @@
       frame.src='/assets/ad-unit.html?size='+size+'&v=2';
       window.addEventListener('message',message);
       frame.addEventListener('error',discard,{once:true});
-      timeout=setTimeout(discard,6000);
+      timeout=setTimeout(discard,10000);
       box.replaceChildren(frame);
     }
     if(!useCash)return adsterra();
@@ -135,11 +139,15 @@
         inspect();
       }catch{if(mutation)adsterra()}
     }
-    timeout=setTimeout(discard,6000);
+    timeout=setTimeout(discard,10000);
     loadAdcash().then(run,adsterra);
   }
 
   for(const slot of document.querySelectorAll('#reading [data-banner]')){
+    if(slot.dataset.banner==='rectangle' && requested.has(zones.rectangle)){
+      slot.hidden=true;
+      continue;
+    }
     slot.hidden=false;
     if(slot.dataset.banner==='lead'){
       slot.style.marginBlock='8px 16px';

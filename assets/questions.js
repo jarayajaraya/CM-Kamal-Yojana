@@ -22,6 +22,7 @@
     textarea{resize:vertical;min-height:126px}
     .limit{text-align:right}
     .review{display:block;margin-top:10px}
+    .ok{display:flex;align-items:flex-start;gap:9px;font-weight:600;cursor:pointer}
     .ok input{width:19px;height:19px;flex:none;margin:2px 0 0}
     button{min-height:44px;cursor:pointer;border:0;background:#ff912d;border-radius:24px;color:#301604;font-weight:700;margin:13px 0 0;padding:9px 18px}
     button:disabled{opacity:.65}a{color:var(--link);font-weight:700}
@@ -42,6 +43,13 @@
       <label><span data-t="name"></span> *<input id="display" required maxlength="40" autocomplete="nickname"></label>
       <label><span data-t="question"></span> *<textarea required minlength="3" maxlength="500" rows="4"></textarea></label>
       <div class="limit">0 / 500</div>
+      <div id="alerts" hidden>
+        <label class="ok"><input type="checkbox" id="notify"><span data-t="notify"></span></label>
+        <div id="address" hidden>
+          <label><span data-t="address"></span><input id="email" type="email" autocomplete="email" autocapitalize="none" maxlength="254" disabled></label>
+          <small data-t="private"></small>
+        </div>
+      </div>
       <small class="review" data-t="review"></small>
       <button type="submit" data-t="send"></button>
     </form>
@@ -56,25 +64,57 @@
     title:['अपना सवाल पूछें','Ask a question'],
     privacy:['सवाल में Aadhaar, OTP, बैंक की जानकारी या मोबाइल नंबर न लिखें।','Keep Aadhaar numbers, OTPs, bank details and phone numbers out of your comment.'],
     question:['Comment / आपका सवाल','Comment'], name:['Name / नाम','Name'],
-    send:['टिप्पणी भेजें','Post comment'], review:['समीक्षा के बाद आपका नाम और सवाल इस पेज पर दिख सकते हैं।','Your name and comment may appear here after review.'],
+    send:['टिप्पणी भेजें','Post comment'], review:['नाम और सवाल सभी 5 पेजों पर तुरंत दिखेंगे।','Your name and question will appear immediately on all five pages.'],
+    legacy:['समीक्षा के बाद आपका सवाल दिखेगा।','Questions are published after review.'],
+    notify:['टीम का जवाब Email पर भी भेजें','Email me when the team replies'],
+    address:['Email पता (निजी)','Private email address'],
+    private:['Email सार्वजनिक नहीं होगा। जवाब भेजने के लिए हम इसे Cloudflare में रखते हैं और Resend का इस्तेमाल करते हैं।','Your email stays private. We store it in Cloudflare and use Resend for reply alerts.'],
+    home:['होम','Home'],apply:['आवेदन','How to apply'],faq:['FAQ','FAQ'],helpline:['हेल्पलाइन','Helpline'],payment:['पेमेंट','Payment'],
     offline:['अभी नए सवाल नहीं लिए जा रहे हैं।','Comments are not open yet.'], read:['आम सवाल देखें →','Browse FAQs →'],
-    sent:['धन्यवाद! आपका सवाल समीक्षा के लिए मिल गया है।','Thank you. Your question is awaiting review.'],
+    sent:['आपका सवाल पोस्ट हो गया।','Your question is now public.'],
+    subscribed:['सवाल पोस्ट हो गया। टीम का जवाब Email पर भी मिलेगा।','Question posted. You’ll also get the team’s reply by email.'],
+    noMail:['सवाल पोस्ट हो गया। Email अलर्ट चालू नहीं हुआ। जवाब यहीं देखें।','Question posted. Email alerts could not be enabled. Check here for a reply.'],
+    pending:['धन्यवाद! आपका सवाल समीक्षा के लिए मिल गया है।','Thank you. Your question is awaiting review.'],
     invalid:['नाम और 3–500 अक्षरों का सवाल लिखें। निजी जानकारी और लिंक हटा दें।','Enter a name and a 3–500 character comment. Remove personal information and links.'],
     busy:['थोड़ी देर बाद फिर कोशिश करें।','Please wait a while before posting again.'],
     failed:['सवाल भेजने की पुष्टि नहीं हुई। थोड़ी देर बाद फिर देखें।','We could not confirm submission. Please check back later.'],
-    reader:['पाठक','Reader'], reply:['टीम का जवाब','Site team'], recent:['हाल के सवाल','Recent questions'], wait:['भेज रहे हैं…','Sending…']
+    reader:['पाठक','Reader'], reply:['टीम का जवाब','Site team'], recent:['सभी पेजों से ताज़ा सवाल (अधिकतम 10)','Latest questions from all pages (up to 10)'], wait:['भेज रहे हैं…','Sending…']
   };
   const tr=k=>labels[k][document.documentElement.lang==='en'?1:0];
   const day=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'});
   const clock=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
+  const notify=get('#notify'), email=get('#email');
+  function syncEmail(){
+    const on=notify.checked&&!get('#alerts').hidden;
+    get('#address').hidden=!on;
+    email.disabled=!on;email.required=on;
+    if(!on)email.value='';
+  }
+  notify.onchange=syncEmail;
   function showState(){
-    note.classList.toggle('good',state==='sent');
+    note.classList.toggle('good',['sent','subscribed','pending'].includes(state));
     note.textContent=state?tr(state):'';
     get('button').disabled=sending;
     get('button').textContent=tr(sending?'wait':'send');
   }
   function add(tag,parent,value,cls=''){
     const el=document.createElement(tag);el.textContent=value;el.className=cls;parent.append(el);return el;
+  }
+  function replyText(parent,value){
+    const matches=value.matchAll(/https:\/\/[^\s<>"']+/gi);
+    let start=0;
+    for(const m of matches){
+      const link=m[0].replace(/[.,;:!?।)\]}]+$/u,'');
+      let url;
+      try{url=new URL(link)}catch{continue}
+      if(url.username||url.password||url.port||
+        !['kamalyojana.org','www.kamalyojana.org','cmkamal.up.gov.in'].includes(url.hostname))continue;
+      parent.append(value.slice(start,m.index));
+      const a=add('a',parent,link);
+      a.href=url.href;a.rel='noopener noreferrer';a.target='_blank';
+      start=m.index+link.length;
+    }
+    parent.append(value.slice(start));
   }
   function render(){
     host.toggleAttribute('data-dark',document.documentElement.classList.contains('dark'));
@@ -86,13 +126,15 @@
     for(const row of messages){
       const entry=add('article',feed,'');
       const meta=add('div',entry,'','comment-meta');
-      add('strong',meta,row.display||tr('reader'));
+      const by=add('div',meta,'');
+      add('strong',by,row.display||tr('reader'));
+      if(['home','apply','faq','helpline','payment'].includes(row.topic))add('small',by,' · '+tr(row.topic));
       const created=new Date(row.created*1000);
       const stamp=add('time',meta,day.format(created)+'\n'+clock.format(created)+' IST');
       stamp.dateTime=created.toISOString();
       stamp.lang='en';
       add('p',entry,row.question);
-      if(row.reply){const box=add('div',entry,'','reply');add('strong',box,tr('reply'));add('p',box,row.reply);}
+      if(row.reply){const box=add('div',entry,'','reply');add('strong',box,tr('reply'));replyText(add('p',box,''),row.reply);}
     }
   }
   function mount(){
@@ -100,33 +142,55 @@
     if(host.parentElement!==parent)parent.append(host);
     render();
   }
-  text.oninput=()=>{get('.limit').textContent=text.value.length+' / 500';if(state==='sent'){state='';showState()}};
+  text.oninput=()=>{get('.limit').textContent=text.value.length+' / 500';if(state&&!sending){state='';showState()}};
   form.onsubmit=async e=>{
     e.preventDefault();
     if(!available||sending||!form.reportValidity())return;
     const data={question:text.value.trim(),display:get('#display').value.trim()};
     if(!data.display || data.question.length<3){state='invalid';showState();return}
-    sending=true;state='';showState();
+    if(!email.disabled){data.notify=true;data.email=email.value.trim()}
+    ++revision;sending=true;state='';showState();
     try{
       const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',redirect:'error'});
-      if(res.status===201 && (await res.json()).pending===true){
-        form.reset();get('.limit').textContent='0 / 500';state='sent';
+      const saved=res.status===201?await res.json():null;
+      if(saved?.published||saved?.pending){
+        form.reset();syncEmail();get('.limit').textContent='0 / 500';
+        state=saved.pending?'pending':data.notify?(saved.subscribed?'subscribed':'noMail'):'sent';
+        showState();void load();
       }else state=res.status===429?'busy':res.status===400?'invalid':'failed';
     }catch{state='failed'}
     finally{sending=false;showState()}
   };
+  let revision=0, near=false, timer;
   async function load(){
+    const token=++revision;
     try{
-      const res=await fetch(endpoint,{credentials:'omit',redirect:'error'});
+      const res=await fetch(endpoint,{credentials:'omit',redirect:'error',cache:'no-store'});
       if(!res.ok||!res.headers.get('content-type')?.includes('application/json'))return;
       const data=await res.json();
-      if(data.ready===true&&Array.isArray(data.messages)){available=true;messages=data.messages;render()}
+      if(token!==revision || data.ready!==true || !Array.isArray(data.messages))return;
+      const latest=data.messages.slice(0,10);
+      get('.review').dataset.t=typeof data.emailEnabled==='boolean'?'review':'legacy';
+      get('.review').textContent=tr(get('.review').dataset.t);
+      get('#alerts').hidden=data.emailEnabled!==true;
+      if(get('#alerts').hidden){notify.checked=false;syncEmail()}
+      if(available && JSON.stringify(messages)===JSON.stringify(latest))return;
+      available=true;messages=latest;render();
     }catch{/* Keep the FAQ fallback available. */}
+  }
+  function watchFeed(){
+    clearInterval(timer);
+    if(!near||document.hidden)return;
+    if(!sending)void load();
+    timer=setInterval(()=>{if(!sending)void load()},45000);
   }
   mount();
   new MutationObserver(mount).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
+  document.addEventListener('visibilitychange',watchFeed);
   if('IntersectionObserver' in window){
-    const watch=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){watch.disconnect();load()}},{rootMargin:'500px'});
+    const watch=new IntersectionObserver(entries=>{
+      near=entries[entries.length-1].isIntersecting;watchFeed();
+    },{rootMargin:'500px'});
     watch.observe(host);
-  }else load();
+  }else{near=true;watchFeed()}
 })();
