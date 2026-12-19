@@ -14,6 +14,16 @@
 (function () {
   if (self === top || !['https://kamalyojana.org','https://www.kamalyojana.org'].includes(location.origin)) return;
   const placements = new Map([
+    ['wide', `<script>
+  atOptions = {
+    'key' : '7372a32b9d78d0d3208d03867db8da70',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="https://bicea.org/22/7372a32b9d78d0d3208d03867db8da70"><\/script>`],
     ['mobile', `<script>
   atOptions = {
     'key' : '60f7b1711b1a733d2b6d654af496d096',
