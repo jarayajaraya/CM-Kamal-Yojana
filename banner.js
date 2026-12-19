@@ -6,11 +6,11 @@
     (['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('previewAds'));
   if ((!production && !preview) || /^#(?:privacy|disclaimer)$/i.test(location.hash)) return;
 
-  // Use one 300×250 Display placement on narrow screens.
+  // Use the mobile header above the content and the rectangle in the lower slot.
   const zones = document.currentScript.hasAttribute('data-adcash') ? {
-    wide:'12573822', rectangle:'12573778'
+    header:'12573518', wide:'12573822', rectangle:'12573778'
   } : {};
-  const units = {wide:[728,90],mobile:[320,50],rectangle:[300,250]};
+  const units = {header:[300,100],wide:[728,90],mobile:[320,50],rectangle:[300,250]};
   const requested=new Set();
   let library;
   function loadAdcash(){
@@ -41,7 +41,7 @@
     const lead=slot.dataset.banner==='lead';
     const size=!lead?'rectangle':slot.clientWidth>=units.wide[0]?'wide':'mobile';
     const [w,h]=units[size];
-    const adSize=size==='mobile'?'rectangle':size;
+    const adSize=size==='mobile'?'header':size;
     const displayZone=zones[adSize];
     const useCash=displayZone && slot.clientWidth>=units[adSize][0];
     if(useCash && requested.has(displayZone)){slot.hidden=true;return}
@@ -86,7 +86,7 @@
       if(e.data==='banner-rendered')filled(w);
     }
     function adsterra(){
-      if(ended)return;
+      if(ended || frame)return;
       stopWaiting();
       mutation=null;
       if(slot.clientWidth<w)return discard();
@@ -135,11 +135,18 @@
       mutation.observe(target,{childList:true,subtree:true,attributes:true});
       target.addEventListener('load',inspect,true);
       try{
-        window.aclib.runBanner({zoneId:displayZone,renderIn:'#'+target.id});
+        if(adSize==='header'){
+          // Adcash renders this zone inside the calling script's parent.
+          const tag=document.createElement('script');
+          tag.textContent='aclib.runBanner({zoneId:'+JSON.stringify(displayZone)+'});';
+          target.append(tag);
+        }else{
+          window.aclib.runBanner({zoneId:displayZone,renderIn:'#'+target.id});
+        }
         inspect();
       }catch{if(mutation)adsterra()}
     }
-    timeout=setTimeout(discard,10000);
+    timeout=setTimeout(adSize==='header'?adsterra:discard,10000);
     loadAdcash().then(run,adsterra);
   }
 
