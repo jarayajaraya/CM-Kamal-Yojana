@@ -137,16 +137,21 @@ reading.addEventListener('click',e=>{
 // Build one local search index from both language views, including the hidden template.
 // Aliases cover Hindi words rendered as English, transliteration and common spellings.
 const faqAliases = [
+  ['reset','रीसेट','रिसेट','restart'], ['connection','कनेक्शन'],
+  ['esign','ईसाइन','ईसाईन','इलेक्ट्रॉनिक हस्ताक्षर'], ['temporary','अस्थायी'],
+  ['captcha','capcha','कैप्चा','कैपचा','कॅप्चा'], ['save','saved','सेव'],
+  ['download','डाउनलोड','print','प्रिंट'], ['data','डेटा','डाटा','details','जानकारी'],
+  ['mismatch','matching','match','same','समान'], ['stuck','अटक','अटका','अटकी','atka','atak'],
   ['husband','पति','pati','husbands'], ['beneficiary','लाभार्थी','लाभार्थियों','beneficiaries'],
   ['transgender','trans','ट्रांसजेंडर','किन्नर','kinnar'],['budget','बजट','अनुपूरक'],
   ['helper','assisted','सहायक'],['closed','band','बंद','shutdown','close'],
 
   ['lost','kho','खो','खोया','गुम','missing','forgot','bhul','खोए'],['reject','rejected','rejection','रिजेक्ट','अस्वीकृत'],
-  ['expired','expire','एक्सपायर'],['pending','पेंडिंग','लंबित'],['approved','approve','मंजूर','स्वीकृत'],['failed','fail','फेल'],
+  ['expired','expire','एक्सपायर'],['pending','पेंडिंग','लंबित','lambit'],['approved','approve','मंजूर','स्वीकृत'],['failed','fail','फेल'],
   ['helpline','हेल्पलाइन','contact','संपर्क','shikayat','complaint','शिकायत'],['invalid','इनवैलिड'],['check','चेक'],
   ['booth','बूथ'], ['serial','क्रमांक','सीरियल'], ['number','no','nambar','numbar','नंबर','नम्बर','संख्या'],
-  ['csc','सीएससी','केंद्र','केन्द्र'], ['help','मदद','सहायता'], ['down','unavailable','ठप','503'], ['resend','दोबारा'], ['delay','delayed','देरी','देर'], ['error','कोड','code','एरर','त्रुटि'],
-  ['fraud','scam','ठगी','फर्जी','नकली'], ['submit','सबमिट','जमा'], ['edit','correction','सुधार','गलती','गलत'],
+  ['csc','सीएससी','केंद्र','केन्द्र'], ['help','मदद','सहायता'], ['down','unavailable','ठप','503'], ['resend','दोबारा'], ['delay','delayed','देरी','देर'], ['error','कोड','code','एरर','त्रुटि','truti','truite','त्रुटी'],
+  ['fraud','scam','ठगी','फर्जी','नकली'], ['submit','सबमिट','जमा','sambite','submitted'], ['edit','correction','सुधार','गलती','गलत'],
 
   ['otp','ओटीपी'], ['mobile','phone','मोबाइल','फोन'], ['dbt','डीबीटी'], ['address','पता','पते','एड्रेस'],
   ['proof','प्रूफ'], ['receipt','रसीद'], ['pan','पैन'], ['photo','फोटो'], ['linked','link','लिंक','जुड़ा'],
@@ -166,10 +171,11 @@ const faqAliases = [
   ['aadhaar','aadhar','आधार'], ['qualification','education','पढ़ाई','शिक्षा'],
   ['deadline','last','lastdate','अंतिम','आखिरी'], ['date','तारीख','तिथि'], ['marriage','married','शादी'],
   ['student','छात्रा','छात्राओं'], ['scholarship','छात्रवृत्ति'], ['interest','ब्याज'],
-  ['verification','verify','verified','सत्यापन','जांच'], ['employee','कर्मचारी'], ['tax','टैक्स','आयकर']
+  ['verification','verify','verified','सत्यापन','जांच','सत्यापित','stapit','satyapit'], ['employee','कर्मचारी'], ['tax','टैक्स','आयकर']
 ];
 const cleanFAQ = s => s.normalize('NFD').toLowerCase().replace(/[₹,\u093c]/g,'')
   .replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406)).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
+  .replace(/\b(?:e sign|esing)\b/g,'esign').replace(/ई साइन/g,'ईसाइन')
   .replace(/(?:form|फॉर्म|फार्म)\s*([68])/g,'form $1').replace(/\b(?:ra{1,2}sh?an|ration)\s*card/g,'ration card').replace(/राशनकार्ड/g,'राशन कार्ड');
 const synonyms = new Map();
 for(const group of faqAliases){
@@ -209,7 +215,17 @@ function ensureCatalog(){
 function rankQuestions(query){
   const words=termsFor(query), has=(...keys)=>keys.every(key=>words.includes(key));
   const prefer=[];
-  if(has('1076')||words.length<=2&&words.some(w=>['amethi','अमेठी','mathura','मथुरा','sambhal','संभल','jaunpur','जौनपुर','kanpur','कानपुर'].includes(w)))prefer.push('120');
+  if(has('connection','reset'))prefer.push('128');
+  else if(has('reset') || has('otp','beginning') || has('otp','पहले','पेज'))prefer.push('127','128');
+  else if(has('esign'))prefer.push('129');
+  else if(has('draft','verification'))prefer.push('132','62');
+  else if(has('draft','error') || has('data','save') || has('draft','save'))prefer.push('133','62','132');
+  else if(has('draft'))prefer.push('133','132','62');
+  else if(has('captcha'))prefer.push('86');
+  else if(has('mobile','mismatch') || has('number','mismatch') || has('mobile','error','number'))prefer.push('94');
+  else if(has('download') && !has('aadhaar') && !has('voter'))prefer.push('130','75');
+  else if(has('aadhaar','data') && !has('invalid'))prefer.push('131','85');
+  else if(has('1076')||words.length<=2&&words.some(w=>['amethi','अमेठी','mathura','मथुरा','sambhal','संभल','jaunpur','जौनपुर','kanpur','कानपुर'].includes(w)))prefer.push('120');
   else if(has('22','lakh')||has('22','लाख')||words.some(w=>['total','कितने','कुल','kitne'].includes(w))&&words.some(w=>['registration','registrations','applications','form','फॉर्म'].includes(w)))prefer.push('125');
   else if(has('husband','account')||has('husband','bank'))prefer.push('98');
   else if(has('beneficiary','list'))prefer.push('51');
@@ -221,7 +237,8 @@ function rankQuestions(query){
   else if(has('953'))prefer.push('73');
   else if(has('111'))prefer.push('74');
   else if(has('504'))prefer.push('124');
-  else if(has('503')||has('portal','down'))prefer.push('64');
+  else if(has('down')||has('portal','error')||has('submit','stuck')||has('submit','error')||has('final','submit')||has('form','submit')&&words.length<=3)prefer.push('64','75');
+  else if(has('aadhaar','verification','stuck'))prefer.push('85','131');
   else if(has('otp'))prefer.push(has('expired')?'83':'59');
   else if(has('aadhaar','invalid'))prefer.push('81');
   else if(has('voter','verification'))prefer.push('82');
@@ -284,7 +301,7 @@ function remember(id){
   try{sessionStorage.setItem(historyKey,JSON.stringify([id,...recentIds().filter(i=>i!==id)].slice(0,4)));}catch{}
   recentList();
 }
-const relatedSets=['14 103 55 68 104 99 100 15 97','125 51 123 75 78 62 20','59 83 73 74 67 85','64 124 86 87 80','82 114 43 118 61 117 77','3 4 5 44 45 76','13 2 1 42 119 120'];
+const relatedSets=['133 132 62 129','127 128 87','130 75 51','131 85 81','14 103 55 68 104 99 100 15 97','125 51 123 75 78 62 20','59 83 73 74 67 85','64 124 86 87 80 94','82 114 43 118 61 117 77','3 4 5 44 45 76','13 2 1 42 119 120'];
 function relatedIds(id){
   const group=relatedSets.map(g=>g.split(' ')).find(g=>g.includes(id));
   return (group||[...catalog.keys()].filter(key=>catalog.get(key).topic===catalog.get(id)?.topic))
