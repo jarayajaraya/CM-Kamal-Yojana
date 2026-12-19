@@ -1,0 +1,113 @@
+
+name: IndexNow URL Notifications
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Submit changed pages to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          import urllib.request
+          import urllib.error
+          from pathlib import PurePosixPath
+
+          HOST = "kamalyojana.org"
+          KEY = "e394dfce0ed64d8a83ea369a1c6bbc57"
+
+          before = os.environ["BEFORE"]
+          after = os.environ["AFTER"]
+
+          if before == "0" * 40:
+              files = subprocess.check_output(
+                  ["git", "ls-tree", "-r", "--name-only", after],
+                  text=True
+              ).splitlines()
+          else:
+              files = subprocess.check_output(
+                  ["git", "diff", "--name-only",
+                   "--diff-filter=ACMRD", before, after],
+                  text=True
+              ).splitlines()
+
+          urls = set()
+
+          for filename in files:
+              path = PurePosixPath(filename)
+
+              if path.suffix.lower() != ".html":
+                  continue
+
+              if "temp" in path.parts:
+                  continue
+
+              if path.name.lower() == "index.html":
+                  folder = path.parent.as_posix()
+                  page_path = "/" if folder == "." else f"/{folder}/"
+              else:
+                  page_path = "/" + path.as_posix()
+
+              urls.add(f"https://{HOST}{page_path}")
+
+          if not urls:
+              print("No HTML pages changed. Nothing to submit.")
+              sys.exit(0)
+
+          url_list = sorted(urls)
+
+          payload = {
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": (
+                  f"https://{HOST}/{KEY}.txt"
+              ),
+              "urlList": url_list
+          }
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json; charset=utf-8"
+              },
+              method="POST"
+          )
+
+          print("Submitting these URLs:")
+          for url in url_list:
+              print(url)
+
+          try:
+              with urllib.request.urlopen(
+                  request, timeout=30
+              ) as response:
+                  print(
+                      f"IndexNow response: HTTP {response.status}"
+                  )
+          except urllib.error.HTTPError as error:
+              print("IndexNow error:", error.code)
+              print(error.read().decode("utf-8", errors="replace"))
+              sys.exit(1)
+
+          PY
