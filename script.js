@@ -215,7 +215,11 @@ function ensureCatalog(){
 function rankQuestions(query){
   const words=termsFor(query), has=(...keys)=>keys.every(key=>words.includes(key));
   const prefer=[];
-  if(has('connection','reset'))prefer.push('128');
+  if(has('address','verification') || has('पते','verification') || has('पता','verification'))prefer.push('134');
+  else if(has('dob') || has('01') || has('जन्मतिथि') || has('birth'))prefer.push(has('voter')?'115':'135');
+  else if(has('निलंबित') || has('suspended'))prefer.push('137');
+  else if(has('draft','reset') || has('ekyc','otp','without') || has('ekyc','बिना'))prefer.push('136');
+  else if(has('connection','reset'))prefer.push('128');
   else if(has('reset') || has('otp','beginning') || has('otp','पहले','पेज'))prefer.push('127','128');
   else if(has('esign'))prefer.push('129');
   else if(has('draft','verification'))prefer.push('132','62');
@@ -301,7 +305,7 @@ function remember(id){
   try{sessionStorage.setItem(historyKey,JSON.stringify([id,...recentIds().filter(i=>i!==id)].slice(0,4)));}catch{}
   recentList();
 }
-const relatedSets=['133 132 62 129','127 128 87','130 75 51','131 85 81','14 103 55 68 104 99 100 15 97','125 51 123 75 78 62 20','59 83 73 74 67 85','64 124 86 87 80 94','82 114 43 118 61 117 77','3 4 5 44 45 76','13 2 1 42 119 120'];
+const relatedSets=['134 127 133','135 131 115','136 132 85','137 129 51','133 132 62 129','127 128 87','130 75 51','131 85 81','14 103 55 68 104 99 100 15 97','125 51 123 75 78 62 20','59 83 73 74 67 85','64 124 86 87 80 94','82 114 43 118 61 117 77','3 4 5 44 45 76','13 2 1 42 119 120'];
 function relatedIds(id){
   const group=relatedSets.map(g=>g.split(' ')).find(g=>g.includes(id));
   return (group||[...catalog.keys()].filter(key=>catalog.get(key).topic===catalog.get(id)?.topic))
