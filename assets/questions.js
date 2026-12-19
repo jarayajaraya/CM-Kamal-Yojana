@@ -51,6 +51,8 @@
     </form>
     <output role="status"></output>
     <div class="feed"></div>
+    <button type="button" id="more" hidden>More comments</button>
+    <small id="more-status" role="status"></small>
     <p class="fallback" hidden><span data-t="offline"></span> <a href="/faq/" data-t="read"></a></p>
   </div>`;
   const get = s => root.querySelector(s);
@@ -73,7 +75,7 @@
     invalid:['नाम और 3–500 अक्षरों का सवाल लिखें। निजी जानकारी और लिंक हटा दें।','Enter a name and a 3–500 character comment. Remove personal information and links.'],
     busy:['थोड़ी देर बाद फिर कोशिश करें।','Please wait a while before posting again.'],
     failed:['सवाल भेजने की पुष्टि नहीं हुई। थोड़ी देर बाद फिर देखें।','We could not confirm submission. Please check back later.'],
-    reader:['पाठक','Reader'], reply:['टीम का जवाब','Site team'], recent:['सभी पेजों से ताज़ा सवाल (अधिकतम 10)','Latest questions from all pages (up to 10)'], wait:['भेज रहे हैं…','Sending…']
+    reader:['पाठक','Reader'], reply:['टीम का जवाब','Site team'], recent:['सभी पेजों से ताज़ा सवाल','Latest questions from all pages'], wait:['भेज रहे हैं…','Sending…']
   };
   const tr=k=>labels[k][document.documentElement.lang==='en'?1:0];
   const day=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'});
@@ -150,7 +152,30 @@
     finally{sending=false;showState()}
   };
   let revision=0, near=false, timer;
+  let nextBefore=null, loadingOlder=false, expanded=false;
+  const more=get('#more'), moreStatus=get('#more-status');
+  async function loadOlder(){
+    if(!nextBefore||loadingOlder)return;
+    ++revision;
+    const cursor=nextBefore;
+    loadingOlder=true;more.disabled=true;moreStatus.textContent='';
+    try{
+      const res=await fetch(endpoint+'&before='+cursor,{credentials:'omit',redirect:'error',cache:'no-store'});
+      if(!res.ok)throw Error();
+      const data=await res.json();
+      if(!data.ready||!Array.isArray(data.messages))throw Error();
+      if(cursor!==nextBefore)return;
+      const older=data.messages.filter(row=>row.id<cursor);
+      messages.push(...older);
+      expanded=true;nextBefore=data.nextBefore||null;
+      more.hidden=!nextBefore;render();
+      moreStatus.textContent=document.documentElement.lang==='en'?older.length+' more comments loaded.':older.length+' और कमेंट दिखाए गए।';
+    }catch{moreStatus.textContent=document.documentElement.lang==='en'?'Please try again.':'फिर कोशिश करें।'}
+    finally{loadingOlder=false;more.disabled=false}
+  }
+  more.onclick=loadOlder;
   async function load(){
+    if(loadingOlder)return;
     const token=++revision;
     try{
       const res=await fetch(endpoint,{credentials:'omit',redirect:'error',cache:'no-store'});
@@ -163,6 +188,12 @@
       email.disabled=data.emailEnabled!==true;
       get('#alerts').hidden=email.disabled;
       if(email.disabled)email.value='';
+      const boundary=latest.at(-1)?.id;
+      const overlap=expanded && data.nextBefore && messages.some(row=>row.id===boundary);
+      const older=overlap?messages.filter(row=>row.id<boundary):[];
+      if(!overlap){expanded=false;nextBefore=data.nextBefore||null}
+      more.hidden=!nextBefore;
+      latest.push(...older);
       if(available && JSON.stringify(messages)===JSON.stringify(latest))return;
       available=true;messages=latest;render();
     }catch{/* Keep the FAQ fallback available. */}
