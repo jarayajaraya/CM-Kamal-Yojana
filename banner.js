@@ -6,12 +6,22 @@
     (['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('previewAds'));
   if ((!production && !preview) || /^#(?:privacy|disclaimer)$/i.test(location.hash)) return;
 
-  // Use the mobile header above the content and the rectangle in the lower slot.
-  const zones = document.currentScript.hasAttribute('data-adcash') ? {
-    header:'12573518', wide:'12573822', rectangle:'12573778'
-  } : {};
-  const units = {header:[300,100],wide:[728,90],mobile:[320,50],rectangle:[300,250]};
-  const requested=new Set();
+  const mobileView = window.matchMedia('(max-width: 767px)');
+  const slots = document.querySelectorAll('#reading [data-banner]');
+  const zones = {header:'12573518', rectangle:'12573778'};
+  const units = {header:[300,100], mobile:[320,50], rectangle:[300,250]};
+  const active = new Map();
+
+  function loadAdSense(){
+    const account = document.querySelector('meta[name="google-adsense-account"]');
+    if(!production || !account || document.querySelector('script[src*="adsbygoogle.js"]'))return;
+    const script = document.createElement('script');
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + account.content;
+    document.head.append(script);
+  }
+
   let library;
   function loadAdcash(){
     if(window.aclib?.runBanner)return Promise.resolve();
@@ -36,16 +46,14 @@
   },{rootMargin:'180px 0px'});
 
   function show(slot){
-    if(slot.dataset.loaded || slot.hidden)return;
+    if(!mobileView.matches || slot.dataset.loaded || slot.hidden)return;
     const box=slot.querySelector('.banner-box');
     const lead=slot.dataset.banner==='lead';
-    const size=!lead?'rectangle':slot.clientWidth>=units.wide[0]?'wide':'mobile';
+    const size=lead?'mobile':'rectangle';
     const [w,h]=units[size];
-    const adSize=size==='mobile'?'header':size;
+    const adSize=lead?'header':'rectangle';
     const displayZone=zones[adSize];
     const useCash=displayZone && slot.clientWidth>=units[adSize][0];
-    if(useCash && requested.has(displayZone)){slot.hidden=true;return}
-    if(useCash)requested.add(displayZone);
     if(!useCash && slot.clientWidth<w){slot.hidden=true;return}
     if(preview){
       slot.classList.add('banner-preview');
@@ -64,6 +72,7 @@
       window.removeEventListener('message',message);
     }
     function discard(){
+      active.delete(slot);
       ended=true;
       stopWaiting();
       resize?.disconnect();
@@ -87,6 +96,7 @@
     }
     function adsterra(){
       if(ended || frame)return;
+      if(!mobileView.matches)return discard();
       stopWaiting();
       mutation=null;
       if(slot.clientWidth<w)return discard();
@@ -99,16 +109,19 @@
       frame.height=h;
       frame.referrerPolicy='strict-origin';
       frame.setAttribute('sandbox','allow-scripts allow-popups');
-      frame.src='/assets/ad-unit.html?size='+size+'&v=2';
+      frame.src='/assets/ad-unit.html?size='+size+'&v=3';
       window.addEventListener('message',message);
       frame.addEventListener('error',discard,{once:true});
       timeout=setTimeout(discard,10000);
       box.replaceChildren(frame);
     }
+    active.set(slot,discard);
     if(!useCash)return adsterra();
 
     // The zone sets the actual size. Centre it and never scale or crop an ad.
     slot.dataset.loaded='adcash';
+    box.style.width=units[adSize][0]+'px';
+    box.style.height='auto';
     const target=document.createElement('div');
     target.id='kamal-display-'+size;
     target.style.cssText='width:max-content;margin:auto;line-height:0';
@@ -129,7 +142,7 @@
       mutation=null;
     }
     function run(){
-      if(ended || !target.isConnected)return;
+      if(ended || !target.isConnected || !mobileView.matches)return;
       if(typeof window.aclib?.runBanner!=='function')return adsterra();
       mutation=new MutationObserver(inspect);
       mutation.observe(target,{childList:true,subtree:true,attributes:true});
@@ -150,18 +163,25 @@
     loadAdcash().then(run,adsterra);
   }
 
-  for(const slot of document.querySelectorAll('#reading [data-banner]')){
-    if(slot.dataset.banner==='rectangle' && requested.has(zones.rectangle)){
-      slot.hidden=true;
-      continue;
+  function updateBanners(){
+    if(!mobileView.matches){
+      if(observer)observer.disconnect();
+      for(const discard of active.values())discard();
+      for(const slot of slots)slot.hidden=true;
+      return;
     }
-    slot.hidden=false;
-    if(slot.dataset.banner==='lead'){
-      slot.style.marginBlock='8px 16px';
-      slot.style.paddingBlock='7px 10px';
-      slot.querySelector('.banner-caption').style.marginBottom='4px';
+    loadAdSense();
+    for(const slot of slots){
+      slot.hidden=false;
+      if(slot.dataset.banner==='lead'){
+        slot.style.marginBlock='8px 16px';
+        slot.style.paddingBlock='7px 10px';
+        slot.querySelector('.banner-caption').style.marginBottom='4px';
+      }
+      if(slot.dataset.banner==='rectangle' && observer && !preview)observer.observe(slot);
+      else show(slot);
     }
-    if(slot.dataset.banner==='rectangle' && observer && !preview)observer.observe(slot);
-    else show(slot);
   }
+  mobileView.addEventListener('change',updateBanners);
+  updateBanners();
 })();
