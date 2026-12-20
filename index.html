@@ -4785,7 +4785,15 @@
         color: #ffa6a6;
       }
     </style>
-  </head>
+  <style>
+.portal-report.save-error-notice p{margin:.3rem 0 .65rem}
+.portal-report .save-error-button{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:44px;padding:.55rem 1rem;border:1px solid transparent;border-radius:8px;background:#96351f;color:#fff;font-weight:700;text-decoration:none;box-sizing:border-box}
+.portal-report .save-error-button:hover{background:#702718;text-decoration:underline}
+.portal-report .save-error-button:focus-visible{outline:3px solid #1856a1;outline-offset:3px}
+.dark .portal-report .save-error-button{background:#ffc2a8;color:#38211a}
+@media(max-width:480px){.portal-report .save-error-button{width:100%}}
+</style>
+</head>
   <body>
     <div id="reading">
       <a class="skip" href="#overview">मुख्य जानकारी पर जाएं</a>
@@ -4925,7 +4933,7 @@
             >Share करें</a
           >
         </header>
-        <aside class="portal-report"><strong><a href="/data-save-error/">“डेटा सेव करने में त्रुटि हुई” — अब क्या करें? →</a></strong><br>Draft या Final Submit के बाद यह संदेश आया है? स्क्रीनशॉट के साथ अपने अगले कदम देखें।</aside>
+        <aside class="portal-report save-error-notice"><strong>“डेटा सेव करने में त्रुटि हुई” दिख रहा है?</strong><p>Draft या Final Submit के बाद यह संदेश आए तो स्क्रीनशॉट देखकर अगला कदम चुनें।</p><a class="save-error-button" href="/data-save-error/">Data Save Error का हल देखें <span aria-hidden="true">→</span></a></aside>
         <aside class="portal-report"><strong>20 दिसंबर · Application Status अब SMS से मिलेगा</strong><br>फॉर्म में दिए मोबाइल पर सरकारी SMS देखें। <a href="https://cmkamal.up.gov.in/Status.aspx">पोर्टल की सूचना</a> · <a href="/faq/#question-94">Submit पर Data Mismatch?</a></aside>
         <div class="sponsor-space" data-banner="lead" data-nosnippet="" hidden>
           <div class="banner-caption">
