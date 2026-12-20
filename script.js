@@ -197,7 +197,7 @@ function indexQuestions(hi,en) {
       keywords:termsFor(titles.join(' ')),body:termsFor(q.querySelector('p').textContent+' '+twin.querySelector('p').textContent)});
   }
 }
-indexQuestions(reading,alternate.content);
+if(alternate)indexQuestions(reading,alternate.content);
 let loading;
 function ensureCatalog(){
   if(catalog.size)return Promise.resolve();
@@ -636,7 +636,7 @@ try{
   sessionStorage.removeItem(prefKey);
   if(pref?.path===location.pathname && Date.now()-pref.time<30000 && performance.getEntriesByType('navigation')[0]?.type==='navigate')previousView=pref;
 }catch{}
-if(previousView?.en)switchLanguage();else activateView();
+if(previousView?.en && alternate)switchLanguage();else activateView();
 if(previousView?.dark)updateTheme(true);
 openTopic(location.hash);
 window.addEventListener('pageshow',updateCount);
