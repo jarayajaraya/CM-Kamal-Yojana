@@ -29,31 +29,6 @@ function updateCount() {
   if(bar){bar.max=total;bar.value=checked;}
 }
 
-// Swap translated siblings, keeping the live banner frames and their ancestors
-// connected. Moving an iframe between documents would request the ad again.
-function exchangeViews(next) {
-  function partition(node) {
-    const anchors = [], gaps = [[]];
-    for (const child of node.childNodes) {
-      if (child.nodeType === 1 && (child.matches('[data-banner]') || child.querySelector('[data-banner]'))) {
-        anchors.push(child);
-        gaps.push([]);
-      } else gaps[gaps.length-1].push(child);
-    }
-    return {anchors,gaps};
-  }
-  function swap(live, other) {
-    const a=partition(live), b=partition(other);
-    if (a.anchors.length!==b.anchors.length) throw new Error('Banner placements differ between languages');
-    for(let i=0;i<a.gaps.length;i++){
-      const here=a.anchors[i], there=b.anchors[i];
-      for(const child of a.gaps[i])other.insertBefore(child,there||null);
-      for(const child of b.gaps[i])live.insertBefore(child,here||null);
-      if(here && !here.matches('[data-banner]'))swap(here,there);
-    }
-  }
-  swap(reading,next);
-}
 // Keep the same sections, checklist progress and search when switching views.
 function switchLanguage() {
   const next = alternate.content;
@@ -85,7 +60,10 @@ function switchLanguage() {
   }
   const districtChoice=reading.querySelector('#v35-district');
   if(districtChoice)next.querySelector('#v35-district').value=districtChoice.value;
-  exchangeViews(next);
+  const previous = document.createDocumentFragment();
+  previous.append(...reading.childNodes);
+  reading.append(next);
+  next.append(previous);
   root.lang = inEnglish() ? 'hi' : 'en';
   [document.title, alternate.dataset.title] = [alternate.dataset.title, document.title];
   [description.content, alternate.dataset.description] = [alternate.dataset.description, description.content];

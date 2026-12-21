@@ -128,7 +128,7 @@
 @media(min-width:941px){
   .assist-grid{column-gap:26px}
   .assist-grid .assist-main{display:contents}
-  .assist-grid{grid-template-areas:"find faq" "rank faq" "recent faq" "tasks faq" "elig faq" "banner banner" "trust trust" "direct direct";row-gap:0}
+  .assist-grid{grid-template-areas:"find faq" "rank faq" "recent faq" "tasks faq" "elig faq" "trust trust" "direct direct";row-gap:0}
   .find-box{grid-area:find}
   .assist-grid .ranked{grid-area:rank}
   .assist-grid .visited{grid-area:recent}
@@ -148,13 +148,4 @@
   .simple .assist-main .v35-direct a{padding:5px 2px}
   html[lang=en] .simple .mast h1{font-size:clamp(1rem,4.7vw,1.5rem)}
   .simple .assist-main .trust{margin-top:7px}
-}
-
-/* Keep banners visually separate from help links, forms and official buttons. */
-#reading .sponsor-space[data-banner="lead"]{margin:18px 0;padding-block:10px 14px;min-width:0}
-.assist-main [data-banner="lead"]{grid-area:banner}
-#reading .sponsor-space[data-banner="rectangle"]{margin:20px 0}
-[data-banner="rectangle"] .banner-box{width:300px;height:250px}
-@media(max-width:351px){
-  #reading .sponsor-space:is([data-banner="lead"],[data-banner="rectangle"]){width:100vw;margin-inline:calc((100% - 100vw)/2)}
 }

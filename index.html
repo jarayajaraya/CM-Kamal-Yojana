@@ -3741,58 +3741,6 @@
       .sectors li::marker {
         color: var(--blue);
       }
-      .sponsor-space {
-        margin: 26px 0;
-        padding-block: 12px 15px;
-        text-align: center;
-        border-block: 1px solid var(--line);
-        color: var(--muted);
-        clear: both;
-      }
-      .sponsor-space[hidden],
-      .sponsor-space.too-narrow > *,
-      .sponsor-space.too-narrow {
-        height: 0;
-        padding: 0;
-        margin: 0;
-        border: 0;
-        overflow: hidden;
-      }
-      .sponsor-space.too-narrow > * {
-        display: none;
-      }
-      .banner-caption {
-        font-size: 0.875rem;
-        line-height: 1.5;
-        margin-bottom: 8px;
-      }
-      .banner-box {
-        margin-inline: auto;
-        max-width: 100%;
-        overflow: hidden;
-      }
-      .banner-box iframe {
-        border: 0;
-        display: block;
-      }
-      .banner-preview .banner-box {
-        display: grid;
-        place-items: center;
-        font-size: 0.925rem;
-        background: var(--panel);
-        border: 1px dashed var(--line);
-        border-radius: 6px;
-      }
-      @media (max-width: 351px) {
-        .sponsor-space {
-          margin-inline: -16px;
-        }
-      }
-      @media print {
-        .sponsor-space {
-          display: none;
-        }
-      }
       .doc-resources,
       .faq-topics {
         display: flex;
@@ -4130,7 +4078,7 @@
       }
     </style>
     <script defer="" src="script.js?v=7"></script>
-    <script data-cfasync="false" defer="" src="banner.js?v=9"></script>
+    <script data-cfasync="false" defer="" src="adsense.js"></script>
     <meta name="google-adsense-account" content="ca-pub-6108738013075285" />
     <link href="/engagement.css" rel="stylesheet" />
     <link rel="stylesheet" href="help.css?v=2" />
@@ -4634,9 +4582,6 @@
           .simple #documents .list-head h2 {
             font-size: 1.1rem;
           }
-          #reading .simple [data-banner="lead"] {
-            margin-block: 14px;
-          }
         }
         @media (max-width: 380px) {
           #reading .simple .help-tasks a {
@@ -4999,12 +4944,6 @@
         </section>
         <aside class="portal-report portal-available" aria-label="सरकारी आवेदन लिंक"><strong>CM Kamal Yojana के लिए आवेदन करें</strong><div class="apply-links"><a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx">सरकारी फॉर्म खोलें ↗</a><a href="/how-to-apply/">फॉर्म भरने के चरण देखें →</a></div></aside>
         <aside class="portal-report save-error-notice"><strong>“डेटा सेव करने में त्रुटि हुई” दिख रहा है?</strong><p>Draft या Final Submit के बाद यह संदेश आए तो स्क्रीनशॉट देखकर अगला कदम चुनें।</p><a class="save-error-button" href="/data-save-error/">Data Save Error का हल देखें <span aria-hidden="true">→</span></a></aside>
-        <div class="sponsor-space" data-banner="lead" data-nosnippet="" hidden>
-          <div class="banner-caption">
-            Advertisement / <span lang="hi">विज्ञापन</span>
-          </div>
-          <div class="banner-box"></div>
-        </div>
         <div class="assist-grid">
           <div class="assist-main">
             <div class="find-box" role="search" hidden>
@@ -5314,17 +5253,6 @@
             <a href="/payment-status/">Payment</a>
           </div>
         </section>
-        <div
-          class="sponsor-space"
-          data-banner="rectangle"
-          data-nosnippet=""
-          hidden
-        >
-          <div class="banner-caption">
-            Advertisement / <span lang="hi">विज्ञापन</span>
-          </div>
-          <div class="banner-box"></div>
-        </div>
         <section id="overview" aria-labelledby="key-heading">
           <h2 id="key-heading">
             <svg
@@ -7127,29 +7055,12 @@
                   और इलाका Google Maps को भेजा जाता है। हम ये जानकारी नहीं रखते।
                   Hosting Service तकनीकी जानकारी दर्ज कर सकती है। बाहरी Links पर
                   उस वेबसाइट की Privacy Policy लागू होती है। इस वेबसाइट पर
-                  Google Tag Manager और AdSense का कोड लगा है। कुछ पेजों पर
-                  Adcash या Adsterra के Banner Ads दिख सकते हैं। Google, Adcash,
-                  Adsterra और उनके पार्टनर Ads दिखाने और उनका असर मापने के लिए
+                  Google Tag Manager और AdSense का कोड लगा है। Google और उसके पार्टनर Ads दिखाने और उनका असर मापने के लिए
                   Cookies, IP Address और Browser या Device की जानकारी इस्तेमाल
                   कर सकते हैं। आप Browser की Settings में Cookies मैनेज कर सकते
                   हैं।
                 </p>
                 <p>
-                  <a
-                    href="https://adcash.com/legal/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Adcash Privacy Policy</a
-                  >
-                  ·
-                  <a
-                    class=""
-                    href="https://adsterra.com/privacy-policy/"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    >Adsterra Privacy Policy</a
-                  >
-                  ·
                   <a
                     class=""
                     href="https://policies.google.com/technologies/partner-sites?hl=hi"
@@ -7394,12 +7305,6 @@
           >
         </header>
         <aside class="portal-report"><strong>20 December · Application status by SMS</strong><br>Watch for a government SMS on the mobile number you entered. <a href="https://cmkamal.up.gov.in/Status.aspx">Official notice</a> · <a href="/faq/#question-94">Data mismatch at submission?</a></aside>
-        <div class="sponsor-space" data-banner="lead" data-nosnippet="" hidden>
-          <div class="banner-caption">
-            Advertisement / <span lang="hi">विज्ञापन</span>
-          </div>
-          <div class="banner-box"></div>
-        </div>
 
         <div class="assist-grid">
           <div class="assist-main">
@@ -7711,17 +7616,6 @@
             <a href="/payment-status/">₹10,000 payment</a>
           </div>
         </section>
-        <div
-          class="sponsor-space"
-          data-banner="rectangle"
-          data-nosnippet=""
-          hidden
-        >
-          <div class="banner-caption">
-            Advertisement / <span lang="hi">विज्ञापन</span>
-          </div>
-          <div class="banner-box"></div>
-        </div>
         <section id="overview" aria-labelledby="key-heading">
           <h2 id="key-heading">
             <svg
@@ -9540,27 +9434,11 @@
                   these details. The hosting provider may log technical
                   information. External sites have their own privacy policies.
                   This site includes Google Tag Manager and AdSense code.
-                  Selected pages may show Adcash or Adsterra banners. Google,
-                  Adcash, Adsterra and their partners may use cookies, IP
+                  Google and its partners may use cookies, IP
                   addresses and browser or device information to serve and
                   measure ads. You can manage cookies in your browser settings.
                 </p>
                 <p>
-                  <a
-                    href="https://adcash.com/legal/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Adcash Privacy Policy</a
-                  >
-                  ·
-                  <a
-                    class=""
-                    href="https://adsterra.com/privacy-policy/"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    >Adsterra Privacy Policy</a
-                  >
-                  ·
                   <a
                     class=""
                     href="https://policies.google.com/technologies/partner-sites?hl=en"

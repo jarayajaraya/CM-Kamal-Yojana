@@ -3747,58 +3747,6 @@
       .sectors li::marker {
         color: var(--blue);
       }
-      .sponsor-space {
-        margin: 26px 0;
-        padding-block: 12px 15px;
-        text-align: center;
-        border-block: 1px solid var(--line);
-        color: var(--muted);
-        clear: both;
-      }
-      .sponsor-space[hidden],
-      .sponsor-space.too-narrow > *,
-      .sponsor-space.too-narrow {
-        height: 0;
-        padding: 0;
-        margin: 0;
-        border: 0;
-        overflow: hidden;
-      }
-      .sponsor-space.too-narrow > * {
-        display: none;
-      }
-      .banner-caption {
-        font-size: 0.875rem;
-        line-height: 1.5;
-        margin-bottom: 8px;
-      }
-      .banner-box {
-        margin-inline: auto;
-        max-width: 100%;
-        overflow: hidden;
-      }
-      .banner-box iframe {
-        border: 0;
-        display: block;
-      }
-      .banner-preview .banner-box {
-        display: grid;
-        place-items: center;
-        font-size: 0.925rem;
-        background: var(--panel);
-        border: 1px dashed var(--line);
-        border-radius: 6px;
-      }
-      @media (max-width: 351px) {
-        .sponsor-space {
-          margin-inline: -16px;
-        }
-      }
-      @media print {
-        .sponsor-space {
-          display: none;
-        }
-      }
       .doc-resources,
       .faq-topics {
         display: flex;
@@ -4030,7 +3978,7 @@
       }
     </style>
     <script defer="" src="../script.js"></script>
-    <script data-cfasync="false" defer="" src="../banner.js?v=9"></script>
+    <script data-cfasync="false" defer="" src="../adsense.js"></script>
     <meta name="google-adsense-account" content="ca-pub-6108738013075285" />
     <style>
       .inside {
@@ -4306,12 +4254,6 @@ h1{font-size:clamp(28px,4.6vw,45px);line-height:1.28;letter-spacing:-.035em;marg
             <span aria-current="page">Data Save Error</span>
           </div>
         </div>
-        <div class="sponsor-space" data-banner="lead" data-nosnippet="" hidden>
-          <div class="banner-caption">
-            Advertisement / <span lang="hi">विज्ञापन</span>
-          </div>
-          <div class="banner-box"></div>
-        </div>
         <div class="save-redesign"><div class="hero-card"><div class="hero-copy"><h1>डेटा सेव करने में त्रुटि हुई | Data Save Error — CM Kamal Yojana</h1><p class="meta-row">KamalYojana.org · फॉर्म भरने में मदद</p></div></div><div class="article-layout"><article class="article-content"><section aria-label="परिचय" class="intro-panel"><p class="wp-block-paragraph lead-paragraph"><strong>गुलाबी पट्टी में “डेटा सेव करने में त्रुटि हुई” दिखा?</strong> Draft सेव करते समय error आया तो फॉर्म खुला रखें। Final Submit के बाद आया तो पहले रसीद या SMS देखें। <a href="#troubleshooting">Draft की मदद</a> · <a href="#submission-status">जमा हुआ या नहीं?</a></p></section><section class="topic-section" data-icon="ⓘ" id="error-meaning"><h2 class="wp-block-heading" data-icon="ⓘ" id="error-meaning-title">“डेटा सेव करने में त्रुटि हुई” का क्या मतलब है?</h2><p class="wp-block-paragraph note-paragraph">इस संदेश से save होने की पुष्टि नहीं मिलती। यह किसी खास field को गलत नहीं बताता। अगर मोबाइल नंबर जैसे किसी box के नीचे अलग चेतावनी है, पहले उसी entry को जाँचें।</p><p class="wp-block-paragraph">“फ़ॉर्म रीसेट” दबाने या पेज बंद करने पर भरी हुई जानकारी मिट सकती है।</p><h3 class="wp-block-heading">यह error form के किस हिस्से में आता है?</h3><p class="wp-block-paragraph"><strong>यह error आम तौर पर form के आख़िरी step पर आता है: mobile नंबर “सत्यापित” होने के बाद “आवेदन जमा करें” या “ड्राफ्ट सेव करें” दबाने पर, buttons के ठीक ऊपर गुलाबी box में।</strong> Form page पर नीचे 3 button हैं:</p><ul class="wp-block-list">
 <li><strong>“फ़ॉर्म रीसेट”:</strong> भरी हुई सारी जानकारी मिटा देता है। Error आने पर इसे न दबाएँ।</li>
 <li><strong>“ड्राफ्ट सेव करें”:</strong> अब तक भरी जानकारी save करने के लिए।</li>
@@ -4327,12 +4269,7 @@ h1{font-size:clamp(28px,4.6vw,45px);line-height:1.28;letter-spacing:-.035em;marg
 <li><strong>Final Submit पर error आया?</strong> रसीद मिली है तो आवेदन संख्या संभालें। रसीद न मिली हो तो <a href="/application-status/">SMS और आवेदन केंद्र से पुष्टि का तरीका देखें</a>।</li>
 <li><strong>फॉर्म खुल ही नहीं रहा?</strong> बाद में updated browser से सरकारी पोर्टल खोलें। अधूरा फॉर्म खुला हो तो पहले उसे सुरक्षित करें।</li>
 <li><strong>Mobile की जगह computer:</strong> Mobile पर बार-बार error आए, तो किसी computer या laptop से form भरें।</li>
-</ol><p class="wp-block-paragraph official-link-paragraph">Search या WhatsApp पर मिले link से portal न खोलें। Official portal का address .gov.in पर ख़त्म होता है: cmkamal.up.gov.in।</p><h3 class="wp-block-heading">क्या बार-बार button दबाने से फ़ायदा होगा?</h3><p class="wp-block-paragraph"><strong>नहीं, लगातार बार-बार button दबाने से portal और धीमा होता है और page अटक सकता है।</strong> एक बार दबाने के बाद page का जवाब आने तक रुकें। Draft में error आए तो थोड़ी देर बाद एक बार कोशिश करें। Final Submit के बाद नया आवेदन भरने से पहले रसीद या केंद्र से पुष्टि करें।</p><h3 class="wp-block-heading">Form किस समय भरना आसान रहता है?</h3><p class="wp-block-paragraph"><strong>जब portal पर भीड़ कम हो, जैसे सुबह जल्दी या रात देर से, तब form भरना आसान रहता है।</strong> दिन में ज़्यादातर केंद्र और महिलाएँ एक साथ form भरती हैं, इसलिए उस समय server पर load ज़्यादा रहता है। Portal ने भीड़ कम होने का कोई तय समय नहीं बताया है, इसलिए यह सिर्फ़ एक सुझाव है।</p></section><div class="sponsor-space" data-banner="rectangle" data-nosnippet="" hidden="">
-<div class="banner-caption">
-            Advertisement / <span lang="hi">विज्ञापन</span>
-</div>
-<div class="banner-box"></div>
-</div><section class="topic-section" data-icon="✓" id="submission-status"><h2 class="wp-block-heading" data-icon="✓" id="submission-status-title">Error के बाद form जमा हुआ या नहीं, कैसे पता करें?</h2><p class="wp-block-paragraph"><strong>रसीद या आवेदन संख्या मिली है तो उसे संभालें।</strong> सरकारी <a href="https://cmkamal.up.gov.in/Status.aspx">आवेदन की स्थिति</a> पेज के अनुसार Status मोबाइल पर SMS से मिलेगा। Final Submit के बाद error आया और रसीद नहीं मिली तो नया form शुरू करने से पहले आवेदन केंद्र से पुष्टि कराएँ।</p><p class="wp-block-paragraph"><a href="/application-status/">Status SMS और आवेदन संख्या की जानकारी देखें।</a></p><h3 class="wp-block-heading">क्या दोबारा form भरना ठीक है?</h3><p class="wp-block-paragraph"><strong>यह इस पर निर्भर है कि application number मिला या नहीं: number मिला है तो दोबारा न भरें, और नहीं मिला तो पहले केंद्र से पूछें, फिर form भरें।</strong> Portal की स्व-घोषणा के मुताबिक एक परिवार से एक ही महिला form भर सकती है। इसलिए एक ही महिला के लिए दो form न भरें, और परिवार की दूसरी महिला से form न भरवाएँ।</p><p class="wp-block-paragraph status-paragraph">Status में “ब्लॉक / ULB सत्यापन हेतु लंबित” दिखे, तो form जमा हो चुका है। उसका मतलब <a href="/application-status/#part-2">यहाँ पढ़ें</a>।</p></section><section class="topic-section" data-icon="☎" id="further-help"><h2 class="wp-block-heading" data-icon="☎" id="further-help-title">कोई तरीका काम न करे तो क्या करें?</h2><p class="wp-block-paragraph"><strong>कई बार कोशिश के बाद error न जाए, तो नज़दीकी CSC (जन सेवा केंद्र), ग्राम सचिवालय या नगर निकाय केंद्र पर जाकर form भरवाएँ।</strong> साथ में ये चीज़ें ले जाएँ:</p><ul class="wp-block-list">
+</ol><p class="wp-block-paragraph official-link-paragraph">Search या WhatsApp पर मिले link से portal न खोलें। Official portal का address .gov.in पर ख़त्म होता है: cmkamal.up.gov.in।</p><h3 class="wp-block-heading">क्या बार-बार button दबाने से फ़ायदा होगा?</h3><p class="wp-block-paragraph"><strong>नहीं, लगातार बार-बार button दबाने से portal और धीमा होता है और page अटक सकता है।</strong> एक बार दबाने के बाद page का जवाब आने तक रुकें। Draft में error आए तो थोड़ी देर बाद एक बार कोशिश करें। Final Submit के बाद नया आवेदन भरने से पहले रसीद या केंद्र से पुष्टि करें।</p><h3 class="wp-block-heading">Form किस समय भरना आसान रहता है?</h3><p class="wp-block-paragraph"><strong>जब portal पर भीड़ कम हो, जैसे सुबह जल्दी या रात देर से, तब form भरना आसान रहता है।</strong> दिन में ज़्यादातर केंद्र और महिलाएँ एक साथ form भरती हैं, इसलिए उस समय server पर load ज़्यादा रहता है। Portal ने भीड़ कम होने का कोई तय समय नहीं बताया है, इसलिए यह सिर्फ़ एक सुझाव है।</p></section><section class="topic-section" data-icon="✓" id="submission-status"><h2 class="wp-block-heading" data-icon="✓" id="submission-status-title">Error के बाद form जमा हुआ या नहीं, कैसे पता करें?</h2><p class="wp-block-paragraph"><strong>रसीद या आवेदन संख्या मिली है तो उसे संभालें।</strong> सरकारी <a href="https://cmkamal.up.gov.in/Status.aspx">आवेदन की स्थिति</a> पेज के अनुसार Status मोबाइल पर SMS से मिलेगा। Final Submit के बाद error आया और रसीद नहीं मिली तो नया form शुरू करने से पहले आवेदन केंद्र से पुष्टि कराएँ।</p><p class="wp-block-paragraph"><a href="/application-status/">Status SMS और आवेदन संख्या की जानकारी देखें।</a></p><h3 class="wp-block-heading">क्या दोबारा form भरना ठीक है?</h3><p class="wp-block-paragraph"><strong>यह इस पर निर्भर है कि application number मिला या नहीं: number मिला है तो दोबारा न भरें, और नहीं मिला तो पहले केंद्र से पूछें, फिर form भरें।</strong> Portal की स्व-घोषणा के मुताबिक एक परिवार से एक ही महिला form भर सकती है। इसलिए एक ही महिला के लिए दो form न भरें, और परिवार की दूसरी महिला से form न भरवाएँ।</p><p class="wp-block-paragraph status-paragraph">Status में “ब्लॉक / ULB सत्यापन हेतु लंबित” दिखे, तो form जमा हो चुका है। उसका मतलब <a href="/application-status/#part-2">यहाँ पढ़ें</a>।</p></section><section class="topic-section" data-icon="☎" id="further-help"><h2 class="wp-block-heading" data-icon="☎" id="further-help-title">कोई तरीका काम न करे तो क्या करें?</h2><p class="wp-block-paragraph"><strong>कई बार कोशिश के बाद error न जाए, तो नज़दीकी CSC (जन सेवा केंद्र), ग्राम सचिवालय या नगर निकाय केंद्र पर जाकर form भरवाएँ।</strong> साथ में ये चीज़ें ले जाएँ:</p><ul class="wp-block-list">
 <li>Aadhaar card और Aadhaar से जुड़ा चालू mobile, क्योंकि OTP उसी पर आएगा।</li>
 <li>Voter ID (EPIC) नंबर, या Form 6 भरा हो तो उसका reference number।</li>
 <li>Error का screenshot, तारीख और समय के साथ। Screenshot किसी को भेजें, तो उसमें Aadhaar नंबर छिपा दें।</li>
@@ -4383,21 +4320,11 @@ h1{font-size:clamp(28px,4.6vw,45px);line-height:1.28;letter-spacing:-.035em;marg
                   और इलाका Google Maps को भेजा जाता है। हम ये जानकारी नहीं रखते।
                   Hosting Service तकनीकी जानकारी दर्ज कर सकती है। बाहरी Links पर
                   उस वेबसाइट की Privacy Policy लागू होती है। इस वेबसाइट पर
-                  Google Tag Manager और AdSense का कोड लगा है। कुछ पेजों पर
-                  Adsterra के Banner Ads दिख सकते हैं। Google, Adsterra और उनके
-                  पार्टनर Ads दिखाने और उनका असर मापने के लिए Cookies, IP
+                  Google Tag Manager और AdSense का कोड लगा है। Google और उसके पार्टनर Ads दिखाने और उनका असर मापने के लिए Cookies, IP
                   Address और Browser या Device की जानकारी इस्तेमाल कर सकते हैं।
                   आप Browser की Settings में Cookies मैनेज कर सकते हैं।
                 </p>
                 <p>
-                  <a
-                    class=""
-                    href="https://adsterra.com/privacy-policy/"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    >Adsterra Privacy Policy</a
-                  >
-                  ·
                   <a
                     class=""
                     href="https://policies.google.com/technologies/partner-sites?hl=hi"
