@@ -61,3 +61,25 @@
   #reading .ky-desk.instalment-news { grid-template-columns: 1fr; gap: 12px; }
   #reading .ky-desk .instalment-video img { max-height: 155px; object-fit: cover; }
 }
+
+#reading .reader-help { margin: 16px 0; }
+#reading .reader-help h2 { margin: 0; }
+#reading .reader-help .ky-actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+#reading .reader-inset {
+  margin-block: 20px 8px;
+  padding: 14px 18px;
+  border-inline-start: 4px solid #368174;
+  background: #edf7f3;
+  color: #193e38;
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 5rem;
+}
+#reading .reader-inset h3 { margin-top: 0; color: inherit; }
+#reading .reader-inset p:last-child,
+#reading .reader-inset ol:last-child { margin-bottom: 0; }
+#reading .reader-decisions { margin: 12px 0; }
+#reading .reader-decisions dt { font-weight: 700; margin-top: 14px; }
+#reading .reader-decisions dd { margin: 4px 0 0; line-height: 1.65; }
+.dark #reading .reader-inset { background: #183630; color: #e3f5ed; border-color: #78bda9; }
