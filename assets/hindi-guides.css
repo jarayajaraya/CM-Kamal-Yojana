@@ -79,7 +79,51 @@
 #reading .reader-inset h3 { margin-top: 0; color: inherit; }
 #reading .reader-inset p:last-child,
 #reading .reader-inset ol:last-child { margin-bottom: 0; }
+#reading .reader-inset ol { display: block; padding-inline-start: 1.4em; }
+#reading .reader-inset li { display: list-item; margin-block: .65em; overflow-wrap: anywhere; }
+#reading .reader-inset li a { display: inline; white-space: normal; }
 #reading .reader-decisions { margin: 12px 0; }
 #reading .reader-decisions dt { font-weight: 700; margin-top: 14px; }
 #reading .reader-decisions dd { margin: 4px 0 0; line-height: 1.65; }
 .dark #reading .reader-inset { background: #183630; color: #e3f5ed; border-color: #78bda9; }
+
+
+#reading .status-hub .portal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  gap: 12px;
+  background: var(--desk-accent);
+  color: var(--desk-button);
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+#reading .status-hub .portal-button:hover { text-decoration: underline; }
+#reading .status-hub .portal-button + small {
+  display: block;
+  margin-top: 6px;
+  color: var(--desk-ink);
+}
+#reading .status-choices h3 { color: inherit; margin: 0; font-size: 1.1rem; }
+#reading .status-choices .ky-actions { grid-template-columns: 1fr; margin: 8px 0 0; }
+#reading .status-choices .ky-actions a { border-inline-start: 4px solid #388477; }
+#reading .status-choices .ky-actions a:nth-child(2) { border-inline-start-color: #c26936; }
+#reading .status-choices .ky-actions a:nth-child(3) { border-inline-start-color: #5084b9; }
+#reading .reader-help .instalment-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-border);
+}
+#reading .reader-help .instalment-note a { color: var(--desk-accent); text-decoration: underline; }
+#reading #sources .instalment-video { max-width: 380px; margin: 12px 0; }
+@media (min-width: 720px) {
+  #reading .reader-help .ky-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  #reading .status-hub .portal-button { display: flex; }
+  #reading .status-hub .portal-button + small { text-align: center; }
+  #reading .status-choices { border-top: 1px solid var(--desk-border); padding-top: 12px; }
+}
